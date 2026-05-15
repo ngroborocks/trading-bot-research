@@ -145,6 +145,7 @@ def make_strategy(
     spike_threshold: float = 1.5,
     initial_capital: float = 100_000.0,
     capital_fraction: float = 0.95,
+    neutral_fraction: float = 1.0,
 ):
     """
     Build and return a strategy function ready for BacktestEngine.run().
@@ -157,8 +158,14 @@ def make_strategy(
     lookback_days    : trailing calendar-day window for filing signals
     spike_threshold  : z-score above which filing count is called a spike
     initial_capital  : match what you pass to BacktestEngine (default 100_000)
-    capital_fraction : fraction of capital deployed when fully invested (0.95
-                       leaves a small cash buffer for commissions)
+    capital_fraction : fraction of capital deployed when fully invested
+    neutral_fraction : fraction of full_position held when signal is neutral.
+                       1.0 (default) = fully invested by default, EDGAR only
+                       triggers risk-off exits. 0.5 = half position by default.
+
+    Signal logic:
+        composite < -0.1  → 0 shares            (bearish: exit)
+        composite >= -0.1 → neutral_position    (neutral/bullish: hold default)
     """
     filings = _load_cache("edgar", ticker)
     if filings.empty:
@@ -168,18 +175,12 @@ def make_strategy(
     signals = _build_signal_table(filings, data.index, lookback_days, spike_threshold)
 
     first_price = float(data["Close"].iloc[0])
-    full_position = max(1, int(initial_capital * capital_fraction / first_price))
-    half_position = max(1, full_position // 2)
+    full_position    = max(1, int(initial_capital * capital_fraction / first_price))
+    neutral_position = max(1, int(full_position * neutral_fraction))
 
     def strategy(history: pd.DataFrame, idx: int) -> int:
         date = history.index[-1]
         composite = float(signals.loc[date, "composite"]) if date in signals.index else 0.0
-
-        if composite > 0.1:
-            return full_position
-        elif composite < -0.1:
-            return 0
-        else:
-            return half_position
+        return 0 if composite < -0.1 else neutral_position
 
     return strategy
