@@ -68,7 +68,7 @@ def load_intraday(
     """
     Return intraday OHLCV bars for ticker at the given interval.
 
-    Cached to data/intraday/{interval}/{TICKER}.csv after first download.
+    Cached to data/intraday/{interval}/{TICKER}.parquet after first download.
     2024+ data is stripped by default (hold-out rule).
 
     interval options: "1Min", "5Min", "15Min", "30Min", "1Hour"

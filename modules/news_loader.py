@@ -15,6 +15,7 @@ Call fetch_* once to populate cache, then get_news_before() during backtesting.
 
 import os
 import re
+import sys
 import time
 import requests
 import pandas as pd
@@ -81,11 +82,11 @@ def _get_cik(ticker: str) -> str:
     raise ValueError(f"CIK not found for '{ticker}' — check the ticker is a US-listed stock")
 
 
-def _parse_recent_8ks(blob: dict, ticker: str, cik: str) -> list:
+def _collect_8k_metadata(blob: dict, ticker: str, cik: str) -> list:
+    """Extract 8-K metadata from a submissions blob — no text fetches."""
     recent = blob.get("filings", {}).get("recent", blob.get("recent", {}))
     if not recent:
         return []
-
     rows = []
     for form, date_str, accession, primary_doc in zip(
         recent.get("form", []),
@@ -96,17 +97,34 @@ def _parse_recent_8ks(blob: dict, ticker: str, cik: str) -> list:
         if form != "8-K":
             continue
         acc = accession.replace("-", "")
-        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{primary_doc}"
-        time.sleep(_EDGAR_RATE)
         rows.append({
             "source":       "edgar",
             "ticker":       ticker.upper(),
             "published_at": pd.to_datetime(date_str),
             "headline":     f"8-K: {accession}",
-            "url":          url,
-            "full_text":    _fetch_url_text(url, headers=_EDGAR_HDR),
+            "url":          f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{primary_doc}",
+            "full_text":    "",
         })
     return rows
+
+
+def _progress(done: int, total: int, prefix: str, start_t: float) -> None:
+    """Print an in-place progress bar with ETA."""
+    width = 35
+    filled = int(width * done / max(total, 1))
+    bar = "=" * filled + "-" * (width - filled)
+    pct = 100 * done // max(total, 1)
+    elapsed = time.time() - start_t
+    if done > 0:
+        eta_s = int(elapsed / done * (total - done))
+        eta = f" ~{eta_s // 60}m{eta_s % 60:02d}s left"
+    else:
+        eta = ""
+    sys.stdout.write(f"\r{prefix} [{bar}] {done}/{total} ({pct}%){eta}   ")
+    sys.stdout.flush()
+    if done >= total:
+        sys.stdout.write("\n")
+        sys.stdout.flush()
 
 
 def fetch_edgar(ticker: str, force_refresh: bool = False) -> pd.DataFrame:
@@ -114,8 +132,12 @@ def fetch_edgar(ticker: str, force_refresh: bool = False) -> pd.DataFrame:
     Download all 8-K filings for a ticker from SEC EDGAR.
     Cached to data/news/edgar/{TICKER}.parquet after first run.
 
-    Full filing text is fetched for each 8-K (slow on first run — expect
-    several minutes for a company with many filings).
+    Phase 1 — collect metadata from SEC submissions API (fast, a few seconds).
+    Phase 2 — fetch full filing text with a progress bar (the slow part:
+               ~0.12s per filing × hundreds of filings = several minutes).
+
+    Saves partial results every 50 filings so a crash doesn't lose everything.
+    Re-running without force_refresh=True reads from cache instantly.
     """
     cached = _load_cache("edgar", ticker)
     if not cached.empty and not force_refresh:
@@ -124,7 +146,7 @@ def fetch_edgar(ticker: str, force_refresh: bool = False) -> pd.DataFrame:
 
     cik = _get_cik(ticker)
     cik_padded = cik.zfill(10)
-    print(f"[news/edgar] {ticker}: CIK={cik}, fetching submissions...")
+    print(f"[news/edgar] {ticker}: CIK={cik}, collecting filing metadata...")
 
     r = requests.get(
         f"https://data.sec.gov/submissions/CIK{cik_padded}.json",
@@ -133,30 +155,66 @@ def fetch_edgar(ticker: str, force_refresh: bool = False) -> pd.DataFrame:
     r.raise_for_status()
     blob = r.json()
 
-    rows = _parse_recent_8ks(blob, ticker, cik)
-
-    # Older filings are referenced in filings.files
-    for file_ref in blob.get("filings", {}).get("files", []):
+    # Phase 1: collect metadata from recent filings + all archive files (no text yet)
+    rows = _collect_8k_metadata(blob, ticker, cik)
+    archive_files = blob.get("filings", {}).get("files", [])
+    for i, file_ref in enumerate(archive_files):
         time.sleep(_EDGAR_RATE)
-        old_r = requests.get(
-            f"https://data.sec.gov/submissions/{file_ref['name']}",
-            headers=_EDGAR_HDR, timeout=30,
-        )
-        if old_r.ok:
-            rows.extend(_parse_recent_8ks(old_r.json(), ticker, cik))
+        try:
+            old_r = requests.get(
+                f"https://data.sec.gov/submissions/{file_ref['name']}",
+                headers=_EDGAR_HDR, timeout=30,
+            )
+            if old_r.ok:
+                new_rows = _collect_8k_metadata(old_r.json(), ticker, cik)
+                rows.extend(new_rows)
+                print(f"[news/edgar] {ticker}: archive {i+1}/{len(archive_files)} "
+                      f"— {len(new_rows)} more filings ({len(rows)} total)")
+        except Exception as e:
+            print(f"[news/edgar] {ticker}: archive {i+1} failed ({e.__class__.__name__}), skipping")
 
     if not rows:
         print(f"[news/edgar] {ticker}: no 8-K filings found")
         return pd.DataFrame(columns=_SCHEMA)
 
+    # Deduplicate before fetching text
+    seen, unique = set(), []
+    for row in rows:
+        if row["url"] not in seen:
+            seen.add(row["url"])
+            unique.append(row)
+    rows = unique
+
+    # Phase 2: fetch full text with progress bar — this is the slow part
+    print(f"[news/edgar] {ticker}: fetching text for {len(rows)} filings "
+          f"(~{len(rows) * _EDGAR_RATE / 60:.1f} min at rate limit)...")
+    prefix = f"[news/edgar] {ticker}"
+    start_t = time.time()
+    for i, row in enumerate(rows):
+        _progress(i + 1, len(rows), prefix, start_t)
+        time.sleep(_EDGAR_RATE)
+        try:
+            row["full_text"] = _fetch_url_text(row["url"], headers=_EDGAR_HDR)
+        except Exception:
+            pass  # leave as empty string
+        # Save partial results every 50 filings
+        if (i + 1) % 50 == 0:
+            partial = (
+                pd.DataFrame(rows[: i + 1])
+                .sort_values("published_at")
+                .reset_index(drop=True)
+            )
+            _save_cache(partial, "edgar", ticker)
+
     df = (
         pd.DataFrame(rows)
         .sort_values("published_at")
-        .drop_duplicates("url")
         .reset_index(drop=True)
     )
     _save_cache(df, "edgar", ticker)
-    print(f"[news/edgar] {ticker}: saved {len(df):,} filings")
+    elapsed = time.time() - start_t
+    print(f"[news/edgar] {ticker}: done — {len(df):,} filings saved "
+          f"({elapsed / 60:.1f} min)")
     return df
 
 
