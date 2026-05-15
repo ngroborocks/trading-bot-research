@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"C:/Users/NEILG/.claude/projects/c--Users-NEILG-Documents-trading-bot-research/memory\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\NEILG\\.claude\\projects\\c--Users-NEILG-Documents-trading-bot-research"
+    ]
+  }
+}

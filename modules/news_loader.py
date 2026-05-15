@@ -1,0 +1,416 @@
+"""
+news_loader.py — fetch, cache, and serve historical news for backtesting.
+
+Sources:
+  edgar   — SEC 8-K filings (free, no key, exact timestamps)
+  gdelt   — GDELT DOC API  (free, no key, global news)
+  newsapi — NewsAPI.org     (requires NEWSAPI_KEY in .env)
+  nyt     — NYT Article API (requires NYT_API_KEY in .env)
+
+WSJ has no public API and scraping violates their ToS — not supported.
+
+All fetch_* functions cache to data/news/{source}/{TICKER}.csv.
+Call fetch_* once to populate cache, then get_news_before() during backtesting.
+"""
+
+import os
+import re
+import time
+import requests
+import pandas as pd
+
+_CACHE_DIR  = os.path.join(
+    os.environ.get("TRADING_DATA_DIR", os.path.join(os.path.dirname(__file__), "..", "data")),
+    "news",
+)
+_EDGAR_HDR  = {"User-Agent": "trading-bot-research neilgupta999@gmail.com"}
+_EDGAR_RATE = 0.12   # ~8 req/s, under EDGAR's 10 req/s fair-use limit
+
+_SCHEMA = ["source", "ticker", "published_at", "headline", "url", "full_text"]
+
+
+# ---------------------------------------------------------------------------
+# Cache helpers
+# ---------------------------------------------------------------------------
+
+def _cache_path(source: str, ticker: str) -> str:
+    d = os.path.join(_CACHE_DIR, source)
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, f"{ticker.upper()}.parquet")
+
+
+def _load_cache(source: str, ticker: str) -> pd.DataFrame:
+    path = _cache_path(source, ticker)
+    if os.path.exists(path):
+        return pd.read_parquet(path)
+    return pd.DataFrame(columns=_SCHEMA)
+
+
+def _save_cache(df: pd.DataFrame, source: str, ticker: str) -> None:
+    df.to_parquet(_cache_path(source, ticker), index=False)
+
+
+def _strip_html(text: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _fetch_url_text(url: str, headers: dict = None, cap: int = 50_000) -> str:
+    try:
+        r = requests.get(url, headers=headers or {}, timeout=30)
+        if not r.ok:
+            return ""
+        return _strip_html(r.text)[:cap]
+    except Exception:
+        return ""
+
+
+# ---------------------------------------------------------------------------
+# SEC EDGAR
+# ---------------------------------------------------------------------------
+
+def _get_cik(ticker: str) -> str:
+    r = requests.get(
+        "https://www.sec.gov/files/company_tickers.json",
+        headers=_EDGAR_HDR, timeout=30,
+    )
+    r.raise_for_status()
+    for entry in r.json().values():
+        if entry["ticker"] == ticker.upper():
+            return str(entry["cik_str"])
+    raise ValueError(f"CIK not found for '{ticker}' — check the ticker is a US-listed stock")
+
+
+def _parse_recent_8ks(blob: dict, ticker: str, cik: str) -> list:
+    recent = blob.get("filings", {}).get("recent", blob.get("recent", {}))
+    if not recent:
+        return []
+
+    rows = []
+    for form, date_str, accession, primary_doc in zip(
+        recent.get("form", []),
+        recent.get("filingDate", []),
+        recent.get("accessionNumber", []),
+        recent.get("primaryDocument", []),
+    ):
+        if form != "8-K":
+            continue
+        acc = accession.replace("-", "")
+        url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{primary_doc}"
+        time.sleep(_EDGAR_RATE)
+        rows.append({
+            "source":       "edgar",
+            "ticker":       ticker.upper(),
+            "published_at": pd.to_datetime(date_str),
+            "headline":     f"8-K: {accession}",
+            "url":          url,
+            "full_text":    _fetch_url_text(url, headers=_EDGAR_HDR),
+        })
+    return rows
+
+
+def fetch_edgar(ticker: str, force_refresh: bool = False) -> pd.DataFrame:
+    """
+    Download all 8-K filings for a ticker from SEC EDGAR.
+    Cached to data/news/edgar/{TICKER}.parquet after first run.
+
+    Full filing text is fetched for each 8-K (slow on first run — expect
+    several minutes for a company with many filings).
+    """
+    cached = _load_cache("edgar", ticker)
+    if not cached.empty and not force_refresh:
+        print(f"[news/edgar] {ticker}: {len(cached):,} filings from cache")
+        return cached
+
+    cik = _get_cik(ticker)
+    cik_padded = cik.zfill(10)
+    print(f"[news/edgar] {ticker}: CIK={cik}, fetching submissions...")
+
+    r = requests.get(
+        f"https://data.sec.gov/submissions/CIK{cik_padded}.json",
+        headers=_EDGAR_HDR, timeout=30,
+    )
+    r.raise_for_status()
+    blob = r.json()
+
+    rows = _parse_recent_8ks(blob, ticker, cik)
+
+    # Older filings are referenced in filings.files
+    for file_ref in blob.get("filings", {}).get("files", []):
+        time.sleep(_EDGAR_RATE)
+        old_r = requests.get(
+            f"https://data.sec.gov/submissions/{file_ref['name']}",
+            headers=_EDGAR_HDR, timeout=30,
+        )
+        if old_r.ok:
+            rows.extend(_parse_recent_8ks(old_r.json(), ticker, cik))
+
+    if not rows:
+        print(f"[news/edgar] {ticker}: no 8-K filings found")
+        return pd.DataFrame(columns=_SCHEMA)
+
+    df = (
+        pd.DataFrame(rows)
+        .sort_values("published_at")
+        .drop_duplicates("url")
+        .reset_index(drop=True)
+    )
+    _save_cache(df, "edgar", ticker)
+    print(f"[news/edgar] {ticker}: saved {len(df):,} filings")
+    return df
+
+
+# ---------------------------------------------------------------------------
+# GDELT
+# ---------------------------------------------------------------------------
+
+def fetch_gdelt(
+    query: str,
+    start_date: str,
+    end_date: str,
+    ticker: str = None,
+    fetch_full_text: bool = True,
+) -> pd.DataFrame:
+    """
+    Search GDELT's DOC API for news matching query in [start_date, end_date].
+    Free, no API key. Returns up to 250 results per call.
+
+    query           : keyword string e.g. "Apple Inc earnings"
+    start_date      : "YYYY-MM-DD"
+    end_date        : "YYYY-MM-DD"
+    ticker          : optional — used for caching and tagging rows
+    fetch_full_text : if True, fetches full article text from each URL (slow)
+
+    Results cached to data/news/gdelt/{ticker or query}.csv when ticker is given.
+    """
+    cache_key = ticker or re.sub(r"[^\w]", "_", query)
+    cached = _load_cache("gdelt", cache_key)
+    if not cached.empty:
+        print(f"[news/gdelt] {cache_key}: {len(cached):,} articles from cache")
+        return cached
+
+    params = {
+        "query":         query,
+        "mode":          "ArtList",
+        "maxrecords":    250,
+        "startdatetime": start_date.replace("-", "") + "000000",
+        "enddatetime":   end_date.replace("-", "") + "235959",
+        "format":        "json",
+    }
+    r = requests.get(
+        "https://api.gdeltproject.org/api/v2/doc/doc",
+        params=params, timeout=60,
+    )
+    if not r.ok:
+        print(f"[news/gdelt] Request failed: {r.status_code}")
+        return pd.DataFrame(columns=_SCHEMA)
+
+    articles = r.json().get("articles", [])
+    if not articles:
+        return pd.DataFrame(columns=_SCHEMA)
+
+    rows = []
+    for a in articles:
+        full_text = ""
+        if fetch_full_text and a.get("url"):
+            time.sleep(0.2)
+            full_text = _fetch_url_text(a["url"])
+        rows.append({
+            "source":       "gdelt",
+            "ticker":       (ticker or query).upper(),
+            "published_at": pd.to_datetime(
+                a.get("seendate", ""), format="%Y%m%dT%H%M%SZ", errors="coerce"
+            ),
+            "headline":     a.get("title", ""),
+            "url":          a.get("url", ""),
+            "full_text":    full_text,
+        })
+
+    df = pd.DataFrame(rows).dropna(subset=["published_at"]).sort_values("published_at")
+    if ticker:
+        _save_cache(df, "gdelt", cache_key)
+        print(f"[news/gdelt] {cache_key}: saved {len(df):,} articles")
+    return df
+
+
+# ---------------------------------------------------------------------------
+# NewsAPI  (requires NEWSAPI_KEY in .env)
+# ---------------------------------------------------------------------------
+
+def fetch_newsapi(
+    query: str,
+    start_date: str,
+    end_date: str,
+    ticker: str = None,
+    api_key: str = None,
+) -> pd.DataFrame:
+    """
+    Fetch news from NewsAPI.org.
+    Requires NEWSAPI_KEY in your .env — get a free key at newsapi.org.
+    Free tier covers only the last 1 month; historical backtesting needs a paid plan.
+    """
+    api_key = api_key or os.environ.get("NEWSAPI_KEY")
+    if not api_key:
+        raise EnvironmentError(
+            "NEWSAPI_KEY not set.\n"
+            "  1. Go to https://newsapi.org and create a free account\n"
+            "  2. Copy your key into .env as: NEWSAPI_KEY=your_key_here"
+        )
+
+    cache_key = ticker or re.sub(r"[^\w]", "_", query)
+    cached = _load_cache("newsapi", cache_key)
+    if not cached.empty:
+        print(f"[news/newsapi] {cache_key}: {len(cached):,} articles from cache")
+        return cached
+
+    rows = []
+    for page in range(1, 11):  # max 100 results (10 pages × 10)
+        r = requests.get(
+            "https://newsapi.org/v2/everything",
+            params={
+                "q":        query,
+                "from":     start_date,
+                "to":       end_date,
+                "language": "en",
+                "sortBy":   "publishedAt",
+                "pageSize": 10,
+                "page":     page,
+                "apiKey":   api_key,
+            },
+            timeout=30,
+        )
+        r.raise_for_status()
+        articles = r.json().get("articles", [])
+        if not articles:
+            break
+        for a in articles:
+            rows.append({
+                "source":       "newsapi",
+                "ticker":       (ticker or query).upper(),
+                "published_at": pd.to_datetime(a.get("publishedAt")),
+                "headline":     a.get("title", ""),
+                "url":          a.get("url", ""),
+                "full_text":    a.get("content", "") or a.get("description", ""),
+            })
+        time.sleep(0.2)
+
+    if not rows:
+        return pd.DataFrame(columns=_SCHEMA)
+
+    df = pd.DataFrame(rows).sort_values("published_at")
+    _save_cache(df, "newsapi", cache_key)
+    print(f"[news/newsapi] {cache_key}: saved {len(df):,} articles")
+    return df
+
+
+# ---------------------------------------------------------------------------
+# NYT  (requires NYT_API_KEY in .env)
+# ---------------------------------------------------------------------------
+
+def fetch_nyt(
+    query: str,
+    start_date: str,
+    end_date: str,
+    ticker: str = None,
+    api_key: str = None,
+) -> pd.DataFrame:
+    """
+    Fetch articles from the NYT Article Search API.
+    Requires NYT_API_KEY in your .env — free at developer.nytimes.com.
+    Returns up to 100 results per call (rate limited to 5 req/s, 500/day).
+    """
+    api_key = api_key or os.environ.get("NYT_API_KEY")
+    if not api_key:
+        raise EnvironmentError(
+            "NYT_API_KEY not set.\n"
+            "  1. Go to https://developer.nytimes.com and create a free account\n"
+            "  2. Create an app and enable 'Article Search API'\n"
+            "  3. Copy your key into .env as: NYT_API_KEY=your_key_here"
+        )
+
+    cache_key = ticker or re.sub(r"[^\w]", "_", query)
+    cached = _load_cache("nyt", cache_key)
+    if not cached.empty:
+        print(f"[news/nyt] {cache_key}: {len(cached):,} articles from cache")
+        return cached
+
+    rows = []
+    for page in range(10):  # 10 pages × 10 = 100 results
+        r = requests.get(
+            "https://api.nytimes.com/svc/search/v2/articlesearch.json",
+            params={
+                "q":          query,
+                "begin_date": start_date.replace("-", ""),
+                "end_date":   end_date.replace("-", ""),
+                "sort":       "oldest",
+                "fl":         "pub_date,headline,abstract,web_url,lead_paragraph",
+                "page":       page,
+                "api-key":    api_key,
+            },
+            timeout=30,
+        )
+        if not r.ok:
+            break
+        docs = r.json().get("response", {}).get("docs", [])
+        if not docs:
+            break
+        for doc in docs:
+            rows.append({
+                "source":       "nyt",
+                "ticker":       (ticker or query).upper(),
+                "published_at": pd.to_datetime(doc.get("pub_date")),
+                "headline":     doc.get("headline", {}).get("main", ""),
+                "url":          doc.get("web_url", ""),
+                "full_text":    (doc.get("lead_paragraph") or "") + " " + (doc.get("abstract") or ""),
+            })
+        time.sleep(0.5)  # NYT: 5 req/s, 500/day free tier
+
+    if not rows:
+        return pd.DataFrame(columns=_SCHEMA)
+
+    df = pd.DataFrame(rows).sort_values("published_at")
+    _save_cache(df, "nyt", cache_key)
+    print(f"[news/nyt] {cache_key}: saved {len(df):,} articles")
+    return df
+
+
+# ---------------------------------------------------------------------------
+# Unified backtest interface
+# ---------------------------------------------------------------------------
+
+def get_news_before(
+    ticker: str,
+    cutoff: pd.Timestamp,
+    sources: tuple = ("edgar",),
+) -> pd.DataFrame:
+    """
+    Return all cached news for ticker with published_at < cutoff.
+
+    This is what strategy functions call during backtesting — it enforces
+    the no-look-ahead rule by only returning news that existed at cutoff time.
+
+    Only reads from cache. Call fetch_* functions first to populate.
+
+    Example usage inside a strategy:
+        def my_strategy(history, idx):
+            cutoff = history.index[-1]
+            news = get_news_before("AAPL", cutoff, sources=("edgar", "nyt"))
+            recent = news[news["published_at"] > cutoff - pd.Timedelta(days=7)]
+            signal = 1 if len(recent) > 2 else 0
+            return signal * 100
+    """
+    frames = []
+    for source in sources:
+        cached = _load_cache(source, ticker)
+        if not cached.empty:
+            mask = pd.to_datetime(cached["published_at"]) < cutoff
+            frames.append(cached[mask])
+
+    if not frames:
+        return pd.DataFrame(columns=_SCHEMA)
+
+    return (
+        pd.concat(frames, ignore_index=True)
+        .sort_values("published_at")
+        .reset_index(drop=True)
+    )
