@@ -84,7 +84,7 @@ def _get_cik(ticker: str) -> str:
 
 def _collect_8k_metadata(blob: dict, ticker: str, cik: str) -> list:
     """Extract 8-K metadata from a submissions blob — no text fetches."""
-    recent = blob.get("filings", {}).get("recent", blob.get("recent", {}))
+    recent = blob.get("filings", {}).get("recent") or blob
     if not recent:
         return []
     rows = []
@@ -227,67 +227,107 @@ def fetch_gdelt(
     start_date: str,
     end_date: str,
     ticker: str = None,
-    fetch_full_text: bool = True,
+    fetch_full_text: bool = False,
+    force_refresh: bool = False,
 ) -> pd.DataFrame:
     """
     Search GDELT's DOC API for news matching query in [start_date, end_date].
-    Free, no API key. Returns up to 250 results per call.
+    Free, no API key. Coverage starts 2015-02-19.
 
-    query           : keyword string e.g. "Apple Inc earnings"
-    start_date      : "YYYY-MM-DD"
+    Fetches in quarterly chunks (250 results each) and deduplicates by URL,
+    giving up to ~8,000 articles for an 8-year window vs 250 for the old
+    single-call approach. Saves partial progress every 5 chunks.
+
+    query           : company name string e.g. "Apple" or "General Electric"
+    start_date      : "YYYY-MM-DD"  (earlier than 2015-02-19 is clamped)
     end_date        : "YYYY-MM-DD"
-    ticker          : optional — used for caching and tagging rows
-    fetch_full_text : if True, fetches full article text from each URL (slow)
+    ticker          : used for caching and tagging rows
+    fetch_full_text : fetch full article text from each URL (slow, often paywalled)
+    force_refresh   : ignore cache and re-fetch
 
-    Results cached to data/news/gdelt/{ticker or query}.csv when ticker is given.
+    Results cached to data/news/gdelt/{ticker}.parquet when ticker is given.
     """
     cache_key = ticker or re.sub(r"[^\w]", "_", query)
     cached = _load_cache("gdelt", cache_key)
-    if not cached.empty:
+    if not cached.empty and not force_refresh:
         print(f"[news/gdelt] {cache_key}: {len(cached):,} articles from cache")
         return cached
 
-    params = {
-        "query":         query,
-        "mode":          "ArtList",
-        "maxrecords":    250,
-        "startdatetime": start_date.replace("-", "") + "000000",
-        "enddatetime":   end_date.replace("-", "") + "235959",
-        "format":        "json",
-    }
-    r = requests.get(
-        "https://api.gdeltproject.org/api/v2/doc/doc",
-        params=params, timeout=60,
-    )
-    if not r.ok:
-        print(f"[news/gdelt] Request failed: {r.status_code}")
+    gdelt_start = pd.Timestamp("2015-02-19")
+    start_dt = max(pd.to_datetime(start_date), gdelt_start)
+    end_dt   = pd.to_datetime(end_date)
+
+    if start_dt > end_dt:
+        print(f"[news/gdelt] date range pre-dates GDELT coverage (starts 2015-02-19)")
         return pd.DataFrame(columns=_SCHEMA)
 
-    articles = r.json().get("articles", [])
-    if not articles:
+    # Build quarterly chunks
+    chunks, cursor = [], start_dt
+    while cursor <= end_dt:
+        chunk_end = min(cursor + pd.DateOffset(months=3) - pd.Timedelta(days=1), end_dt)
+        chunks.append((cursor, chunk_end))
+        cursor = chunk_end + pd.Timedelta(days=1)
+
+    print(f"[news/gdelt] {cache_key}: fetching {len(chunks)} quarterly chunks "
+          f"({start_dt.date()} to {end_dt.date()})...")
+
+    rows, seen_urls = [], set()
+    for i, (cs, ce) in enumerate(chunks):
+        sys.stdout.write(
+            f"\r[news/gdelt] {cache_key}: chunk {i+1}/{len(chunks)} "
+            f"({cs.date()} to {ce.date()})   "
+        )
+        sys.stdout.flush()
+        try:
+            r = requests.get(
+                "https://api.gdeltproject.org/api/v2/doc/doc",
+                params={
+                    "query":         query,
+                    "mode":          "ArtList",
+                    "maxrecords":    250,
+                    "startdatetime": cs.strftime("%Y%m%d") + "000000",
+                    "enddatetime":   ce.strftime("%Y%m%d") + "235959",
+                    "format":        "json",
+                },
+                timeout=60,
+            )
+            if r.ok:
+                for a in r.json().get("articles", []):
+                    url = a.get("url", "")
+                    if url in seen_urls:
+                        continue
+                    seen_urls.add(url)
+                    full_text = ""
+                    if fetch_full_text and url:
+                        time.sleep(0.2)
+                        full_text = _fetch_url_text(url)
+                    rows.append({
+                        "source":       "gdelt",
+                        "ticker":       (ticker or query).upper(),
+                        "published_at": pd.to_datetime(
+                            a.get("seendate", ""), format="%Y%m%dT%H%M%SZ", errors="coerce"
+                        ),
+                        "headline":     a.get("title", ""),
+                        "url":          url,
+                        "full_text":    full_text,
+                    })
+        except Exception as e:
+            print(f"\n[news/gdelt] chunk {i+1} failed ({e.__class__.__name__}), skipping")
+        time.sleep(1.0)
+
+        if ticker and (i + 1) % 5 == 0 and rows:
+            partial = pd.DataFrame(rows).dropna(subset=["published_at"]).sort_values("published_at").reset_index(drop=True)
+            _save_cache(partial, "gdelt", cache_key)
+
+    sys.stdout.write("\n")
+
+    if not rows:
         return pd.DataFrame(columns=_SCHEMA)
 
-    rows = []
-    for a in articles:
-        full_text = ""
-        if fetch_full_text and a.get("url"):
-            time.sleep(0.2)
-            full_text = _fetch_url_text(a["url"])
-        rows.append({
-            "source":       "gdelt",
-            "ticker":       (ticker or query).upper(),
-            "published_at": pd.to_datetime(
-                a.get("seendate", ""), format="%Y%m%dT%H%M%SZ", errors="coerce"
-            ),
-            "headline":     a.get("title", ""),
-            "url":          a.get("url", ""),
-            "full_text":    full_text,
-        })
-
-    df = pd.DataFrame(rows).dropna(subset=["published_at"]).sort_values("published_at")
+    df = pd.DataFrame(rows).dropna(subset=["published_at"]).sort_values("published_at").reset_index(drop=True)
     if ticker:
         _save_cache(df, "gdelt", cache_key)
-        print(f"[news/gdelt] {cache_key}: saved {len(df):,} articles")
+    print(f"[news/gdelt] {cache_key}: done — {len(df):,} articles")
     return df
 
 
@@ -371,11 +411,22 @@ def fetch_nyt(
     end_date: str,
     ticker: str = None,
     api_key: str = None,
+    force_refresh: bool = False,
 ) -> pd.DataFrame:
     """
     Fetch articles from the NYT Article Search API.
     Requires NYT_API_KEY in your .env — free at developer.nytimes.com.
-    Returns up to 100 results per call (rate limited to 5 req/s, 500/day).
+    Coverage goes back to 1851.
+
+    Paginates year-by-year (10 pages x 10 = up to 100 articles/year).
+    A 30-year fetch uses ~300 API calls — within the 500/day free limit.
+    Saves partial progress after each year so a crash doesn't lose work.
+
+    query         : company name string e.g. "Apple" or "General Electric"
+    start_date    : "YYYY-MM-DD"
+    end_date      : "YYYY-MM-DD"
+    ticker        : used for caching and tagging rows
+    force_refresh : ignore cache and re-fetch
     """
     api_key = api_key or os.environ.get("NYT_API_KEY")
     if not api_key:
@@ -388,47 +439,75 @@ def fetch_nyt(
 
     cache_key = ticker or re.sub(r"[^\w]", "_", query)
     cached = _load_cache("nyt", cache_key)
-    if not cached.empty:
+    if not cached.empty and not force_refresh:
         print(f"[news/nyt] {cache_key}: {len(cached):,} articles from cache")
         return cached
 
-    rows = []
-    for page in range(10):  # 10 pages × 10 = 100 results
-        r = requests.get(
-            "https://api.nytimes.com/svc/search/v2/articlesearch.json",
-            params={
-                "q":          query,
-                "begin_date": start_date.replace("-", ""),
-                "end_date":   end_date.replace("-", ""),
-                "sort":       "oldest",
-                "fl":         "pub_date,headline,abstract,web_url,lead_paragraph",
-                "page":       page,
-                "api-key":    api_key,
-            },
-            timeout=30,
-        )
-        if not r.ok:
-            break
-        docs = r.json().get("response", {}).get("docs", [])
-        if not docs:
-            break
-        for doc in docs:
-            rows.append({
-                "source":       "nyt",
-                "ticker":       (ticker or query).upper(),
-                "published_at": pd.to_datetime(doc.get("pub_date")),
-                "headline":     doc.get("headline", {}).get("main", ""),
-                "url":          doc.get("web_url", ""),
-                "full_text":    (doc.get("lead_paragraph") or "") + " " + (doc.get("abstract") or ""),
-            })
-        time.sleep(0.5)  # NYT: 5 req/s, 500/day free tier
+    start_dt = pd.to_datetime(start_date)
+    end_dt   = pd.to_datetime(end_date)
+    years    = list(range(start_dt.year, end_dt.year + 1))
 
-    if not rows:
+    print(f"[news/nyt] {cache_key}: fetching {len(years)} years "
+          f"({start_dt.year}-{end_dt.year}), up to 100 articles/year...")
+
+    all_rows = []
+    for yr_idx, year in enumerate(years):
+        yr_start = max(start_dt, pd.Timestamp(year, 1, 1))
+        yr_end   = min(end_dt,   pd.Timestamp(year, 12, 31))
+        yr_rows  = 0
+
+        for page in range(10):  # 10 pages x 10 = up to 100 per year
+            try:
+                r = requests.get(
+                    "https://api.nytimes.com/svc/search/v2/articlesearch.json",
+                    params={
+                        "q":          query,
+                        "begin_date": yr_start.strftime("%Y%m%d"),
+                        "end_date":   yr_end.strftime("%Y%m%d"),
+                        "sort":       "oldest",
+                        "fl":         "pub_date,headline,abstract,web_url,lead_paragraph",
+                        "page":       page,
+                        "api-key":    api_key,
+                    },
+                    timeout=30,
+                )
+                if not r.ok:
+                    break
+                docs = r.json().get("response", {}).get("docs", [])
+                if not docs:
+                    break
+                for doc in docs:
+                    all_rows.append({
+                        "source":       "nyt",
+                        "ticker":       (ticker or query).upper(),
+                        "published_at": pd.to_datetime(doc.get("pub_date")),
+                        "headline":     doc.get("headline", {}).get("main", ""),
+                        "url":          doc.get("web_url", ""),
+                        "full_text":    (doc.get("lead_paragraph") or "") + " " + (doc.get("abstract") or ""),
+                    })
+                    yr_rows += 1
+                time.sleep(0.5)  # NYT: 5 req/s, 500/day free tier
+            except Exception as e:
+                print(f"\n[news/nyt] {year} page {page} failed ({e.__class__.__name__}), skipping")
+                break
+
+        print(f"[news/nyt] {cache_key}: {year} -- {yr_rows} articles "
+              f"({yr_idx + 1}/{len(years)} years, {len(all_rows)} total)")
+
+        if all_rows:
+            partial = (
+                pd.DataFrame(all_rows)
+                .sort_values("published_at")
+                .reset_index(drop=True)
+            )
+            _save_cache(partial, "nyt", cache_key)
+
+    if not all_rows:
         return pd.DataFrame(columns=_SCHEMA)
 
-    df = pd.DataFrame(rows).sort_values("published_at")
+    df = pd.DataFrame(all_rows).sort_values("published_at").reset_index(drop=True)
     _save_cache(df, "nyt", cache_key)
-    print(f"[news/nyt] {cache_key}: saved {len(df):,} articles")
+    print(f"[news/nyt] {cache_key}: done -- {len(df):,} articles total")
     return df
 
 
