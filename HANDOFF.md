@@ -1,6 +1,6 @@
 # Handoff — Trading Bot Research Project
 
-**Date:** May 15, 2026 (Session 4 — End of Day 3)
+**Date:** May 15, 2026 (Session 5 — Day 4 morning)
 **Repo:** https://github.com/ngroborocks/trading-bot-research
 **Local path:** `C:\Users\NEILG\Documents\trading-bot-research`
 **OS:** Windows 11 Home
@@ -35,7 +35,7 @@ Cross-cutting layers (Week 3):
 
 **Final deliverable:** Research paper comparing all module combinations on Sharpe ratio, max drawdown, Calmar ratio, win rate. In-sample (1993–2023) vs out-of-sample (2024–2025).
 
-**Timeline:** 4 weeks. Currently **end of Day 3 (Session 4)**.
+**Timeline:** 4 weeks. Currently **Day 4 morning (Session 5 — module_01b testing phase)**.
 
 ---
 
@@ -69,12 +69,14 @@ modules/
     long_term/
       __init__.py
       module_01a_edgar_algo.py WORKING. Validated on AAPL and GE.
+      module_01b_edgar_finbert.py READY FOR TESTING (Session 5). FinBERT ML sentiment.
 
 notebooks/
   00_colab_setup.ipynb         Google Colab + Drive setup. Ready to use.
   01_simple_backtest.ipynb     Engine verification. PASSES end-to-end.
   02_features_test.ipynb       Features loader test. Written, not yet run.
   03_module01a_edgar_algo.ipynb Module 01a backtest. COMPLETE (all cells run successfully).
+  04_module01b_edgar_finbert.ipynb Module 01b backtest. READY FOR TESTING (Session 5).
 
 data/
   AAPL.parquet                 AAPL daily OHLCV, 11,447 bars, 1980-12-12 to 2026-05-14
@@ -139,18 +141,8 @@ python-dotenv
 jupyter==1.1.1
 jupyterlab==4.5.7
 ipykernel (registered as "Python (trading-bot)")
-```
-
-**Not yet installed (needed for module_01b):**
-```
-torch          (CUDA 12.1 build for RTX 4070 Ti)
-transformers   (for FinBERT from HuggingFace)
-```
-
-Install with:
-```powershell
-venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-venv\Scripts\pip install transformers
+torch (CUDA 12.1 build for RTX 4070 Ti) — installed Session 5
+transformers (for FinBERT from HuggingFace) — installed Session 5
 ```
 
 ---
@@ -263,33 +255,52 @@ num_trades                  1          232
 
 ---
 
+## What Was Done This Session (Session 5)
+
+### 1. Installed PyTorch + Transformers (CUDA 12.1)
+
+```powershell
+venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+venv\Scripts\pip install transformers
+```
+
+Installation completed successfully. FinBERT model will auto-download on first notebook run.
+
+### 2. Built module_01b_edgar_finbert.py (Ready for Testing)
+
+**Structure:** Identical to module_01a but replaces keyword scoring with FinBERT ML sentiment.
+
+Key features:
+- FinBERT transformer on each filing → sentiment ∈ [-1, 1]
+- FinBERT scores cached to `data/news/edgar/{ticker}_finbert.parquet`
+- First run computes and caches (5-10 min for 100+ filings)
+- Subsequent runs load from cache (instant)
+- Same filing frequency spike detection as module_01a
+- Composite signal = bert_sentiment + freq_signal
+
+### 3. Built notebook 04_module01b_edgar_finbert.ipynb (Ready to Run)
+
+Two-stock comparison:
+1. Run module_01a (keyword) on AAPL
+2. Run module_01b (FinBERT) on AAPL
+3. Run both on GE and compare side-by-side
+4. Output: metrics comparison table, interpretation
+
+**Next:** Run this notebook to see if FinBERT detects crisis events better than keywords.
+
 ## Next Immediate Steps (Start of Next Session)
 
-### Priority 1: Build module_01b (FinBERT Sentiment)
+### Priority 1: Test module_01b (Run Notebook 04)
 
-1. Install dependencies:
-   ```powershell
-   venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-   venv\Scripts\pip install transformers
-   ```
-
-2. Verify CUDA:
-   ```powershell
-   nvidia-smi    # should show CUDA 12.1 available
-   ```
-
-3. Create `modules/strategies/long_term/module_01b_edgar_finbert.py`:
-   - Load EDGAR cache for ticker
-   - For each filing: run FinBERT sentiment → [-1, 1] score
-   - Aggregate scores into daily signal (like module_01a but with ML sentiment instead of keyword matching)
-   - Return strategy function compatible with BacktestEngine
-
-4. Create `notebooks/04_module01b_edgar_finbert.ipynb`:
-   - Load cached EDGAR for AAPL and GE
-   - Run FinBERT inference (measure time per filing)
-   - Compare sentiment scores vs module_01a keyword scores
-   - Backtest both tickers
-   - Compare metrics with module_01a
+1. Open `notebooks/04_module01b_edgar_finbert.ipynb`
+2. Run all cells
+3. Expected timing:
+   - AAPL 01b (FinBERT first run): ~5 min (232 filings × ~1.3s per filing on GPU)
+   - AAPL 01b (re-runs): instant (cached)
+   - GE 01b (first run): ~7 min (361 filings)
+   - Backtests: ~1 sec each
+4. Compare metrics with module_01a
+5. Document findings in RESEARCH_NOTES.md
 
 ### Priority 2: Decide module_01c Strategy
 
