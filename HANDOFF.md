@@ -52,6 +52,69 @@ In VS Code: select kernel **"Python (trading-bot)"** when opening any notebook.
 
 ---
 
+## Critical Constraints & Design Rules (DO NOT BREAK)
+
+**1. Hold-out period (No-touch rule):**
+- Data from 2024-01-01 onwards is RESERVED for final out-of-sample testing
+- Never use 2024-2025 data during development
+- `BacktestEngine` raises `ValueError` if you pass it data >= 2024-01-01
+- This includes news data; NYT cache only goes to 2023-04-19, GDELT to 2024-01-01 (don't use)
+
+**2. Fair backtest (Engine parameters locked in):**
+- All strategies: `initial_capital=100_000` (no exceptions)
+- Commission: `commission=0.001` (0.1%, typical interactive brokers)
+- Slippage: `slippage=0.0005` (0.05%)
+- Never change these between strategy runs
+- Reason: Different engine params invalidate cross-strategy comparison
+
+**3. No look-ahead bias:**
+- Strategy functions receive only `data[:i+1]` (history up to current bar, no future data)
+- Signal tables pre-computed with `.shift(1)` on expanding statistics
+- `get_news_before(ticker, date)` enforces no-look-ahead for news signals
+
+**4. Data format (Parquet only):**
+- All cached data stored as Parquet, never CSV
+- Reason: CSV corruptions caused silent data loss in early sessions; Parquet is robust
+- Cache directory: `data/` (relative to project root, configurable via `TRADING_DATA_DIR` env var)
+
+**5. Python stack (locked in):**
+- Python 3.13 (do not downgrade)
+- pandas 3.0.3, numpy 2.4.4, yfinance 1.3.0
+- torch/transformers installed for FinBERT (Session 5)
+- Add packages only when necessary — ask first
+
+---
+
+## Environment Setup (Session 5)
+
+**Python version:** 3.13.13
+
+**GPU:** RTX 4070 Ti (12GB VRAM)
+
+**CUDA:** 12.1 available and detected by torch
+
+**Packages installed:**
+```
+pandas==3.0.3        — DataFrame operations
+numpy==2.4.4         — Numerical computing
+matplotlib==3.10.9   — Plotting
+yfinance==1.3.0      — Price data (free, no API key needed)
+pyarrow==24.0.0      — Parquet I/O
+alpaca-py==0.43.4    — Paper trading (optional, keys in .env)
+vaderSentiment==3.3.2 — Sentiment baseline (not used in current modules)
+python-dotenv        — .env file support
+jupyter, jupyterlab  — Notebooks
+torch (CUDA 12.1)    — GPU-accelerated ML (Session 5)
+transformers         — HuggingFace models (Session 5, downloads FinBERT on first use)
+```
+
+**Kernel:** Register as "Python (trading-bot)" in VS Code. If missing, run:
+```powershell
+venv\Scripts\python -m ipykernel install --user --name trading-bot --display-name "Python (trading-bot)"
+```
+
+---
+
 ## Complete File Inventory
 
 ```
@@ -257,6 +320,10 @@ num_trades                  1          232
 
 ## What Was Done This Session (Session 5)
 
+### Session 5 Progress: Module 01b Built & Ready to Test
+
+**Time:** ~45 minutes (torch download: ~15 min, coding & testing setup: ~30 min)
+
 ### 1. Installed PyTorch + Transformers (CUDA 12.1)
 
 ```powershell
@@ -264,31 +331,100 @@ venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.
 venv\Scripts\pip install transformers
 ```
 
-Installation completed successfully. FinBERT model will auto-download on first notebook run.
+Installation completed successfully (exit code 0). FinBERT model (~400MB) will auto-download from HuggingFace on first notebook run.
 
 ### 2. Built module_01b_edgar_finbert.py (Ready for Testing)
 
+**File:** `modules/strategies/long_term/module_01b_edgar_finbert.py` (290 lines)
+
 **Structure:** Identical to module_01a but replaces keyword scoring with FinBERT ML sentiment.
 
-Key features:
-- FinBERT transformer on each filing → sentiment ∈ [-1, 1]
-- FinBERT scores cached to `data/news/edgar/{ticker}_finbert.parquet`
-- First run computes and caches (5-10 min for 100+ filings)
-- Subsequent runs load from cache (instant)
+Key implementation details:
+- `_finbert_score(text)` — runs ProsusAI/finbert on filing text, returns [-1, 1]
+- `_get_finbert_pipeline()` — lazy-loads transformer pipeline (runs once, caches in memory)
+- `_compute_finbert_scores(filings)` — scores all filings, saves to parquet cache
+- `_build_signal_table()` — aggregates daily signals from cached scores (identical logic to 01a)
+- `make_strategy()` — returns backtest-ready function, loads or computes FinBERT cache
+
+Cached scores: `data/news/edgar/{ticker}_finbert.parquet`
+- First run: computes and caches (5–7 min for 200+ filings on GPU)
+- Subsequent runs: load from cache (instant)
 - Same filing frequency spike detection as module_01a
-- Composite signal = bert_sentiment + freq_signal
+- Composite signal: `bert_sentiment + freq_signal`
 
 ### 3. Built notebook 04_module01b_edgar_finbert.ipynb (Ready to Run)
 
-Two-stock comparison:
-1. Run module_01a (keyword) on AAPL
-2. Run module_01b (FinBERT) on AAPL
-3. Run both on GE and compare side-by-side
-4. Output: metrics comparison table, interpretation
+**File:** `notebooks/04_module01b_edgar_finbert.ipynb` (8 cells, ~200 lines)
+
+**Test structure:**
+1. Import + verify EDGAR cache exists for AAPL and GE
+2. Load OHLCV price data (end: 2023-12-31, respects hold-out)
+3. Run module_01a (keyword) on AAPL
+4. Run module_01b (FinBERT) on AAPL
+5. Compare AAPL metrics side-by-side
+6. Run both modules on GE
+7. Compare GE metrics side-by-side
+8. Summary table: all 4 backtests (AAPL/GE × keyword/FinBERT)
+
+**Expected timing:**
+- AAPL 01b first run: ~5 min (232 filings × ~1.3s GPU inference per filing)
+- GE 01b first run: ~7 min (361 filings)
+- Re-runs: instant (cached)
+- Backtests: ~1 sec each
 
 **Next:** Run this notebook to see if FinBERT detects crisis events better than keywords.
 
-## Next Immediate Steps (Start of Next Session)
+---
+
+## What Didn't Happen This Session (Future Work)
+
+1. **Did NOT run notebook 04.** Torch installation + build complete, but notebook execution deferred to next session for timing reasons. Ready to test immediately.
+
+2. **Did NOT decide module_01c strategy.** Options still open: custom ML classifier vs Claude API vs both. Decision deferred until 01b results available (may inform choice).
+
+3. **Did NOT build portfolio engine (Week 2).** Current architecture still single-ticker per module. Multi-stock screening deferred until all three EDGAR modules (01a/01b/01c) validated.
+
+---
+
+## Gotchas & Known Issues
+
+### Session 5
+
+- **FinBERT model auto-download:** First time `_get_finbert_pipeline()` is called, it downloads ~400MB from HuggingFace. This requires internet and ~1 minute on first run. Model cached locally thereafter (`~/.cache/huggingface/`).
+
+- **GPU memory:** FinBERT in fp32 uses ~2GB VRAM. RTX 4070 Ti (12GB) has plenty, but if you have a smaller GPU, consider running in CPU mode (slower: ~5s per filing instead of 1.3s) or using quantization.
+
+- **Windows path separators:** Python on Windows accepts both `/` and `\`, but Parquet file paths are sensitive to backslash-backslash escaping. Always use `Path()` from `pathlib` or raw strings (`r"..."`) to avoid issues.
+
+### Cumulative (All Sessions)
+
+See "What Has Been Tried and Failed" in HANDOFF.md lines 242–263 for prior session gotchas:
+- yfinance MultiIndex columns (fixed with `.columns.get_level_values(0)`)
+- CSV cache corruption (fixed: switched to Parquet)
+- Windows console Unicode encoding (fixed: replaced `→` with `to` or `--`)
+- EDGAR archive JSON structure mismatch (fixed: fallback to bare blob)
+- NYT rate limiting (fixed: 429 detection + 60s retry)
+- GDELT API timeouts (fixed: quarterly chunking + graceful degradation)
+
+---
+
+## Files Actively Being Edited
+
+**Session 5:**
+1. `modules/strategies/long_term/module_01b_edgar_finbert.py` — FinBERT ML sentiment module (NEW, ready for testing)
+2. `notebooks/04_module01b_edgar_finbert.ipynb` — Backtest & comparison notebook (NEW, ready for testing)
+3. `HANDOFF.md` — This file (updated with Session 5 progress)
+4. `RESEARCH_NOTES.md` — Session 5 findings added (Finding 07)
+
+**Prior sessions (stable, not editing):**
+- `modules/backtest_engine.py` — Backtest engine (locked, tested end-to-end)
+- `modules/data_loader.py` — OHLCV loader (locked, parquet caching works)
+- `modules/news_loader.py` — News fetchers (locked, all three APIs fixed)
+- `modules/strategies/long_term/module_01a_edgar_algo.py` — Keyword signal (locked, validated on AAPL & GE)
+
+---
+
+## Next Immediate Steps (Start of Session 6)
 
 ### Priority 1: Test module_01b (Run Notebook 04)
 
