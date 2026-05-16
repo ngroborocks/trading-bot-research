@@ -471,7 +471,12 @@ def fetch_nyt(
                     },
                     timeout=30,
                 )
+                if r.status_code == 429:
+                    print(f"\n[news/nyt] rate-limited, sleeping 60s...")
+                    time.sleep(60)
+                    continue
                 if not r.ok:
+                    print(f"\n[news/nyt] {year} page {page} HTTP {r.status_code}, skipping year")
                     break
                 docs = r.json().get("response", {}).get("docs", [])
                 if not docs:

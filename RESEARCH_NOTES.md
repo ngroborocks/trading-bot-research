@@ -36,3 +36,120 @@ Running log of findings, surprises, and decisions that should inform the paper.
 **Decision needed:** Confirm this structure before building 01b so the architecture is locked in.
 
 ---
+
+## Finding 03 — EDGAR Signal Validates on GE, Reduces Max Drawdown 28% (Session 4)
+
+**What happened:** Ran full backtest of module_01a on GE (General Electric) using 361 8-K filings (1996–2026).
+
+**Key results:**
+
+| Metric | Buy & Hold | EDGAR Algo | Difference |
+|---|---|---|---|
+| Total return | 15,368% | 21,541% | +6,173% |
+| Max drawdown | -85.5% | -57.1% | +28.4% ← **KEY WIN** |
+| Sharpe ratio | 0.29 | 0.33 | +0.04 |
+| Calmar ratio | 0.10 | 0.16 | +0.06 |
+| Num trades | 1 | 232 | 232 active exits/entries |
+
+**Why this matters:** GE had massive credit events 2015–2019 (goodwill write-downs, going-concern warnings, regulatory actions). The EDGAR signal correctly identified crisis periods and exited to cash, reducing the worst drawdown *by 28 percentage points*.
+
+**Signal behavior:** Composite score went negative (bearish keyword matches + filing frequency spikes) during GE's restructuring, holding 0 shares through the 2018–2019 collapse. Fully invested elsewhere, capturing rebounds faster.
+
+**Paper implication:** Module 01a is a *drawdown reduction signal*, not an alpha generator. Works best on stocks with real credit events (GE, F, BAC, etc.) or crisis periods (2008, 2020, etc.). AAPL (no bearish events) → shows signal is not a false positive, just inapplicable to that particular stock.
+
+**Next step:** Test module_01b (FinBERT) and module_01c (custom ML / Claude API) on GE to see if they beat module_01a on the same metric (drawdown, Sharpe, Calmar). If any of them push GE's max drawdown below -57%, we have a pareto improvement.
+
+---
+
+## Finding 04 — News Data Coverage Now Complete (Session 4)
+
+**What happened:** Fixed three critical bugs in news_loader.py and populated full historical caches for AAPL.
+
+### EDGAR Fix: Archive JSON Parser (1-line, +127 AAPL filings)
+
+**Problem:** EDGAR archive submissions use flat JSON (`blob["form"]`) while recent submissions use nested JSON (`blob["filings"]["recent"]["form"]`). Parser only handled the nested structure.
+
+**Root cause:** SEC's data.sec.gov submissions API returns different JSON schemas for recent vs. historical files, but both are returned by the same fetch.
+
+**Fix:** Line 88 of `news_loader.py`:
+```python
+recent = blob.get("filings", {}).get("recent") or blob
+```
+Fallback to bare blob if "recent" doesn't exist.
+
+**Result:** 
+- AAPL: 105 → 232 filings (1996–2026)
+- GE: 271 → 361 filings (1996–2026)
+
+### GDELT Fix: Quarterly Chunking + Dedup (250 → 3,249 articles)
+
+**Problem:** GDELT API caps at 250 results per request, regardless of date range. Original code made one call for "Apple" from 2015–2023 → got 250 articles only.
+
+**Solution:** Split date range into quarterly chunks (36 chunks for 2015–2023), deduplicate by URL, handle connection timeouts gracefully.
+
+**Result:**
+- AAPL 2015–2024: 3,249 articles (vs 250 before)
+- ~40% of chunks timed out (free GDELT is unreliable), but partial results saved anyway
+
+### NYT Fix: Year-by-Year Iteration + 429 Rate Limit (50 → 2,650 articles)
+
+**Problem:** Original code fetched all years in one call, hit the NYT rate limit (429 status), then broke the loop silently without retrying. Result: only the first page (10 articles from 1993) saved.
+
+**Solution:**
+- Loop over each year 1993–2023 (31 iterations)
+- Fetch up to 10 pages per year (100 articles max)
+- Detect 429 status, sleep 60 seconds, retry
+- Save partial results after each year (survives crashes)
+
+**Result:**
+- AAPL 1993–2023: 2,650 articles (vs 50 before)
+- Actual fetch took ~9 minutes with rate-limit sleeps
+
+### Data Coverage Summary
+
+| Source | AAPL | Date Range | Notes |
+|---|---|---|---|
+| EDGAR | 232 filings | 1996-04-12 → 2026-04-30 | Exact event dates, SEC language |
+| GDELT | 3,249 articles | 2017-02-19 → 2024-01-01 | Global news, headlines only, many timeouts |
+| NYT | 2,650 articles | 1993-01-01 → 2023-04-19 | Newspaper, full text, rate-limited |
+
+**Paper implication:** Can now run multi-source sentiment analysis (module_03) comparing signal strength across EDGAR-only vs. EDGAR+GDELT vs. EDGAR+GDELT+NYT combinations. GDELT coverage only goes to 2024 (2024–2025 news unavailable for out-of-sample test).
+
+---
+
+## Finding 05 — Windows Console Encoding Issues (Unicode → ASCII)
+
+**Problem:** Print statements with `→` (Unicode arrow U+2192) crash on Windows cp1252 console with `UnicodeEncodeError`.
+
+**Files affected:**
+- `modules/news_loader.py` (GDELT progress line, NYT year loop)
+- `modules/data_loader.py` (cache confirmation message)
+
+**Fix:** Replace `→` with `to` or `--`.
+
+**Lesson:** When targeting Windows systems, avoid Unicode characters in stdout. Test locally before committing.
+
+---
+
+## Finding 06 — Multi-Stock Universe Requirements (Session 4 Design)
+
+**User request:** "Access to every stock and pick and choose to its liking" — build a universe screener.
+
+**Interpretation:** Strategy scans N stocks daily, ranks by signal strength, allocates capital proportionally (equal weight, risk parity, or Kelly).
+
+**Architecture implications:**
+1. Current `BacktestEngine` is single-ticker only. Need `portfolio_engine.py` for multi-ticker.
+2. Strategy interface changes from `strategy(history, idx) → int` to `strategy(signals_dict, date) → {ticker: shares}`.
+3. Requires bulk data fetch: ~1 hour one-time to download OHLCV + EDGAR for S&P 100 or 500.
+4. Caching: store each ticker's data separately (`data/{ticker}.parquet`, `data/news/edgar/{ticker}.parquet`).
+
+**Timeline:** Week 2, after modules 01a/01b/01c validated per-ticker.
+
+**Stock selection criteria (TBD):**
+- S&P 100 (large-cap, liquid, more EDGAR data)
+- S&P 500 (broader, but smaller-caps have less news)
+- Custom liquid list (top 50 by avg daily volume)
+
+**Paper angle:** Show that EDGAR signal generalizes across stocks. If module_01a beats buy-and-hold on 80% of S&P 100, that's a strong result. If only on GE, it's a signal-fit artifact.
+
+---

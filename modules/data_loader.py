@@ -55,7 +55,7 @@ def load(ticker: str, *, include_holdout: bool = False) -> pd.DataFrame:
         if df.empty:
             raise ValueError(f"No data returned for ticker '{ticker}'")
         df.to_parquet(cache_path)
-        print(f"[data_loader] Saved {len(df):,} rows → {cache_path}")
+        print(f"[data_loader] Saved {len(df):,} rows to {cache_path}")
 
     if not include_holdout:
         df = df[df.index < _HOLDOUT_START]
