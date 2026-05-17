@@ -41,6 +41,7 @@ Usage:
 import os
 import numpy as np
 import pandas as pd
+import torch
 from pathlib import Path
 from transformers import pipeline
 from modules.news_loader import _load_cache

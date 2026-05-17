@@ -35,7 +35,7 @@ Cross-cutting layers (Week 3):
 
 **Final deliverable:** Research paper comparing all module combinations on Sharpe ratio, max drawdown, Calmar ratio, win rate. In-sample (1993–2023) vs out-of-sample (2024–2025).
 
-**Timeline:** 4 weeks. Currently **Day 4 morning (Session 5 — module_01b testing phase)**.
+**Timeline:** 4 weeks. Currently **Day 4 afternoon (Session 6 — module_01c training setup)**.
 
 ---
 
@@ -601,3 +601,4 @@ RTX 4070 Ti (12GB VRAM) + RTX 3060 Ti (8GB) + Ryzen 9.
 2. **Stock universe:** S&P 100? S&P 500? Or focus on 10–20 liquid names?
 3. **Capital allocation:** Start with equal weight or risk parity?
 4. **Out-of-sample test timing:** Run 2024 data once per week, or all at week 4?
+nvidia api key = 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

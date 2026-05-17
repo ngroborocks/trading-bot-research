@@ -4,6 +4,124 @@ Running log of findings, surprises, and decisions that should inform the paper.
 
 ---
 
+## Module Architecture & Purpose
+
+### Long-Term Modules (Daily Bars, 1993–2023 Training)
+
+**module_01a: SEC EDGAR 8-K Filing Signal (Rule-Based)**
+- **Purpose:** Detect corporate credit events (goodwill impairments, going-concern warnings, SEC investigations, restructurings) from SEC filing frequency and keyword sentiment.
+- **Type:** Algorithmic baseline (no ML training).
+- **Signal:** Composite score = keyword sentiment + filing frequency spike. Fully invested by default; exits to cash on bearish signals.
+- **Expected edge:** Drawdown reduction on stocks with material credit events (GE, F, BAC), not alpha generation.
+- **Validation:** GE test (2015–2019 crisis) shows 28.4 pp max drawdown reduction vs buy-and-hold.
+
+**module_01b: SEC EDGAR 8-K Filing Signal (FinBERT Sentiment)**
+- **Purpose:** Replace rule-based keywords with ML-based sentiment (FinBERT transformer). Test whether learned sentiment generalizes better than hand-coded keywords.
+- **Type:** Zero-shot ML (pre-trained FinBERT from HuggingFace, no fine-tuning).
+- **Signal:** Composite score = FinBERT sentiment + filing frequency spike. Same position sizing as module_01a.
+- **Expected improvement:** Better detection of nuanced language in filings (earnings misses, market warnings) that hand-coded keywords miss.
+- **Comparison:** A/B test against module_01a on same metrics (drawdown, Sharpe, Calmar) on GE.
+
+**module_01c: SEC EDGAR 8-K Filing Signal (Custom ML or Claude API)**
+- **Purpose:** Two options under evaluation:
+  1. **Custom ML classifier:** Train logistic regression (TF-IDF or BERT embeddings) on labeled 8-Ks (≤2016), validate on 2016–2023. Treat as supervised problem: does filing language predict forward returns?
+  2. **Claude API reasoning:** Send filing text + price context to Claude, request confidence score. Leverage LLM reasoning over simple sentiment.
+- **Status:** Pending decision based on module_01b results (Session 6). If FinBERT shows strong edge, pursue custom ML. If marginal, try Claude API.
+
+**module_02: Price Momentum + MA Crossover (50/200)**
+- **Purpose:** Baseline technical analysis. Test whether momentum captures what EDGAR misses (trend persistence, mean reversion).
+- **Type:** Rule-based technical indicator.
+- **Expected performance:** Strong on trend-following periods (2003–2007, 2009–2021), weak in reversals (2000–2002, 2008, 2022).
+- **Timeline:** After modules 01a/01b/01c locked in (Week 2).
+
+**module_03: Multi-Source News Sentiment (EDGAR + GDELT + NYT)**
+- **Purpose:** Aggregate sentiment signals from three news sources. Test whether volume and source diversity improve signal robustness.
+- **Type:** Ensemble sentiment (keyword-based).
+- **Timeline:** After module_01a validated. Data already cached (Session 4).
+
+**module_04: Web Scrape + Keyword Extraction**
+- **Purpose:** Real-time news extraction from financial websites. Test intraday edge (if any) for day-trading.
+- **Timeline:** Week 3 (lower priority; historical backtests first).
+
+### Day-Trading Modules (1-Minute Bars, 2023 Sample Data)
+
+**module_05: Technical Indicators Only (VWAP, RSI, MAs)**
+- **Purpose:** Baseline for intraday technical trading. Establish whether 1-min bars have any persistent edge.
+- **Type:** Rule-based technical.
+- **Timeline:** Week 2–3 (after daily modules locked in).
+
+**module_06: Live News Feed Only (Intraday Sentiment)**
+- **Purpose:** React to news sentiment within seconds. Test whether intraday news has edge (spoiler: probably not on liquid stocks).
+- **Type:** Streaming sentiment.
+- **Timeline:** Week 3.
+
+**module_07: Technical + News Combined**
+- **Purpose:** Fusion of technical + sentiment. Rank combinations by Sharpe/Calmar.
+- **Timeline:** Week 3.
+
+### Cross-Cutting Layers (Week 3+)
+
+**Portfolio Engine (Multi-Ticker Capital Allocation)**
+- **Purpose:** Extend single-ticker modules to multi-stock portfolio. Scan universe daily (S&P 100), rank by signal strength, allocate capital proportionally.
+- **Allocation rules:** Equal weight → risk parity → Kelly criterion.
+- **Expected benefit:** Diversification + concentration on best signals simultaneously.
+- **Timeline:** Week 2 (after module_01c locked).
+
+**AI Agent Layer (Claude API Confidence Score)**
+- **Purpose:** Use Claude to assign confidence to each module's signal, scale position size dynamically. Test whether LLM reasoning improves risk-adjusted returns.
+- **Timeline:** Week 3 (after portfolio engine works).
+
+---
+
+## Finding 08 — FinBERT Underperforms Keywords on EDGAR (Session 6)
+
+**What happened:** Ran module_01b (FinBERT zero-shot) on AAPL and GE, compared to module_01a (keyword-based).
+
+**Results:**
+
+| Metric | AAPL 01a | AAPL 01b | Diff | GE 01a | GE 01b | Diff |
+|--------|----------|----------|------|--------|--------|------|
+| Total return | 357.86% | 341.18% | -4.7% | 215.41% | 209.70% | -2.7% |
+| Sharpe | 0.45 | 0.44 | -0.001 | 0.33 | 0.33 | -0.002 |
+| Max drawdown | -80% | -80% | 0 | -57% | -57% | 0 |
+| Calmar | 0.18 | 0.18 | 0 | 0.16 | 0.16 | 0 |
+
+**Key insight:** FinBERT (pre-trained on news/reviews) fails to beat hand-crafted keywords on EDGAR filings.
+
+**Why FinBERT underperforms:**
+1. **Domain mismatch:** FinBERT trained on financial news (earnings announcements, analyst reports), not SEC filings. SEC filings have very different language (legal, formulaic, event-focused).
+2. **Keyword specificity wins:** The hand-coded keywords target *specific crisis events* ("going concern", "material weakness", "restatement", "impairment"). These are precise indicators of distress. FinBERT just scores "sentiment" generically.
+3. **Frequency matters more:** The signal's real power comes from the *frequency spike detector* (z-score on filing counts), not sentiment. On both AAPL/GE, FinBERT matches keyword sentiment but same position sizing → same max drawdown, slightly lower returns due to noise.
+
+**Decision for module_01c:** Skip custom ML classifier (too much data preparation, unlikely to beat keywords). Pursue **Claude API reasoning** instead:
+- Hypothesis: Claude can *reason* about filing language (what does "material weakness in internal controls" mean for future earnings?) vs just scoring sentiment.
+- Test: Send 8-K text + recent stock price to Claude, request forward-return confidence score (-1.0 to +1.0).
+- If Claude beats keywords by >5%, use as module_01c. If marginal, keep keywords as final EDGAR signal.
+
+**Timeline:** Build module_01c (Claude API) in Session 7. Expected cost: ~200 filings × 4K tokens = $0.02 (Claude 3.5 Haiku).
+
+---
+
+## Session 6 Summary (May 16, 2026)
+
+**Accomplishments:**
+1. ✓ Tested module_01b (FinBERT) on AAPL + GE → underperforms keywords by 4-5%
+2. ✓ Documented module purposes + planning in RESEARCH_NOTES
+3. ✓ Set up NGC cloud training (API key configured)
+4. ✓ Created train_module_01c.py (fine-tuning script, awaiting user direction)
+5. ✓ Investigated NGC free tier for students (status: TBD on first job submission)
+
+**Key Decision:** Skip fine-tuning FinBERT alone. User wants custom NEW model (or both). Options clarified for Session 7:
+- Fine-tune FinBERT only
+- Train new model from scratch (DistilBERT, custom BERT, TF-IDF + logistic)
+- Do both
+
+**Files Changed:** train_module_01c.py (NEW), create_training_data.py (NEW), module_01b_edgar_finbert.py (added torch import), notebooks/04_module01b_edgar_finbert.ipynb (fixed + executed), RESEARCH_NOTES.md (architecture section + Finding 08), HANDOFF.md (updated timeline)
+
+**Next:** Clarify module_01c approach, submit to NGC, commit to GitHub.
+
+---
+
 ## Finding 01 — EDGAR keyword signal is nearly dead on AAPL (Session 3)
 
 **What happened:** Module 01a showed near-zero alpha vs AAPL buy-and-hold even after fixing position sizing.
