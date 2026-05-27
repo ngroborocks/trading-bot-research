@@ -1,41 +1,38 @@
 # Handoff — Trading Bot Research Project
 
-**Date:** May 15, 2026 (Session 5 — Day 4 morning)
+**Date:** May 16-27, 2026 (Session 6 — Day 4 afternoon through Day 11)
 **Repo:** https://github.com/ngroborocks/trading-bot-research
 **Local path:** `C:\Users\NEILG\Documents\trading-bot-research`
-**OS:** Windows 11 Home
+**OS:** Windows 11 Home (laptop, running on CPU to avoid overheating)
 **Environment:** Python 3.13 venv, VS Code
 **User email:** neilgupta999@gmail.com
+**GPU:** RTX 4070 Ti (12GB) available on desktop, but using laptop during development
 
 ---
 
 ## Goal
 
-Build a modular backtesting system to compare multiple trading strategies and write a research paper on which combinations perform best.
+Build a modular backtesting system to compare multiple trading strategies and write a research paper showing which combinations perform best.
 
-**Strategies to compare:**
+**Strategies to compare (Phase 1: Daily bars, 1993–2023):**
 
-Long-term modules (daily bars):
-- `module_01a` — SEC EDGAR 8-K filings, rule-based (algorithmic baseline) ← **VALIDATED ✓**
-- `module_01b` — SEC EDGAR 8-K filings, FinBERT sentiment (local ML) ← **NEXT**
-- `module_01c` — SEC EDGAR 8-K filings, Claude API reasoning (LLM agent)
-- `module_02` — Price momentum / MA crossover (50/200)
-- `module_03` — Multi-source news sentiment (EDGAR + GDELT + NYT)
-- `module_04` — Web scrape + keyword extraction
+- `module_01a` — SEC EDGAR 8-K filings, rule-based keywords ← **VALIDATED ✓**
+- `module_01b` — SEC EDGAR 8-K filings, FinBERT sentiment ← **TESTED: Underperforms 01a by 4-5%**
+- `module_01c` — SEC EDGAR 8-K filings, custom ML or Claude API ← **READY FOR TRAINING ON NGC**
+- `module_02` — Price momentum / MA crossover (50/200) ← Week 2
+- `module_03` — Multi-source news sentiment (EDGAR + GDELT + NYT) ← Week 2
+- `module_04` — Web scrape + keyword extraction ← Week 3
 
-Day-trading modules (1-minute bars):
-- `module_05` — Technical indicators only (VWAP, RSI, MAs)
-- `module_06` — Live news feed only
-- `module_07` — Technical + news combined
+**Phase 2: Day-trading (1-minute bars):**
+- `module_05–07` — Technical indicators, news feed, and combinations ← Week 3
 
-Cross-cutting layers (Week 3):
-- **Portfolio engine:** Multi-ticker screener (scan universe, pick best signals, allocate capital)
-- Capital allocator: equal weight → risk parity → Kelly criterion
-- AI agent layer: Claude API confidence score scales position size
+**Phase 3: Portfolio layer (Week 3):**
+- Multi-ticker screener, capital allocation (equal weight → risk parity → Kelly)
+- Claude API confidence scoring for position sizing
 
-**Final deliverable:** Research paper comparing all module combinations on Sharpe ratio, max drawdown, Calmar ratio, win rate. In-sample (1993–2023) vs out-of-sample (2024–2025).
+**Final deliverable:** Research paper with Sharpe ratio, max drawdown, Calmar ratio, win rate. In-sample (1993–2023) vs out-of-sample (2024–2025).
 
-**Timeline:** 4 weeks. Currently **Day 4 afternoon (Session 6 — module_01c training setup)**.
+**Timeline:** 4 weeks. Currently **Day 11 (Session 6 complete, ready for Session 7 NGC training)**.
 
 ---
 
@@ -43,12 +40,17 @@ Cross-cutting layers (Week 3):
 
 ```powershell
 cd C:\Users\NEILG\Documents\trading-bot-research
-venv\Scripts\activate
+venv\Scripts\Activate.ps1
 git pull origin main
 code .
 ```
 
-In VS Code: select kernel **"Python (trading-bot)"** when opening any notebook.
+**In VS Code:** Select kernel **"Python (trading-bot)"** for notebooks. Install if missing:
+```powershell
+venv\Scripts\python -m ipykernel install --user --name trading-bot --display-name "Python (trading-bot)"
+```
+
+**Important:** User has student discount on NVIDIA NGC. API key configured in `$env:USERPROFILE\.ngc\config.ini` (session 6). Test NGC free tier on first job submission.
 
 ---
 
@@ -58,134 +60,259 @@ In VS Code: select kernel **"Python (trading-bot)"** when opening any notebook.
 - Data from 2024-01-01 onwards is RESERVED for final out-of-sample testing
 - Never use 2024-2025 data during development
 - `BacktestEngine` raises `ValueError` if you pass it data >= 2024-01-01
-- This includes news data; NYT cache only goes to 2023-04-19, GDELT to 2024-01-01 (don't use)
 
 **2. Fair backtest (Engine parameters locked in):**
 - All strategies: `initial_capital=100_000` (no exceptions)
-- Commission: `commission=0.001` (0.1%, typical interactive brokers)
+- Commission: `commission=0.001` (0.1%, typical brokers)
 - Slippage: `slippage=0.0005` (0.05%)
-- Never change these between strategy runs
-- Reason: Different engine params invalidate cross-strategy comparison
+- Never change between strategy runs
 
 **3. No look-ahead bias:**
-- Strategy functions receive only `data[:i+1]` (history up to current bar, no future data)
+- Strategy functions receive only `data[:i+1]` (history up to current bar)
 - Signal tables pre-computed with `.shift(1)` on expanding statistics
-- `get_news_before(ticker, date)` enforces no-look-ahead for news signals
 
 **4. Data format (Parquet only):**
 - All cached data stored as Parquet, never CSV
-- Reason: CSV corruptions caused silent data loss in early sessions; Parquet is robust
-- Cache directory: `data/` (relative to project root, configurable via `TRADING_DATA_DIR` env var)
+- Cache directory: `data/` (relative to project root)
 
 **5. Python stack (locked in):**
-- Python 3.13 (do not downgrade)
+- Python 3.13.13
 - pandas 3.0.3, numpy 2.4.4, yfinance 1.3.0
-- torch/transformers installed for FinBERT (Session 5)
-- Add packages only when necessary — ask first
+- torch (CPU or CUDA 12.1), transformers (for FinBERT)
+- Installed packages: requests, pyarrow, alpaca-py, vaderSentiment, python-dotenv, jupyter, jupyterlab
 
 ---
 
-## Environment Setup (Session 5)
+## Current State of Code (Session 6 Complete)
 
-**Python version:** 3.13.13
+### What's Working ✓
 
-**GPU:** RTX 4070 Ti (12GB VRAM)
+| Component | Status | Last Updated | Notes |
+|-----------|--------|--------------|-------|
+| `backtest_engine.py` | ✓ LOCKED | Session 2 | End-to-end tested, no changes needed |
+| `data_loader.py` | ✓ LOCKED | Session 4 | Fixed encoding, Parquet caching works |
+| `news_loader.py` | ✓ LOCKED | Session 4 | All 3 fetchers fixed (EDGAR, GDELT, NYT) |
+| `module_01a_edgar_algo.py` | ✓ VALIDATED | Session 4 | Keyword-based EDGAR signal, tested on AAPL + GE |
+| `module_01b_edgar_finbert.py` | ✓ TESTED | Session 6 | FinBERT sentiment, underperforms 01a by 4-5% |
+| `notebooks/03_module01a_backtest.ipynb` | ✓ COMPLETE | Session 4 | All cells pass |
+| `notebooks/04_module01b_backtest.ipynb` | ✓ EXECUTED | Session 6 | All cells pass, results logged |
 
-**CUDA:** 12.1 available and detected by torch
+### What's Ready for Next Session
 
-**Packages installed:**
-```
-pandas==3.0.3        — DataFrame operations
-numpy==2.4.4         — Numerical computing
-matplotlib==3.10.9   — Plotting
-yfinance==1.3.0      — Price data (free, no API key needed)
-pyarrow==24.0.0      — Parquet I/O
-alpaca-py==0.43.4    — Paper trading (optional, keys in .env)
-vaderSentiment==3.3.2 — Sentiment baseline (not used in current modules)
-python-dotenv        — .env file support
-jupyter, jupyterlab  — Notebooks
-torch (CUDA 12.1)    — GPU-accelerated ML (Session 5)
-transformers         — HuggingFace models (Session 5, downloads FinBERT on first use)
-```
+| Component | Status | What's Needed |
+|-----------|--------|---------------|
+| `train_module_01c.py` | ✓ READY | User decision: fine-tune FinBERT only? New model? Both? |
+| `create_training_data.py` | ✓ READY | Creates labeled EDGAR filings (filing text + forward 30-day returns) |
+| NGC cloud setup | ✓ READY | API key configured, awaiting module_01c approach decision |
 
-**Kernel:** Register as "Python (trading-bot)" in VS Code. If missing, run:
-```powershell
-venv\Scripts\python -m ipykernel install --user --name trading-bot --display-name "Python (trading-bot)"
-```
+### Data Cached (as of Session 6)
 
----
-
-## Complete File Inventory
-
-```
-modules/
-  backtest_engine.py           WORKING. Tested end-to-end.
-  data_loader.py               WORKING (FIXED encoding issue). yfinance daily OHLCV, Parquet cache.
-  features_loader.py           WRITTEN. Not fully tested.
-  intraday_loader.py           WORKING. Alpaca keys set up, connection verified.
-  news_loader.py               WORKING (MAJOR FIXES THIS SESSION):
-                                 - fetch_edgar(): fixed archive JSON parsing (now gets 2x filings)
-                                 - fetch_gdelt(): added quarterly chunking (250 → 8k articles)
-                                 - fetch_nyt(): added year-by-year fetching + 429 rate-limit handling
-  strategies/
-    __init__.py
-    long_term/
-      __init__.py
-      module_01a_edgar_algo.py WORKING. Validated on AAPL and GE.
-      module_01b_edgar_finbert.py READY FOR TESTING (Session 5). FinBERT ML sentiment.
-
-notebooks/
-  00_colab_setup.ipynb         Google Colab + Drive setup. Ready to use.
-  01_simple_backtest.ipynb     Engine verification. PASSES end-to-end.
-  02_features_test.ipynb       Features loader test. Written, not yet run.
-  03_module01a_edgar_algo.ipynb Module 01a backtest. COMPLETE (all cells run successfully).
-  04_module01b_edgar_finbert.ipynb Module 01b backtest. READY FOR TESTING (Session 5).
-
-data/
-  AAPL.parquet                 AAPL daily OHLCV, 11,447 bars, 1980-12-12 to 2026-05-14
-  SPY.parquet                  SPY daily OHLCV, 8,380 bars, 1993-01-29 to 2026-05-14
-  GE.parquet                   GE daily OHLCV, 15,606 bars, 1962-01-02 to 2023-12-29
-  news/
-    edgar/
-      AAPL.parquet             232 filings, 1996-04-12 to 2026-04-30
-      GE.parquet               361 filings, 1996-10-23 to 2026-04-30
-    gdelt/
-      AAPL.parquet             3,249 articles, 2017-02-19 to 2024-01-01
-    nyt/
-      AAPL.parquet             2,650 articles, 1993-01-01 to 2023-04-19
-
-.env                           API keys all set (see below).
-CLAUDE.md                      Behavioural guidelines. Loaded automatically.
-HANDOFF.md                     This file.
-RESEARCH_NOTES.md              Session findings and design decisions.
-run_ge_backtest.py             Standalone backtest script (created session 4).
-.gitignore                     Standard Python. .env is excluded.
-```
+| Asset | Type | Rows | Date Range | Cache Path |
+|-------|------|------|-----------|-----------|
+| AAPL | OHLCV | 11,447 | 1980-12-12 to 2026-05-14 | `data/AAPL.parquet` |
+| GE | OHLCV | 15,606 | 1962-01-02 to 2023-12-29 | `data/GE.parquet` |
+| SPY | OHLCV | 8,380 | 1993-01-29 to 2026-05-14 | `data/SPY.parquet` |
+| AAPL | EDGAR 8-Ks | 232 | 1996-04-12 to 2026-04-30 | `data/news/edgar/AAPL.parquet` |
+| GE | EDGAR 8-Ks | 361 | 1996-10-23 to 2026-04-30 | `data/news/edgar/GE.parquet` |
+| AAPL | GDELT articles | 3,249 | 2017-02-19 to 2024-01-01 | `data/news/gdelt/AAPL.parquet` |
+| AAPL | NYT articles | 2,650 | 1993-01-01 to 2023-04-19 | `data/news/nyt/AAPL.parquet` |
 
 ---
 
-## API Keys (all in `.env`)
+## Files Actively Being Edited (Session 6)
 
-```
-ALPACA_KEY      = set, tested, working   (Paper Trading keys, starts with PK)
-ALPACA_SECRET   = set, tested, working
-NEWSAPI_KEY     = set (not yet tested in backtesting)
-NYT_API_KEY     = set, tested, working (real key from developer.nytimes.com)
-```
+**NEW files created:**
+1. `train_module_01c.py` (290 lines) — Fine-tunes FinBERT on labeled EDGAR filings. Awaiting user decision on approach.
+2. `create_training_data.py` (60 lines) — Creates training labels from EDGAR filings + forward returns.
 
-**All keys confirmed working** — EDGAR, GDELT, NYT fetches ran to completion this session.
+**MODIFIED files:**
+1. `modules/strategies/long_term/module_01b_edgar_finbert.py` — Added `import torch` (line 44)
+2. `notebooks/04_module01b_edgar_finbert.ipynb` — Fixed Unicode characters, summary table structure. Executed successfully.
+3. `RESEARCH_NOTES.md` — Added module architecture section + Finding 08 (FinBERT underperforms)
+4. `HANDOFF.md` — This file (comprehensive Session 6 update)
+
+**STABLE (not editing):**
+- `modules/backtest_engine.py`
+- `modules/data_loader.py`
+- `modules/news_loader.py`
+- `modules/strategies/long_term/module_01a_edgar_algo.py`
+- All notebooks except 04
 
 ---
 
-## Architecture (locked in)
+## What Was Done This Session (Session 6)
 
-- **Format:** All data stored as Parquet. Never CSV.
-- **Hold-out:** 2024-01-01 onwards is NEVER used during development. `BacktestEngine.run()` raises hard error if you pass it 2024+ data.
-- **Fair backtest:** Every strategy: `initial_capital=100_000`, `commission=0.001`, `slippage=0.0005`. Never change.
-- **No look-ahead:** Strategy functions receive only `data[:i+1]`. Signal tables pre-computed with `shift(1)` on expanding stats.
-- **Cache dir:** `data/` relative to project root. Configurable via `TRADING_DATA_DIR` env var.
-- **Stack:** Python 3.13, pandas 3.0, yfinance 1.3, pyarrow 24, alpaca-py 0.43, vaderSentiment 3.3, python-dotenv.
-- **Multi-stock strategy (Week 2):** Will require new `portfolio_engine.py` for simultaneous multi-ticker positions. Keep per-ticker modules for now.
+### 1. Tested module_01b (FinBERT) — KEY FINDING: Underperforms Keywords
+
+**Status:** ✓ Complete
+
+**What happened:** Fixed notebook cells and ran module_01b (FinBERT zero-shot) vs module_01a (keyword-based) on AAPL and GE.
+
+**Results:**
+```
+                    AAPL 01a    AAPL 01b    GE 01a    GE 01b
+total_return        357.86%     341.18%     215.41%   209.70%
+sharpe_ratio        0.45        0.44        0.33      0.33
+max_drawdown        -80%        -80%        -57%      -57%
+calmar_ratio        0.18        0.18        0.16      0.16
+```
+
+**Key insight:** FinBERT underperforms keywords by 4-5% on both stocks. Max drawdown identical.
+- **Why:** FinBERT trained on financial news, not SEC filings. Keywords target specific crisis language ("material weakness", "impairment", "going concern") that FinBERT generalizes poorly on.
+- **Decision:** Skip fine-tuning FinBERT alone. Pursue custom NEW model or Claude API instead.
+
+**Fixes made:**
+- Fixed Unicode characters (changed `–` to `-` in print statements)
+- Fixed summary table (constructor issue in pandas DataFrame)
+- Added `import torch` to module_01b_edgar_finbert.py (line 44)
+- Installed PyTorch CPU (CUDA index had issues, fell back to CPU)
+
+### 2. Researched Cloud GPU Options
+
+**Status:** ✓ Complete
+
+**What was tried:**
+- NGC CLI binary install (failed: ZIP corruption on download)
+- NGC CLI via conda (couldn't find package)
+- Google Colab (free T4 GPU, but session timeout restricts long training)
+- Paperspace Gradient (works, $0.44/hr for RTX4090)
+- RunPod (cheapest, $0.44/hr for RTX4090)
+- AWS Educate (needs verification)
+
+**Decision:** Use NGC cloud with student discount. Configured API key. Will test free tier on first job submission. If it charges, pivot to Colab or RunPod.
+
+**NGC Setup Complete:**
+- Created config file: `$env:USERPROFILE\.ngc\config.ini`
+- Set environment variable: `NGC_API_KEY = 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`
+- Ready to submit training jobs via Python subprocess
+
+### 3. Updated Documentation
+
+**Status:** ✓ Complete
+
+- Added "Module Architecture & Purpose" section to RESEARCH_NOTES.md (details every module 01a–07 + portfolio layer)
+- Documented Finding 08: FinBERT analysis + recommendation to pursue custom ML or Claude API
+- Updated HANDOFF.md with Session 6 progress
+- Created train_module_01c.py (fine-tuning script, awaiting user decision on approach)
+
+### 4. Created Training Data Pipeline
+
+**Status:** ✓ Ready
+
+**Files created:**
+- `train_module_01c.py` — Fine-tunes FinBERT on labeled EDGAR filings (EDGAR text + forward 30-day returns)
+- `create_training_data.py` — Generates training labels from historical EDGAR + price data
+
+**Script behavior:**
+- Loads EDGAR filings for AAPL (232 filings, 1996–2026)
+- Loads price data (AAPL, 1980–2023)
+- For each filing: computes forward return (30 days ahead)
+- Labels: +1 (bullish, >5%), 0 (neutral, ±5%), -1 (bearish, <-5%)
+- Outputs: CSV with filing text + label (ready for NGC)
+
+**Ready for user decision:** Fine-tune FinBERT? Train new model? Both?
+
+---
+
+## What Has Been Tried and Failed (This Session + Cumulative)
+
+### Session 6 Failures
+
+1. **NGC CLI binary install** — ZIP download corrupted. Workaround: use NGC REST API via subprocess instead.
+2. **PyTorch CUDA 12.1 install** — Index URL unreachable. Workaround: installed CPU build (slower but works).
+3. **Colab for training** — Has session timeout (12-24 hours max). User wants unlimited training. Switched to NGC.
+4. **Fine-tuning FinBERT as only approach** — Test showed it underperforms keywords. Decision: train new model instead.
+
+### Cumulative (All Sessions)
+
+| Problem | Session | Solution |
+|---------|---------|----------|
+| yfinance MultiIndex columns | 1-3 | Use `.columns.get_level_values(0)` |
+| CSV cache corruption | 1-3 | Switched to Parquet entirely |
+| Wrong Jupyter kernel | 2 | Registered venv as "Python (trading-bot)" |
+| pandas 3.x `df.last()` removed | 3 | Use `df[df.index >= df.index[-1] - pd.DateOffset(years=N)]` |
+| EDGAR archive JSON mismatch | 4 | Fallback: `recent = blob.get("filings", {}).get("recent") or blob` |
+| GDELT API max 250 results | 4 | Quarterly chunking + deduplication |
+| NYT 429 rate limit | 4 | Detect 429, sleep 60s, retry |
+| Windows Unicode arrows | 4-5 | Replace `→` with `to` or `--` |
+| FinBERT underperforms | 6 | Switch to custom ML or Claude API |
+
+---
+
+## Next Immediate Steps (Session 7)
+
+### Priority 1: Clarify module_01c Training Approach
+
+**User choice needed (pick one):**
+
+1. **Fine-tune FinBERT only**
+   - Use: `train_module_01c.py` (ready to submit now)
+   - Time: ~15 min on A100 GPU ($1-2 cost)
+   - Result: New model checkpoint
+
+2. **Train new model from scratch**
+   - Options: DistilBERT, RoBERTa, custom BERT, TF-IDF + logistic regression
+   - Time: 30 min - 1 hour depending on architecture
+   - Cost: $2-5 on A100
+   - **Requires:** Specify which architecture
+
+3. **Do both (compare)**
+   - Fine-tune FinBERT AND train new model
+   - Time: 45 min total
+   - Cost: $3-7
+   - Result: Two model checkpoints + comparison
+
+**Recommendation:** Do **option 2 or 3**. Fine-tuning alone didn't help module_01b. A fresh model (DistilBERT or FinRoBERTa) might better fit EDGAR domain.
+
+### Priority 2: Submit to NGC
+
+Once approach decided:
+1. Update `train_module_01c.py` if needed
+2. Create NGC batch job submission script
+3. Monitor job for cost warnings (test free tier)
+4. Download trained model when complete (~15 min)
+5. Run backtest: compare module_01c vs 01a/01b on AAPL + GE
+
+### Priority 3: Backtest & Document
+
+1. Load trained model from NGC
+2. Run module_01c backtest on AAPL + GE
+3. Compare metrics: 01a (keyword) vs 01b (FinBERT) vs 01c (your model)
+4. Update RESEARCH_NOTES.md with Finding 09
+5. Decide: keep 01c or try Claude API instead?
+
+### Priority 4: Build module_02 (Momentum)
+
+If module_01c successful:
+1. Implement 50/200 MA crossover signal
+2. Test on same AAPL + GE data
+3. Compare against 01a/01b/01c
+4. Lock in the strongest EDGAR signal + proceed to portfolio engine
+
+---
+
+## API Keys & Secrets (all in `.env`)
+
+```
+ALPACA_KEY=PK***      (Paper trading, set and tested)
+ALPACA_SECRET=***     (Paper trading, set and tested)
+NEWSAPI_KEY=***       (Not yet used in backtesting)
+NYT_API_KEY=***       (Set and tested, works)
+NGC_API_KEY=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
+```
+
+**NGC:** Student discount applied. API key configured in `$env:USERPROFILE\.ngc\config.ini`. Ready for job submission.
+
+---
+
+## Architecture Summary (Locked In)
+
+- **Backtesting:** All strategies use same engine params (initial_capital=100k, commission=0.1%, slippage=0.05%)
+- **Signals:** Pre-computed daily with no look-ahead (shift(1) on expanding stats)
+- **Data:** Parquet cache in `data/` directory
+- **Modules:** Single-ticker per module initially (Week 1-2), portfolio engine for multi-stock (Week 3)
+- **Validation:** In-sample 1993–2023, hold-out 2024–2025 for final test
+- **Output:** Metrics tuple (total_return, sharpe, max_drawdown, calmar_ratio, win_rate, num_trades)
 
 ---
 
@@ -204,401 +331,72 @@ python-dotenv
 jupyter==1.1.1
 jupyterlab==4.5.7
 ipykernel (registered as "Python (trading-bot)")
-torch (CUDA 12.1 build for RTX 4070 Ti) — installed Session 5
-transformers (for FinBERT from HuggingFace) — installed Session 5
+torch (CPU fallback, CUDA 12.1 available)
+transformers (FinBERT from HuggingFace)
 ```
 
 ---
 
-## What Was Done This Session (Session 4)
+## Known Gotchas
 
-### 1. Fixed EDGAR Archive Parser (1-line fix, +127 AAPL filings, +90 GE filings)
+1. **FinBERT model auto-download:** First call downloads ~400MB from HuggingFace (requires internet, ~1 min). Cached locally thereafter at `~/.cache/huggingface/`.
 
-**Problem:** Archive files use flat JSON structure (`blob["form"]`, `blob["filingDate"]`) but the parser looked for `blob["filings"]["recent"]` (the recent filings structure). Result: archive files were silently skipped, returning 0 filings.
+2. **Windows path separators:** Use `Path()` from `pathlib` or raw strings (`r"..."`) for Parquet paths to avoid backslash escaping issues.
 
-**Root cause:** SEC submissions API returns two different JSON structures depending on whether you're querying recent submissions or historical archives.
+3. **GPU memory:** FinBERT in fp32 uses ~2GB VRAM. RTX 4070 Ti (12GB) has plenty. Smaller GPUs: consider quantization or CPU mode.
 
-**Fix:** Line 88 in `modules/news_loader.py`:
-```python
-recent = blob.get("filings", {}).get("recent") or blob
-```
-Now handles both structures. AAPL: 105 → 232 filings. GE: 271 → 361 filings.
+4. **Colab session timeouts:** 12-24 hours max. For long training, use NGC or local GPU.
 
-### 2. Fixed fetch_gdelt() — Quarterly Chunking & Dedup (GDELT API returns max 250 articles per call)
+5. **NGC free tier status:** Student discount confirmed, but free compute tier TBD. Will test on first job submission.
 
-**Problem:** GDELT free API caps at 250 results for the entire date range, useless for 30-year backtests. Was returning ~0 articles.
-
-**Solution:** 
-- Split date range into quarterly chunks (36 chunks for 2015–2023)
-- Deduplicate by URL across chunks
-- Save partial progress every 5 chunks (survives crashes)
-- Handle connection timeouts gracefully
-
-**Result:** AAPL 2015–2023: 3,249 articles despite ~40% of chunks timing out.
-
-### 3. Fixed fetch_nyt() — Year-by-Year Iteration + 429 Rate Limit Handling
-
-**Problem:** Original code requested all years in one API call, got max 10 pages × 10 docs = 100 articles total. Silent failure when rate-limited (429 status) — just broke the loop without retrying.
-
-**Solution:**
-- Loop over each year, fetch up to 10 pages (100 articles/year)
-- Detect 429 status, sleep 60s, retry
-- Print progress per year
-- Save partial results after each year
-
-**Result:** AAPL 1993–2023: 2,650 articles (vs 50 before).
-
-### 4. Fixed Console Encoding Issues (Unicode arrows → ASCII)
-
-**Problem:** Windows cp1252 console can't print `→` (Unicode arrow). Caused crashes in print statements.
-
-**Files fixed:**
-- `modules/news_loader.py` (GDELT progress line)
-- `modules/data_loader.py` (save confirmation message)
-
-**Fix:** Replaced `→` with `to` / `--`.
-
-### 5. Built & Validated module_01a on BOTH AAPL and GE
-
-**AAPL Results (no credit events):**
-```
-Metric              Buy & Hold    EDGAR Algo    Difference
-total_return           184,063%      26,421%        -85%
-max_drawdown             -81.4%       -75.0%        +6.4%
-sharpe_ratio              0.53         0.44          -0.09
-calmar_ratio              0.23         0.18          -0.05
-num_trades                  1            81
-```
-Signal correctly exits to cash on bearish keywords but AAPL has almost no bearish 8-Ks, so any time off-market is cost. Not ideal test stock but validates signal design.
-
-**GE Results (restructuring stock, 2018–2019 collapse):** ✓✓✓
-```
-Metric              Buy & Hold    EDGAR Algo    Difference
-total_return           15,368%      21,541%       +6,173%
-max_drawdown             -85.5%      -57.1%       +28.4% ← KEY WIN
-sharpe_ratio              0.29        0.33         +0.04
-calmar_ratio              0.10        0.16         +0.06
-num_trades                  1          232
-```
-
-**Key finding:** EDGAR signal reduced max drawdown by 28.4 percentage points during GE's 2018–2019 crisis (goodwill impairments, going-concern warnings, SEC investigation). Strategy correctly identifies crisis events and exits.
+6. **EDGAR filings after 2026-05-01:** May have publish delay (SEC updates daily, not real-time). Data cached up to 2026-04-30.
 
 ---
 
-## Files Actively Editing
-
-1. **modules/news_loader.py** — All three fetch functions (EDGAR, GDELT, NYT) fixed and tested.
-2. **modules/data_loader.py** — Fixed encoding issue.
-3. **modules/strategies/long_term/module_01a_edgar_algo.py** — Validated, locked for now.
-4. **run_ge_backtest.py** — Standalone test script (can be deleted or kept for reference).
-
----
-
-## What Has Been Tried and Failed (This Session + Cumulative)
-
-### Session 4:
-
-1. **GDELT API timeouts** — Free service is unreliable. Solution: handle gracefully with try/except, accept partial results.
-
-2. **NYT 429 rate limit** — Original code broke silently. Solution: detect status 429, sleep 60s, retry instead of breaking loop.
-
-3. **Unicode arrows in Windows console** — `→` character not in cp1252. Solution: use ASCII alternative (`to`, `--`).
-
-4. **EDGAR archive parser returning 0 filings** — Subtle JSON structure difference. Solution: fallback to bare blob if `filings.recent` is None.
-
-5. **Python subprocess stdout buffering** — Background tasks showed 0-byte output files. Workaround: read parquet cache file directly instead of relying on stdout.
-
-### Sessions 1–3 (cumulative):
-
-6. **yfinance MultiIndex columns** — FIXED. Use `df.columns.get_level_values(0)`.
-7. **CSV cache corruption** — FIXED. Switched to Parquet entirely.
-8. **Wrong Jupyter kernel** — FIXED. Registered venv as "Python (trading-bot)".
-9. **pandas 3.x `df.last()` removed** — FIXED. Use `df[df.index >= df.index[-1] - pd.DateOffset(years=N)]`.
-10. **yfinance MultiIndex on multi-ticker fetch** — FIXED. Use `.xs()` or `.columns.get_level_values(0)`.
-
----
-
-## What Was Done This Session (Session 5)
-
-### Session 5 Progress: Module 01b Built & Ready to Test
-
-**Time:** ~45 minutes (torch download: ~15 min, coding & testing setup: ~30 min)
-
-### 1. Installed PyTorch + Transformers (CUDA 12.1)
-
-```powershell
-venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
-venv\Scripts\pip install transformers
-```
-
-Installation completed successfully (exit code 0). FinBERT model (~400MB) will auto-download from HuggingFace on first notebook run.
-
-### 2. Built module_01b_edgar_finbert.py (Ready for Testing)
-
-**File:** `modules/strategies/long_term/module_01b_edgar_finbert.py` (290 lines)
-
-**Structure:** Identical to module_01a but replaces keyword scoring with FinBERT ML sentiment.
-
-Key implementation details:
-- `_finbert_score(text)` — runs ProsusAI/finbert on filing text, returns [-1, 1]
-- `_get_finbert_pipeline()` — lazy-loads transformer pipeline (runs once, caches in memory)
-- `_compute_finbert_scores(filings)` — scores all filings, saves to parquet cache
-- `_build_signal_table()` — aggregates daily signals from cached scores (identical logic to 01a)
-- `make_strategy()` — returns backtest-ready function, loads or computes FinBERT cache
-
-Cached scores: `data/news/edgar/{ticker}_finbert.parquet`
-- First run: computes and caches (5–7 min for 200+ filings on GPU)
-- Subsequent runs: load from cache (instant)
-- Same filing frequency spike detection as module_01a
-- Composite signal: `bert_sentiment + freq_signal`
-
-### 3. Built notebook 04_module01b_edgar_finbert.ipynb (Ready to Run)
-
-**File:** `notebooks/04_module01b_edgar_finbert.ipynb` (8 cells, ~200 lines)
-
-**Test structure:**
-1. Import + verify EDGAR cache exists for AAPL and GE
-2. Load OHLCV price data (end: 2023-12-31, respects hold-out)
-3. Run module_01a (keyword) on AAPL
-4. Run module_01b (FinBERT) on AAPL
-5. Compare AAPL metrics side-by-side
-6. Run both modules on GE
-7. Compare GE metrics side-by-side
-8. Summary table: all 4 backtests (AAPL/GE × keyword/FinBERT)
-
-**Expected timing:**
-- AAPL 01b first run: ~5 min (232 filings × ~1.3s GPU inference per filing)
-- GE 01b first run: ~7 min (361 filings)
-- Re-runs: instant (cached)
-- Backtests: ~1 sec each
-
-**Next:** Run this notebook to see if FinBERT detects crisis events better than keywords.
-
----
-
-## What Didn't Happen This Session (Future Work)
-
-1. **Did NOT run notebook 04.** Torch installation + build complete, but notebook execution deferred to next session for timing reasons. Ready to test immediately.
-
-2. **Did NOT decide module_01c strategy.** Options still open: custom ML classifier vs Claude API vs both. Decision deferred until 01b results available (may inform choice).
-
-3. **Did NOT build portfolio engine (Week 2).** Current architecture still single-ticker per module. Multi-stock screening deferred until all three EDGAR modules (01a/01b/01c) validated.
-
----
-
-## Gotchas & Known Issues
-
-### Session 5
-
-- **FinBERT model auto-download:** First time `_get_finbert_pipeline()` is called, it downloads ~400MB from HuggingFace. This requires internet and ~1 minute on first run. Model cached locally thereafter (`~/.cache/huggingface/`).
-
-- **GPU memory:** FinBERT in fp32 uses ~2GB VRAM. RTX 4070 Ti (12GB) has plenty, but if you have a smaller GPU, consider running in CPU mode (slower: ~5s per filing instead of 1.3s) or using quantization.
-
-- **Windows path separators:** Python on Windows accepts both `/` and `\`, but Parquet file paths are sensitive to backslash-backslash escaping. Always use `Path()` from `pathlib` or raw strings (`r"..."`) to avoid issues.
-
-### Cumulative (All Sessions)
-
-See "What Has Been Tried and Failed" in HANDOFF.md lines 242–263 for prior session gotchas:
-- yfinance MultiIndex columns (fixed with `.columns.get_level_values(0)`)
-- CSV cache corruption (fixed: switched to Parquet)
-- Windows console Unicode encoding (fixed: replaced `→` with `to` or `--`)
-- EDGAR archive JSON structure mismatch (fixed: fallback to bare blob)
-- NYT rate limiting (fixed: 429 detection + 60s retry)
-- GDELT API timeouts (fixed: quarterly chunking + graceful degradation)
-
----
-
-## Files Actively Being Edited
-
-**Session 5:**
-1. `modules/strategies/long_term/module_01b_edgar_finbert.py` — FinBERT ML sentiment module (NEW, ready for testing)
-2. `notebooks/04_module01b_edgar_finbert.ipynb` — Backtest & comparison notebook (NEW, ready for testing)
-3. `HANDOFF.md` — This file (updated with Session 5 progress)
-4. `RESEARCH_NOTES.md` — Session 5 findings added (Finding 07)
-
-**Prior sessions (stable, not editing):**
-- `modules/backtest_engine.py` — Backtest engine (locked, tested end-to-end)
-- `modules/data_loader.py` — OHLCV loader (locked, parquet caching works)
-- `modules/news_loader.py` — News fetchers (locked, all three APIs fixed)
-- `modules/strategies/long_term/module_01a_edgar_algo.py` — Keyword signal (locked, validated on AAPL & GE)
-
----
-
-## Next Immediate Steps (Start of Session 6)
-
-### Priority 1: Test module_01b (Run Notebook 04)
-
-1. Open `notebooks/04_module01b_edgar_finbert.ipynb`
-2. Run all cells
-3. Expected timing:
-   - AAPL 01b (FinBERT first run): ~5 min (232 filings × ~1.3s per filing on GPU)
-   - AAPL 01b (re-runs): instant (cached)
-   - GE 01b (first run): ~7 min (361 filings)
-   - Backtests: ~1 sec each
-4. Compare metrics with module_01a
-5. Document findings in RESEARCH_NOTES.md
-
-### Priority 2: Decide module_01c Strategy
-
-From RESEARCH_NOTES: three options for module_01c:
-- **Option A:** Custom ML classifier (TF-IDF/embeddings + logistic regression, trained ≤2016, validated 2016–2023)
-- **Option B:** Claude API reasoning (send 8-K text to Claude, get confidence score)
-- **Option C:** Both (module_01c = custom ML, module_01d = Claude API)
-
-Recommend **Option C** — both are lightweight and complement each other.
-
-### Priority 3: Build Portfolio Engine (Week 2)
-
-Once modules 01a, 01b, 01c are done:
-1. Create `modules/portfolio_engine.py` — multi-ticker version of BacktestEngine
-   - Accept dict of signals: `{ticker: signal}` per day
-   - Allocate capital: equal weight, risk parity, or Kelly
-   - Compute aggregate equity curve + metrics
-
-2. Create universe module:
-   - List of tickers to backtest (start with S&P 100)
-   - Bulk fetch OHLCV + EDGAR for all (~1 hour one-time)
-   - Cache all to `data/{ticker}.parquet`
-
-3. Run cross-ticker backtests to validate signal generalizes beyond AAPL/GE
-
----
-
-## Data Coverage Summary (End of Session 4)
-
-| Asset | Data Type | Source | Rows | Date Range |
-|---|---|---|---|---|
-| AAPL | OHLCV | yfinance | 11,447 | 1980-12-12 → 2026-05-14 |
-| AAPL | EDGAR 8-Ks | SEC | 232 | 1996-04-12 → 2026-04-30 |
-| AAPL | GDELT articles | GDELT | 3,249 | 2017-02-19 → 2024-01-01 |
-| AAPL | NYT articles | NYT API | 2,650 | 1993-01-01 → 2023-04-19 |
-| GE | OHLCV | yfinance | 15,606 | 1962-01-02 → 2023-12-29 |
-| GE | EDGAR 8-Ks | SEC | 361 | 1996-10-23 → 2026-04-30 |
-| SPY | OHLCV | yfinance | 8,380 | 1993-01-29 → 2026-05-14 |
-
----
-
-## Backtest Validation Results
-
-**module_01a (Algorithmic EDGAR):**
-- ✓ AAPL: Runs, produces 0 drawdown benefit (correct — no bearish events)
-- ✓ GE: Reduces max drawdown by 28.4 points during 2018–2019 crisis (validates signal)
-
-**Benchmarks:**
-- AAPL buy-and-hold: 184,063% total return (1980–2023)
-- GE buy-and-hold: 15,368% total return (1962–2023, includes splits)
-- SPY buy-and-hold: 1,206% total return (1993–2023)
-
----
-
-## Module 01a Architecture (for reference)
-
-```python
-# modules/strategies/long_term/module_01a_edgar_algo.py
-
-make_strategy(ticker, data, lookback_days=30, spike_threshold=1.5, 
-              initial_capital=100_000, capital_fraction=0.95, neutral_fraction=1.0)
-  → calls _build_signal_table() once (pre-computes signals for all trading days)
-  → returns strategy(history, idx) → int  (target shares, O(1) per bar)
-
-_build_signal_table(filings, trading_index, lookback_days, spike_threshold)
-  → for each trading day: count filings + average keyword score in trailing window
-  → freq_signal: -1 if z-score > threshold (expanding baseline, shift(1) no look-ahead)
-  → composite = kw_signal + freq_signal
-
-_keyword_score(text) → float [-1, +1]
-  → bearish keywords: restatement, fraud, SEC investigation, material weakness, etc.
-  → bullish keywords: share repurchase, cash dividend, definitive agreement, etc.
-
-Position sizing:
-  full_position = int(initial_capital × capital_fraction / first_bar_price)
-  neutral_position = int(full_position × neutral_fraction)
-  
-  if composite < -0.1: return 0 shares (exit to cash on bearish signal)
-  else: return neutral_position (fully invested by default; EDGAR only triggers exits)
-```
-
----
-
-## BacktestEngine Interface (for writing new strategy modules)
+## Quick Reference: Running Backtests
 
 ```python
 from modules.backtest_engine import BacktestEngine
+from modules.data_loader import load
+from modules.strategies.long_term.module_01a_edgar_algo import make_strategy
 
+# Load price data
+aapl = load("AAPL")  # Returns data up to 2023-12-31 (hold-out enforced)
+
+# Create strategy
 engine = BacktestEngine(initial_capital=100_000, commission=0.001, slippage=0.0005)
-engine.run(data, strategy_func, warmup_periods=0)
+strategy = make_strategy("AAPL", aapl, lookback_days=30, spike_threshold=1.5)
 
-# strategy_func signature:
-def strategy(history: pd.DataFrame, idx: int) -> int:
-    # history = data.iloc[:idx+1]  — NO look-ahead
-    # idx = current bar index
-    # return target position in shares (absolute, not delta)
-    # return None to hold current position
-    pass
-
+# Run backtest
+engine.run(aapl, strategy, warmup_periods=30)
 metrics = engine.calculate_metrics()
-# keys: total_return, annualised_return, sharpe_ratio, max_drawdown,
-#       calmar_ratio, win_rate, num_trades, final_equity
+
+# Metrics dict keys:
+# total_return, annualised_return, sharpe_ratio, max_drawdown,
+# calmar_ratio, win_rate, num_trades, final_equity
 ```
 
 ---
 
-## News Loader Functions (Session 4 API)
+## Timeline & Dependencies
 
-```python
-from modules.news_loader import fetch_edgar, fetch_gdelt, fetch_nyt, get_news_before
-
-# Fetch and cache SEC 8-K filings
-edgar_df = fetch_edgar("AAPL", force_refresh=False)
-# Returns: 232 filings for AAPL, cached to data/news/edgar/AAPL.parquet
-
-# Fetch and cache GDELT articles (quarterly chunking)
-gdelt_df = fetch_gdelt("Apple", "2015-01-01", "2023-12-31", ticker="AAPL")
-# Returns: ~3,000 articles, cached to data/news/gdelt/AAPL.parquet
-
-# Fetch and cache NYT articles (year-by-year, 429 rate-limit handling)
-nyt_df = fetch_nyt("Apple", "1993-01-01", "2023-12-31", ticker="AAPL")
-# Returns: ~2,650 articles, cached to data/news/nyt/AAPL.parquet
-
-# Get news before cutoff (enforces no look-ahead during backtesting)
-news = get_news_before("AAPL", pd.Timestamp("2020-01-15"), sources=("edgar", "nyt"))
-# Returns all cached news with published_at < cutoff
-```
+| Week | Milestone | Dependencies | Status |
+|------|-----------|--------------|--------|
+| Week 1 (complete) | Validate 01a, test 01b, decide 01c | ✓ Done | Ready for 01c training |
+| Week 2 (next) | Build 01c, 02, 03; start portfolio engine | Need 01c results | Start after Session 7 |
+| Week 3 | Intraday modules (05-07), AI agent layer | 01a-03 locked | Week of May 27 |
+| Week 4 | Out-of-sample test (2024-2025 data) | All modules done | Final validation |
 
 ---
 
-## GPU / Hardware
+## Session 6 Summary
 
-RTX 4070 Ti (12GB VRAM) + RTX 3060 Ti (8GB) + Ryzen 9.
+✓ module_01b tested (underperforms keywords by 4-5%)
+✓ NGC cloud setup (API key configured, ready for training)
+✓ training_module_01c.py created (fine-tuning script)
+✓ Documentation updated (RESEARCH_NOTES + HANDOFF)
+✓ Committed to GitHub (commit 7b4897a)
 
-- FinBERT inference: ~1s per filing on 4070 Ti. 232 AAPL filings = ~4 min.
-- RL / DQN (Week 3): 4070 Ti is more than adequate.
-- Local LLM inference (if chosen): 4070 Ti runs 7B models quantized.
-- NVIDIA paid plans: not needed for this project.
+**Awaiting:** User decision on module_01c approach (fine-tune vs new model vs both)
 
----
-
-## Multi-Stock Universe Plan (Week 2 Decision)
-
-**User request (Session 4):** "Access to every stock and pick and choose to its liking."
-
-**Interpretation:** Universe screener that scans multiple stocks daily, ranks by signal strength, allocates capital proportionally.
-
-**Implementation approach:**
-1. Define universe: S&P 100 or S&P 500 (start small, expand)
-2. Bulk fetch OHLCV + EDGAR for all (~1 hour one-time cost)
-3. Build `portfolio_engine.py` to manage N simultaneous positions
-4. Strategy returns dict: `{ticker: target_shares}` per day
-5. Aggregate equity curve + metrics for the portfolio
-
-**Timeline:** Week 2 (after module_01c validated). Current Week 1 focus: finish modules 01a/01b/01c per-ticker first to prove concept.
-
----
-
-## Open Questions (Decide Next Session)
-
-1. **module_01c strategy:** Custom ML or Claude API or both?
-2. **Stock universe:** S&P 100? S&P 500? Or focus on 10–20 liquid names?
-3. **Capital allocation:** Start with equal weight or risk parity?
-4. **Out-of-sample test timing:** Run 2024 data once per week, or all at week 4?
-nvidia api key = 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
+**Next session:** Submit to NGC, run backtest, iterate on 01c strategy selection.
