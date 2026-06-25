@@ -437,6 +437,24 @@ This confirms the transaction-cost frequency wall (Finding 13b) from a third ang
 
 ---
 
+## Finding 17 — Phase C Agent Layer: Architecture Built, Results Blocked on Anthropic Key (Session 8)
+
+**What happened:** Built the full Claude agent layer; backtests are **blocked** on a real `ANTHROPIC_API_KEY` (the `.env` key is a placeholder → 401). Delivered the architecture, not fabricated results.
+
+**Architecture (`modules/agents/`):**
+- `base_agent.py` — `Agent` (claude-sonnet-4-6, chain-of-thought, **prompt caching** on the static system role, every decision logged with date/action/confidence/reasoning) + `agent_strategy()` adapter that turns an agent into a `BacktestEngine` strategy.
+- `agents.py` — six specialists, each with a tailored system prompt and a **look-ahead-free** `state_fn` (summarizes only data through bar idx): `agent_edgar` (filing activity + keyword sentiment), `agent_momentum` (multi-horizon returns + MA posture), `agent_news` (multi-source FinBERT sentiment), `agent_press` (blocked source), `agent_intraday` (technicals), and `agent_meta` (sees the others' latest decisions → final call).
+
+**Cost-bounding decision:** a Claude call per daily bar over 1993-2023 would be ~7,500 calls/agent. Agents instead **decide every 21 bars (~monthly)** and hold between decisions — the mock smoke test confirmed 732 decisions over GE's history. This keeps a full agent backtest to ~hundreds of calls. With prompt caching on the system role, only the per-bar market_state is billed at full rate.
+
+**Validation:** mock mode (returns HOLD) drove the agent→engine plumbing end-to-end (732 decisions, 0 trades as expected). The pipeline is structurally sound; only live Claude calls are missing.
+
+**To unblock (Phase C3):** put a real `sk-ant-...` key in `.env`, then `run_phase_c.py` backtests each agent vs its algorithmic equivalent (agent_edgar vs 01a, agent_momentum vs 02a, agent_news vs 09, agent_press vs 08, agent_intraday vs 05) and the meta-agent vs any single strategy — the core "does LLM reasoning beat the rule-based signal?" experiment.
+
+**Files:** `modules/agents/__init__.py`, `modules/agents/base_agent.py`, `modules/agents/agents.py`, `run_phase_c.py`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
