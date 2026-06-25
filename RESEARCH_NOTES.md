@@ -396,6 +396,27 @@ So a dedicated module_08 would largely duplicate signals we already have, and a 
 
 ---
 
+## Finding 15 — Module_09 (4-Source News): Adding Benzinga Confirms "More Sources Don't Help" (Session 8)
+
+**What happened:** Expanded module_03 (EDGAR+GDELT+NYT) to module_09 by adding a **Benzinga** source (14,197 AAPL items, 2020-2023, via the Alpaca News API), FinBERT-scored on the 4070 Ti. On Reuters/Bloomberg/WSJ: direct historical feeds are paywalled (WSJ) or RSS-recent-only (Reuters/Bloomberg); those outlets are already aggregated inside GDELT and Benzinga, so module_09 carries their coverage without separable feeds.
+
+**Results (AAPL):**
+
+| Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|
+| buy & hold | 173,802% | 0.53 | −81.8% | 0.23 | 1 |
+| 03 (3 sources) | 132,013% | 0.51 | −82.0% | 0.22 | 81 |
+| **09 (4 sources, +Benzinga)** | 103,734% | 0.50 | −82.0% | 0.21 | 121 |
+| 01a (EDGAR keyword) | 35,786% | 0.45 | −80.1% | 0.18 | 197 |
+
+**Conclusion:** Adding a 4th, denser news source moved performance the *wrong* way (return 132,013% → 103,734%, Calmar 0.22 → 0.21, 81 → 121 trades, identical −82% drawdown). **More sources did not help — they added noise.** This is the strongest version yet of Finding 11's result: on AAPL, news-sentiment risk-off extracts no value regardless of how many sources you stack, because the stock's news is persistently positive and its −80% drawdowns weren't preceded by sustained negative aggregate sentiment. The marginal information from each added source is swamped by the extra false exits it triggers.
+
+**Limitation:** still AAPL-only (GDELT/NYT cached for AAPL only; Benzinga is multi-ticker but the long-term news framework is bounded by the others). The multi-source hypothesis remains untested on a credit-event stock (GE).
+
+**Files:** `modules/benzinga_loader.py`, `modules/strategies/long_term/module_09_expanded_news.py`, `run_module_09.py`, `results/module_09.json`, `data/news/benzinga/AAPL_finbert03.parquet`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
