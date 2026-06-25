@@ -157,6 +157,11 @@ ENV/
 env.bak/
 venv.bak/
 
+# Trained transformer checkpoints — large (~2.7GB), regenerate via train_module_01c.py.
+# Per-filing score caches in data/news/edgar/*_01c_*.parquet ARE committed so
+# backtests reproduce without the raw models.
+models/
+
 # Spyder project settings
 .spyderproject
 .spyproject

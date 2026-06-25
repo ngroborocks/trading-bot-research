@@ -3,10 +3,11 @@
 **Date:** May 16-27, 2026 (Session 6 — Day 4 afternoon through Day 11)
 **Repo:** https://github.com/ngroborocks/trading-bot-research
 **Local path:** `C:\Users\NEILG\Documents\trading-bot-research`
-**OS:** Windows 11 Home (laptop, running on CPU to avoid overheating)
-**Environment:** Python 3.13 venv, VS Code
+**OS:** Windows 11 Home (desktop workstation)
+**Environment:** Python 3.12.10 venv, VS Code
 **User email:** neilgupta999@gmail.com
-**GPU:** RTX 4070 Ti (12GB) available on desktop, but using laptop during development
+**GPU:** Dual GPU — RTX 5090 (cuda:0, 32GB) + RTX 4070 Ti (cuda:1, 12GB). **HARD RULE: ALL training/inference on cuda:1.** The 5090 is masked off in every training script via `CUDA_VISIBLE_DEVICES=1`. (Note: on the current torch 2.12.dev+cu128 build the 5090/sm_120 actually works, but we still never use it per the rule.)
+**PyTorch:** 2.12.0.dev+cu128 (CUDA 12.8), transformers 5.12.1, datasets 5.0.0, anthropic 0.112.0, scikit-learn 1.9.0, accelerate 1.14.0
 
 ---
 
@@ -33,6 +34,14 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 **Final deliverable:** Research paper with Sharpe ratio, max drawdown, Calmar ratio, win rate. In-sample (1993–2023) vs out-of-sample (2024–2025).
 
 **Timeline:** 4 weeks. Currently **Day 11 (Session 6 complete, ready for Session 7 NGC training)**.
+
+---
+
+## Open Blockers
+
+| # | Blocker | Affects | Status / Unblock |
+|---|---------|---------|------------------|
+| B1 | `ANTHROPIC_API_KEY` not set (no `.env`, not in process env) | module_01c-iii (Claude reasoning scorer) | Code is written and ready-to-run (`module_01c_edgar_ml.py` scorer="claude", `claude-sonnet-4-6`, prompt caching). To unblock: create `.env` in repo root with `ANTHROPIC_API_KEY=sk-ant-...` then run `python run_module_01c.py` — Claude scores will compute, cache to `data/news/edgar/{ticker}_01c_claude.parquet`, and backtest automatically. ~593 filings (AAPL+GE) × ~1 call each. |
 
 ---
 
@@ -76,9 +85,10 @@ venv\Scripts\python -m ipykernel install --user --name trading-bot --display-nam
 - Cache directory: `data/` (relative to project root)
 
 **5. Python stack (locked in):**
-- Python 3.13.13
-- pandas 3.0.3, numpy 2.4.4, yfinance 1.3.0
-- torch (CPU or CUDA 12.1), transformers (for FinBERT)
+- Python 3.12.10
+- pandas 3.0.3, numpy 2.5.0, yfinance 1.3.0
+- torch 2.12.0.dev+cu128 (CUDA 12.8, GPU), transformers 5.12.1, datasets 5.0.0, accelerate 1.14.0
+- anthropic 0.112.0, scikit-learn 1.9.0
 - Installed packages: requests, pyarrow, alpaca-py, vaderSentiment, python-dotenv, jupyter, jupyterlab
 
 ---

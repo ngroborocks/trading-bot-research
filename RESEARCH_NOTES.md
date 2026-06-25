@@ -102,6 +102,57 @@ Running log of findings, surprises, and decisions that should inform the paper.
 
 ---
 
+## Finding 09 — Trained Transformers Don't Beat Keywords; Freq-Spike Detector Is the Real Signal (Session 7)
+
+**What happened:** Built module_01c as **three** submodules (revisiting Finding 08's "skip custom ML" call now that a local GPU is available — a three-way comparison strengthens the paper) and backtested them against the 01a keyword baseline on the identical engine (100k / 0.1% comm / 0.05% slip):
+
+- **01c-i** — fine-tuned `ProsusAI/finbert` on labeled EDGAR
+- **01c-ii** — `distilbert-base-uncased` classifier ("from scratch" = general-domain base, no financial pretraining; literal random-init is infeasible at n=136)
+- **01c-iii** — `claude-sonnet-4-6` per-filing reasoning — **BLOCKED**, no `ANTHROPIC_API_KEY` (code written + ready-to-run; see HANDOFF Open Blockers)
+
+**Labeling:** 232 AAPL 8-Ks → forward 30-trading-day return, bucketed ±5% → bearish/neutral/bullish. 208 labeled after dropping filings without 30 future bars. Distribution **40 bearish / 67 neutral / 101 bullish** (majority-class base rate ≈ 49%). Temporal split (no look-ahead): **train pre-2016 (136), eval 2016–2023 (72)**. All training/inference on the 4070 Ti via `CUDA_VISIBLE_DEVICES=1` (5090 masked — hard rule).
+
+**Training outcome — both models collapse to the majority class:**
+
+| Model | eval acc | eval macro-F1 | behaviour |
+|---|---|---|---|
+| 01c-i FinBERT | 0.472 | 0.235 | predicts ~all bullish (1 neutral), never bearish |
+| 01c-ii DistilBERT | 0.458 | 0.210 | predicts **100%** bullish |
+
+At n=136 with 40 bearish examples total, neither model learns a bearish signal. Per-filing score = P(bull) − P(bear): DistilBERT scores are nearly **constant** (~+0.30, zero bearish on either stock); FinBERT has marginal spread (16/232 AAPL, 4/361 GE bearish).
+
+**Backtest results:**
+
+| Stock | Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|---|
+| AAPL | buy & hold | 173,802% | 0.53 | −81.8% | 0.23 | 1 |
+| AAPL | 01a keyword | 35,786% | 0.45 | −80.1% | 0.18 | 197 |
+| AAPL | 01c-i FinBERT | 34,040% | 0.44 | −80.1% | 0.18 | 191 |
+| AAPL | 01c-ii DistilBERT | 34,118% | 0.44 | −80.1% | 0.18 | 194 |
+| GE | buy & hold | 15,367% | 0.29 | −85.5% | 0.10 | 1 |
+| GE | 01a keyword | 21,541% | 0.33 | **−57.1%** | 0.16 | 232 |
+| GE | 01c-i FinBERT | 20,886% | 0.33 | **−57.1%** | 0.16 | 231 |
+| GE | 01c-ii DistilBERT | 20,970% | 0.33 | **−57.1%** | 0.16 | 231 |
+
+(GE 01a reproduces Finding 03 exactly: 21,541% / −57.1% / 0.33 / 0.16. AAPL totals are full-history 1980–2023 — a longer window than the Session-6 AAPL test, so they differ from Finding 08's AAPL figures; the relative comparison is what matters and is fair, same window/engine for all.)
+
+**Key insight — the sentiment model is not where the edge lives.** All three EDGAR variants hit the *same* −57.1% GE max drawdown because they share the **frequency-spike detector** (z-score > 1.5 on trailing filing counts → −1). GE's 2015–2019 crisis produced filing-count spikes; the detector exits on those regardless of what the sentiment model says. With DistilBERT's score pinned at +0.30, the composite only crosses the −0.1 exit threshold when `freq_signal = −1` fires — i.e., **100% of its drawdown protection comes from the frequency detector, 0% from learned sentiment.** This is the cleanest confirmation yet of Finding 08's hypothesis ("the signal's real power comes from the frequency spike detector, not sentiment"). The ML variants even *underperform* 01a slightly on return (~3%) because their few noisy bearish scores trigger marginally worse exits than the keyword precision.
+
+**Decision / conclusion:**
+1. **01a (keywords) remains the best runnable EDGAR signal.** Fine-tuning (01c-i) and a fresh classifier (01c-ii) do not beat it — Finding 08's "skip custom ML" call is **confirmed**, now with direct evidence rather than inference.
+2. Root cause is data scarcity (208 labels, 40 bearish), not architecture. More labeled filings (multi-ticker EDGAR corpus) would be required before ML sentiment could plausibly help — logged as future work.
+3. **01c-iii (Claude reasoning) is the one open question** that could still beat keywords, because an LLM needs no training data — it reasons zero-shot over filing language. Blocked only on the API key.
+
+**Design decisions logged (per GO-MODE autonomy):**
+- Temporal train/eval split at 2016-01-01 (vs random) — honest out-of-time eval, matches Finding 02's original plan.
+- "DistilBERT from scratch" → `distilbert-base-uncased` + fresh classifier head (random-init transformer can't learn at n=136; standard small-data practice is transfer learning).
+- Per-filing model score = P(bullish) − P(bearish) ∈ [−1,1] — plugs into the exact 01a/01b composite + position logic, keeping the comparison apples-to-apples.
+- 5090 (sm_120) is actually functional on this torch build (2.12.dev+cu128), but masked off per the hard rule; all compute on the 4070 Ti.
+
+**Files:** `create_training_data.py` (rewritten, parquet), `train_module_01c.py` (rewritten, cuda:1 mask + macro-F1), `modules/strategies/long_term/module_01c_edgar_ml.py` (new), `run_module_01c.py` (new), `models/finbert_01c/`, `models/distilbert_01c/`, `results/module_01c.json`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**

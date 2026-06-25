@@ -1,167 +1,162 @@
 """
-module_01c Training Script
-Fine-tune FinBERT on EDGAR filings labeled with forward returns.
+train_module_01c.py — fine-tune a transformer classifier on labeled EDGAR 8-Ks.
 
-Runs on NGC GPU or local GPU.
+Used for both module_01c submodules (same code, different base model):
+    01c-i  : python train_module_01c.py ProsusAI/finbert        models/finbert_01c    finbert
+    01c-ii : python train_module_01c.py distilbert-base-uncased  models/distilbert_01c distilbert
+
+Labels come from create_training_data.py (data/training/module_01c_labels.parquet):
+    -1 bearish / 0 neutral / +1 bullish   (mapped to 0/1/2 for HuggingFace)
+
+Methodology:
+  - Temporal split: train on filings < 2016-01-01, evaluate on 2016-2023.
+    This is an honest out-of-time test (no look-ahead) on AAPL's own filings.
+  - Tiny, imbalanced data (~136 train / ~72 eval) -> we report macro-F1 and a
+    confusion matrix, not just accuracy (majority-class baseline ~49%).
+
+HARD RULE — all training on the 4070 Ti (cuda:1), never the 5090 (cuda:0):
+  We mask the 5090 entirely with CUDA_VISIBLE_DEVICES=1 *before* importing torch,
+  so the process physically cannot see cuda:0. Inside the process the 4070 Ti is
+  the only visible device (it appears as cuda:0, but it IS the 4070 Ti).
 """
 
-import pandas as pd
-import numpy as np
-import torch
-from pathlib import Path
-from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer, TrainingArguments
-from datasets import Dataset, DatasetDict
+import os
+import sys
 import json
+from pathlib import Path
 
-print(f"GPU available: {torch.cuda.is_available()}")
-if torch.cuda.is_available():
-    print(f"GPU: {torch.cuda.get_device_name(0)}")
+# MUST be set before torch/transformers import their CUDA context.
+os.environ["CUDA_VISIBLE_DEVICES"] = "1"          # 4070 Ti only; 5090 invisible
+os.environ.setdefault("TRANSFORMERS_NO_ADVISORY_WARNINGS", "1")
 
-# ============================================================================
-# Step 1: Load and prepare data
-# ============================================================================
+import numpy as np
+import pandas as pd
+import torch
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+from transformers import (
+    AutoTokenizer,
+    AutoModelForSequenceClassification,
+    DataCollatorWithPadding,
+    Trainer,
+    TrainingArguments,
+    set_seed,
+)
+from datasets import Dataset
 
-print("\n[1/4] Loading training data...")
+LABELS_PATH = Path("data/training/module_01c_labels.parquet")
+SPLIT_DATE = pd.Timestamp("2016-01-01")
+MAX_LEN = 512
+SEED = 42
+LABEL_NAMES = ["bearish", "neutral", "bullish"]   # index 0,1,2  <- label+1
 
-# Load EDGAR filings
-edgar_path = Path("data/news/edgar/AAPL.parquet")
-if not edgar_path.exists():
-    raise FileNotFoundError(f"EDGAR cache not found at {edgar_path}")
 
-filings = pd.read_parquet(edgar_path)
-print(f"Loaded {len(filings)} AAPL filings")
+def main(base_model: str, out_dir: str, run_name: str):
+    set_seed(SEED)
+    print(f"=== train_module_01c | base={base_model} | run={run_name} ===")
+    print(f"visible CUDA device: "
+          f"{torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'} "
+          f"(masked to 4070 Ti via CUDA_VISIBLE_DEVICES=1)")
 
-# Load price data
-from modules.data_loader import load
-aapl = load("AAPL")
-print(f"Loaded {len(aapl)} price bars")
+    if not LABELS_PATH.exists():
+        raise FileNotFoundError(
+            f"{LABELS_PATH} not found. Run: python create_training_data.py")
 
-# Create labels: forward 30-day return
-filings['filing_date'] = pd.to_datetime(filings['published_at'])
-filings = filings.sort_values('filing_date').reset_index(drop=True)
+    df = pd.read_parquet(LABELS_PATH)
+    df["published_at"] = pd.to_datetime(df["published_at"])
+    df["labels"] = df["label"].astype(int) + 1     # {-1,0,1} -> {0,1,2}
 
-labels = []
-for idx, row in filings.iterrows():
-    filing_date = row['filing_date']
+    train_df = df[df["published_at"] < SPLIT_DATE].copy()
+    eval_df = df[df["published_at"] >= SPLIT_DATE].copy()
+    print(f"train (pre-2016): {len(train_df)}   eval (2016-2023): {len(eval_df)}")
+    print("train label dist:", train_df["labels"].value_counts().sort_index().to_dict())
+    print("eval  label dist:", eval_df["labels"].value_counts().sort_index().to_dict())
 
-    # Get prices after filing date
-    prices_after = aapl[aapl.index >= filing_date]
-    if len(prices_after) < 30:
-        labels.append(None)
-        continue
+    tokenizer = AutoTokenizer.from_pretrained(base_model)
 
-    price_now = prices_after.iloc[0]['Close']
-    price_30d = prices_after.iloc[min(30, len(prices_after)-1)]['Close']
+    def tok(batch):
+        return tokenizer(batch["full_text"], truncation=True, max_length=MAX_LEN)
 
-    forward_return = (price_30d - price_now) / price_now
+    keep = ["full_text", "labels"]
+    train_ds = Dataset.from_pandas(train_df[keep], preserve_index=False).map(
+        tok, batched=True, remove_columns=["full_text"])
+    eval_ds = Dataset.from_pandas(eval_df[keep], preserve_index=False).map(
+        tok, batched=True, remove_columns=["full_text"])
 
-    # Label: 1 if > 5%, 0 if between, -1 if < -5%
-    if forward_return > 0.05:
-        label = 1  # Bullish
-    elif forward_return < -0.05:
-        label = -1  # Bearish
-    else:
-        label = 0  # Neutral
-
-    labels.append(label)
-
-filings['label'] = labels
-
-# Filter to labeled rows only
-training_data = filings[['full_text', 'label']].dropna().copy()
-training_data = training_data.rename(columns={'full_text': 'text'})
-
-print(f"\nTraining data: {len(training_data)} labeled filings")
-print(f"Label distribution:")
-print(training_data['label'].value_counts().sort_index())
-
-# ============================================================================
-# Step 2: Load model and tokenizer
-# ============================================================================
-
-print("\n[2/4] Loading FinBERT model...")
-
-model_name = "ProsusAI/finbert"
-tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=3)
-
-# Shift labels from {-1, 0, 1} to {0, 1, 2} for HF (which expects 0-indexed)
-training_data['label'] = training_data['label'] + 1
-
-# ============================================================================
-# Step 3: Tokenize data
-# ============================================================================
-
-print("\n[3/4] Tokenizing filings...")
-
-def tokenize_fn(batch):
-    return tokenizer(
-        batch['text'],
-        truncation=True,
-        max_length=512,
-        padding='max_length'
+    model = AutoModelForSequenceClassification.from_pretrained(
+        base_model, num_labels=3,
+        id2label={i: n for i, n in enumerate(LABEL_NAMES)},
+        label2id={n: i for i, n in enumerate(LABEL_NAMES)},
     )
 
-dataset = Dataset.from_pandas(training_data[['text', 'label']])
-dataset = dataset.map(tokenize_fn, batched=True, remove_columns=['text'])
+    def compute_metrics(eval_pred):
+        logits, labels = eval_pred
+        preds = np.argmax(logits, axis=-1)
+        return {
+            "accuracy": accuracy_score(labels, preds),
+            "macro_f1": f1_score(labels, preds, average="macro", zero_division=0),
+        }
 
-# Train/eval split
-split_dataset = dataset.train_test_split(test_size=0.2, seed=42)
+    args = TrainingArguments(
+        output_dir=out_dir,
+        num_train_epochs=5,
+        per_device_train_batch_size=8,
+        per_device_eval_batch_size=16,
+        learning_rate=2e-5,
+        weight_decay=0.01,
+        warmup_ratio=0.1,
+        logging_steps=5,
+        eval_strategy="epoch",
+        save_strategy="epoch",
+        load_best_model_at_end=True,
+        metric_for_best_model="macro_f1",
+        greater_is_better=True,
+        save_total_limit=1,
+        seed=SEED,
+        report_to="none",
+    )
 
-print(f"Training set: {len(split_dataset['train'])} samples")
-print(f"Eval set: {len(split_dataset['test'])} samples")
+    trainer = Trainer(
+        model=model,
+        args=args,
+        train_dataset=train_ds,
+        eval_dataset=eval_ds,
+        processing_class=tokenizer,
+        data_collator=DataCollatorWithPadding(tokenizer),
+        compute_metrics=compute_metrics,
+    )
 
-# ============================================================================
-# Step 4: Fine-tune
-# ============================================================================
+    trainer.train()
 
-print("\n[4/4] Fine-tuning FinBERT...")
+    metrics = trainer.evaluate()
+    print("\nFinal eval metrics:", {k: round(v, 4) for k, v in metrics.items()
+                                    if isinstance(v, float)})
 
-training_args = TrainingArguments(
-    output_dir="./finbert_01c",
-    num_train_epochs=3,
-    per_device_train_batch_size=8,
-    per_device_eval_batch_size=8,
-    learning_rate=2e-5,
-    weight_decay=0.01,
-    warmup_steps=100,
-    logging_steps=10,
-    eval_strategy="epoch",
-    save_strategy="epoch",
-    load_best_model_at_end=True,
-    metric_for_best_model="accuracy",
-    push_to_hub=False,
-)
+    preds = np.argmax(trainer.predict(eval_ds).predictions, axis=-1)
+    cm = confusion_matrix(eval_df["labels"], preds, labels=[0, 1, 2])
+    print("Confusion matrix (rows=true, cols=pred) [bearish, neutral, bullish]:")
+    print(cm)
 
-trainer = Trainer(
-    model=model,
-    args=training_args,
-    train_dataset=split_dataset['train'],
-    eval_dataset=split_dataset['test'],
-)
+    final_dir = Path(out_dir) / "final"
+    model.save_pretrained(final_dir)
+    tokenizer.save_pretrained(final_dir)
+    meta = {
+        "base_model": base_model,
+        "run_name": run_name,
+        "n_train": len(train_df),
+        "n_eval": len(eval_df),
+        "split_date": str(SPLIT_DATE.date()),
+        "label_names": LABEL_NAMES,
+        "eval_accuracy": round(float(metrics.get("eval_accuracy", float("nan"))), 4),
+        "eval_macro_f1": round(float(metrics.get("eval_macro_f1", float("nan"))), 4),
+        "confusion_matrix": cm.tolist(),
+    }
+    (final_dir / "metadata.json").write_text(json.dumps(meta, indent=2))
+    print(f"\nSaved model -> {final_dir}")
+    print("metadata:", json.dumps(meta, indent=2))
 
-trainer.train()
 
-# ============================================================================
-# Step 5: Save model
-# ============================================================================
-
-print("\nSaving fine-tuned model...")
-model.save_pretrained("./finbert_01c/final")
-tokenizer.save_pretrained("./finbert_01c/final")
-
-# Save training metadata
-metadata = {
-    "model": "ProsusAI/finbert",
-    "num_filings": len(training_data),
-    "num_labels": 3,
-    "label_names": ["Bearish (-1)", "Neutral (0)", "Bullish (1)"],
-    "label_distribution": training_data['label'].value_counts().sort_index().to_dict(),
-}
-
-with open("./finbert_01c/final/metadata.json", "w") as f:
-    json.dump(metadata, f, indent=2)
-
-print(f"\n✓ Training complete!")
-print(f"  Model saved to: ./finbert_01c/final")
-print(f"  Metadata: {metadata}")
+if __name__ == "__main__":
+    base = sys.argv[1] if len(sys.argv) > 1 else "ProsusAI/finbert"
+    outd = sys.argv[2] if len(sys.argv) > 2 else "models/finbert_01c"
+    name = sys.argv[3] if len(sys.argv) > 3 else "finbert"
+    main(base, outd, name)

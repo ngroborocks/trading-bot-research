@@ -1,0 +1,92 @@
+{
+  "AAPL": {
+    "buyhold": {
+      "total_return": 1738.0169,
+      "annualised_return": 0.1892,
+      "sharpe_ratio": 0.5261,
+      "max_drawdown": -0.818,
+      "calmar_ratio": 0.2312,
+      "win_rate": NaN,
+      "num_trades": 1,
+      "final_equity": 173901688.79
+    },
+    "01a": {
+      "total_return": 357.8564,
+      "annualised_return": 0.1464,
+      "sharpe_ratio": 0.4463,
+      "max_drawdown": -0.8008,
+      "calmar_ratio": 0.1828,
+      "win_rate": 0.5153,
+      "num_trades": 197,
+      "final_equity": 35885640.57
+    },
+    "01c-i": {
+      "total_return": 340.405,
+      "annualised_return": 0.145,
+      "sharpe_ratio": 0.4434,
+      "max_drawdown": -0.8014,
+      "calmar_ratio": 0.181,
+      "win_rate": 0.5158,
+      "num_trades": 191,
+      "final_equity": 34140495.94
+    },
+    "01c-ii": {
+      "total_return": 341.1808,
+      "annualised_return": 0.1451,
+      "sharpe_ratio": 0.4435,
+      "max_drawdown": -0.8008,
+      "calmar_ratio": 0.1812,
+      "win_rate": 0.5078,
+      "num_trades": 194,
+      "final_equity": 34218078.17
+    },
+    "01c-iii": {
+      "error": "RuntimeError: ANTHROPIC_API_KEY not set (no .env, not in environment). module_01c-iii (Claude) cannot run until the key is provided."
+    }
+  },
+  "GE": {
+    "buyhold": {
+      "total_return": 153.6683,
+      "annualised_return": 0.0848,
+      "sharpe_ratio": 0.2881,
+      "max_drawdown": -0.8552,
+      "calmar_ratio": 0.0992,
+      "win_rate": NaN,
+      "num_trades": 1,
+      "final_equity": 15466830.73
+    },
+    "01a": {
+      "total_return": 215.4106,
+      "annualised_return": 0.0907,
+      "sharpe_ratio": 0.3289,
+      "max_drawdown": -0.5713,
+      "calmar_ratio": 0.1588,
+      "win_rate": 0.5238,
+      "num_trades": 232,
+      "final_equity": 21641063.72
+    },
+    "01c-i": {
+      "total_return": 208.8636,
+      "annualised_return": 0.0902,
+      "sharpe_ratio": 0.3263,
+      "max_drawdown": -0.5713,
+      "calmar_ratio": 0.1578,
+      "win_rate": 0.513,
+      "num_trades": 231,
+      "final_equity": 20986363.73
+    },
+    "01c-ii": {
+      "total_return": 209.7008,
+      "annualised_return": 0.0902,
+      "sharpe_ratio": 0.3267,
+      "max_drawdown": -0.5713,
+      "calmar_ratio": 0.158,
+      "win_rate": 0.513,
+      "num_trades": 231,
+      "final_equity": 21070080.6
+    },
+    "01c-iii": {
+      "error": "RuntimeError: ANTHROPIC_API_KEY not set (no .env, not in environment). module_01c-iii (Claude) cannot run until the key is provided."
+    }
+  }
+}
