@@ -224,6 +224,39 @@ All signals `.shift(1)`'d (no look-ahead), same position convention as 01a (full
 
 ---
 
+## Finding 12 — TF-IDF+LogReg Is the Best EDGAR Classifier Yet Trades No Better Than Keywords (Session 7)
+
+**What happened:** Built module_04 — **TF-IDF (5000 features, 1–2 grams) + balanced Logistic Regression** on the EDGAR corpus. This is the "custom ML classifier" deferred in Finding 02. Same labels and temporal split as 01c, so keywords (01a) / transformers (01c) / linear TF-IDF (04) are directly comparable. Chosen over LDA (we want a predictive directional signal, not topic exploration) and over more transformers (a linear model with `class_weight='balanced'` is far more robust at n=136).
+
+**Classification (best of the three ML methods):**
+
+| Model | eval acc | eval macro-F1 |
+|---|---|---|
+| 01c-ii DistilBERT | 0.458 | 0.210 |
+| 01c-i FinBERT | 0.472 | 0.235 |
+| **04 TF-IDF+LogReg** | **0.486** | **0.351** |
+
+The balanced linear model is the only one that doesn't fully collapse — it separates neutral vs bullish (confusion: 13/27 neutral, 22/33 bullish correct) though it still essentially never calls bearish (1 of 12 caught).
+
+**But the "learned keywords" are spurious.** Top bearish terms: `'2008'`, `'2006'`, `'january'`, `'nbsp'`, `'160'`, `'bylaws'`, with `'restated'` the only genuine signal; top bullish: `'2009'`, `'2004'`, `'march'`, `'160 160'`, dates. The model latched onto **period markers and HTML boilerplate** (`nbsp`/`160` = `&#160;`) — it memorized that 2008-era filings preceded drops and 2009 filings preceded the recovery. That's date leakage, not financial semantics, and won't generalize.
+
+**Backtest — identical to keywords:**
+
+| Stock | Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|---|
+| AAPL | 01a keyword | 35,786% | 0.45 | −80.1% | 0.18 | 197 |
+| AAPL | 04 TF-IDF | 31,665% | 0.44 | −80.1% | 0.18 | 193 |
+| GE | 01a keyword | 21,541% | 0.33 | −57.1% | 0.16 | 232 |
+| GE | 04 TF-IDF | 20,886% | 0.33 | −57.1% | 0.16 | 231 |
+
+**Conclusion — the EDGAR thesis is now over-determined.** Four different text methods — hand-coded keywords (01a), zero-shot FinBERT (01b), fine-tuned FinBERT + DistilBERT (01c), and TF-IDF+LogReg (04) — all converge to the **exact same −57.1% GE max drawdown** and within ~3% return of each other. The drawdown protection comes entirely from the **shared frequency-spike detector**, not from any sentiment/text model. And critically: **the model with the best classification macro-F1 (04) does not trade any better** — because its accuracy edge is spurious date features, and the freq detector is what actually controls risk. The keyword baseline (01a) remains the best EDGAR signal on total return; no text-ML method beats it.
+
+**Implication for the paper:** stop searching for a better EDGAR *sentiment* model — the ceiling is set by the frequency-spike detector. Further EDGAR gains require either (a) more/better labels across many tickers, or (b) the Claude reasoning approach (01c-iii, still blocked), which needs no training data and might extract genuine semantics rather than date artifacts.
+
+**Files:** `train_module_04.py`, `modules/strategies/long_term/module_04_tfidf.py`, `run_module_04.py`, `models/tfidf_lr_04/` (gitignored), `results/module_04.json`, `data/news/edgar/{AAPL,GE}_04_tfidf.parquet`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
