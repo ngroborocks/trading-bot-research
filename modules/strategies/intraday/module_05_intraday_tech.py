@@ -76,9 +76,10 @@ def make_strategy(ticker, data, initial_capital=100_000.0, capital_fraction=0.95
     first_price = float(close.iloc[0])
     full_position = max(1, int(initial_capital * capital_fraction / first_price))
     target = (long_signal.astype(int) * full_position).shift(1).fillna(0).astype(int)
+    # Positional array lookup (O(1)/bar) — .loc is too slow at ~390k intraday bars.
+    target_arr = target.to_numpy()
 
     def strategy(history: pd.DataFrame, idx: int) -> int:
-        date = history.index[-1]
-        return int(target.loc[date]) if date in target.index else 0
+        return int(target_arr[idx]) if idx < len(target_arr) else 0
 
     return strategy

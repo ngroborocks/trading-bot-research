@@ -342,6 +342,38 @@ It backtests through the **same BacktestEngine** the moment minute bars exist. A
 
 ---
 
+## Finding 13b — Intraday Unblocked: Transaction-Cost Frequency Wall (Session 8)
+
+**What happened:** With Alpaca keys provided, fetched **split/dividend-adjusted** 1-minute bars (2020-2023) for AAPL/GE/SPY (~390k regular-trading-hours bars each) and ran the real intraday backtests.
+
+**Two data/measurement fixes (both real bugs):**
+1. **Split adjustment.** Alpaca returns RAW prices by default — AAPL's 4:1 split looked like a −75% crash, GE's 1:8 reverse split like a +700% jump. Set `adjustment=Adjustment.ALL`; buy & hold now reads correctly (AAPL +158%, GE +80%, SPY +53% over 2020-2023).
+2. **Intraday annualization.** The locked `BacktestEngine` hard-codes 252 periods/year, so on minute bars it subtracted a daily-sized risk-free from each *minute* return (even +158% buy & hold showed a negative Sharpe). Recomputed Sharpe/Calmar in the runner with `bars_per_year = 252×390 ≈ 98,280`. `total_return`/`max_drawdown` from the engine remain valid. Also localized bars to tz-naive US/Eastern and filtered to RTH (09:30-16:00) — fixes a tz-compare crash and session-anchored VWAP.
+
+**Results (AAPL intraday, corrected metrics):**
+
+| Module | strategy | return | Sharpe | MaxDD | Calmar | trades |
+|---|---|---|---|---|---|---|
+| buy & hold | hold | +158.0% | 0.78 | −33.6% | 0.80 | 1 |
+| 05 | technicals (VWAP/RSI/MACD/EMA) | **−99.9%** | −17.5 | −99.9% | −0.82 | 4,914 |
+| 06 | news overlay | **+106.6%** | 0.60 | −36.4% | 0.55 | 46 |
+| 07 | technicals AND news | −99.9% | −17.4 | −99.9% | −0.82 | 4,933 |
+
+module_05 on GE/SPY is the same story (−100% / −99.7%, ~4,300-5,700 trades).
+
+**KEY FINDING — the transaction-cost frequency wall.** At retail costs (0.1% commission + 0.05% slippage = 0.15%/fill), *trade frequency*, not signal direction, decides intraday viability:
+- **module_05/07 (~4,900 trades) lose ~99.9% to costs alone**: `(1−0.0015)^4900 ≈ e^-7.4 ≈ 0.0006`. The signal could be perfect and it would still be wiped out.
+- **module_06 (46 trades) survives and is profitable** (+106.6%, Sharpe 0.60, Calmar 0.55) — its daily-resolution news flips rarely, so cost drag is negligible. It trails buy & hold slightly (occasionally exits on negative-news days), but it's a genuinely viable risk-managed strategy.
+- **module_07 (combo) fails**: AND-ing the news filter onto the technical signal barely changed trade count (4,914 → 4,933) — the high-frequency technical flips dominate. You cannot fix overtrading by intersecting with a low-frequency signal.
+
+**Honest limitation (module_06/07):** our news timestamps are ~daily resolution, so module_06 is a *daily* news signal sampled at minute frequency, not true second-level news reaction. Real intraday news trading needs a timestamped feed — that is module_10 (Alpaca News / Benzinga, Phase B3).
+
+**Implication for the paper:** retail-cost intraday day-trading of liquid names is a structural loser for active technical signals; the only intraday approaches that survive are low-turnover (buy & hold, or sparse news/event overlays). This is the day-trading half of the project's central "costs and frequency dominate" story.
+
+**Files:** `modules/strategies/intraday/module_06_intraday_news.py`, `module_07_intraday_combined.py`, `run_module_0607.py`; `modules/intraday_loader.py` (adjustment + `load_intraday_rth`); `modules/strategies/intraday/module_05_intraday_tech.py` (O(1) idx lookup); `run_module_05.py` (corrected metrics); `results/module_0{5,6,7}.json`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**

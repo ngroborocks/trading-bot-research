@@ -90,6 +90,7 @@ def load_intraday(
 
     from alpaca.data.requests import StockBarsRequest
     from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+    from alpaca.data.enums import Adjustment
 
     _interval_map = {
         "1Min":  TimeFrame(1,  TimeFrameUnit.Minute),
@@ -107,6 +108,7 @@ def load_intraday(
         timeframe=_interval_map[interval],
         start=datetime.fromisoformat(start).replace(tzinfo=timezone.utc),
         end=datetime.fromisoformat(end).replace(tzinfo=timezone.utc),
+        adjustment=Adjustment.ALL,   # split + dividend adjusted (raw default breaks splits)
     )
 
     bars = client.get_stock_bars(request)
@@ -130,6 +132,21 @@ def load_intraday(
     if not include_holdout:
         df = df[df.index < _HOLDOUT_START]
     return df
+
+
+def load_intraday_rth(ticker: str, interval: str = "1Min", include_holdout: bool = False) -> pd.DataFrame:
+    """Cached intraday bars prepared for backtesting:
+      - tz-naive US/Eastern index (the BacktestEngine compares against a tz-naive
+        2024-01-01 holdout boundary, so a tz-aware index would raise)
+      - filtered to regular trading hours (09:30-16:00 ET), dropping the thin
+        extended-hours bars that also break session-anchored VWAP.
+    Used by modules 05/06/07.
+    """
+    df = load_intraday(ticker, interval=interval, include_holdout=include_holdout).copy()
+    df.index = df.index.tz_convert("America/New_York").tz_localize(None)
+    mins = df.index.hour * 60 + df.index.minute
+    df = df[(mins >= 9 * 60 + 30) & (mins < 16 * 60)]
+    return df.sort_index()
 
 
 def download_intraday_universe(

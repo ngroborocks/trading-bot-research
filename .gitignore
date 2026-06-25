@@ -162,6 +162,11 @@ venv.bak/
 # backtests reproduce without the raw models.
 models/
 
+# Raw 1-minute intraday bars (~64MB, split/div-adjusted) — regenerate via
+# intraday_loader.load_intraday() with Alpaca keys. results/module_0{5,6,7}.json
+# capture the backtest outcomes.
+data/intraday/
+
 # Spyder project settings
 .spyderproject
 .spyproject
