@@ -374,6 +374,28 @@ module_05 on GE/SPY is the same story (−100% / −99.7%, ~4,300-5,700 trades).
 
 ---
 
+## Finding 14 — Module_08 (Press Releases): No Free Separable Historical Source (Session 8)
+
+**What happened:** Attempted press releases as a *separate primary source* (distinct from EDGAR and news). Investigated three free paths; all fail for historical (2020-2023) backtesting:
+
+| Source | Why it doesn't work |
+|---|---|
+| Company IR pages (investor.apple.com, ge.com) | Expose only recent items (no deep multi-year archive); JS-rendered, brittle to scrape |
+| PR Newswire / Business Wire | Historical archives are **paid** APIs |
+| Benzinga (via Alpaca News API) | Aggregates PR-wire content into general news but **does not tag the originating wire** — every item's `source` is just `'benzinga'`, so press releases can't be separated from news |
+
+**Key point:** press-release *content* is already captured by this project:
+- **EDGAR 8-K EX-99.1 exhibits are press releases** → module_01a / module_04 already read them.
+- Benzinga aggregation → module_09 (next finding).
+
+So a dedicated module_08 would largely duplicate signals we already have, and a clean standalone PR backtest isn't reproducible from free data.
+
+**Decision:** Do not fabricate a result. `module_08_press_releases.py` is built as a scaffold — it mirrors module_01a exactly (keyword sentiment + filing-frequency spike) and reads `data/news/press_releases/{ticker}.parquet`; drop a PR parquet there (e.g., from a paid wire API) and it runs immediately, directly comparable to 01a. Logged as Open Blocker B3.
+
+**Files:** `modules/strategies/long_term/module_08_press_releases.py` (scaffold).
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**

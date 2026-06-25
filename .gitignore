@@ -167,6 +167,12 @@ models/
 # capture the backtest outcomes.
 data/intraday/
 
+# Raw Benzinga news (large, regenerate via benzinga_loader). Derived FinBERT
+# score caches (data/news/benzinga/*_finbert03.parquet) ARE committed.
+data/news/benzinga/AAPL.parquet
+data/news/benzinga/GE.parquet
+data/news/benzinga/SPY.parquet
+
 # Spyder project settings
 .spyderproject
 .spyproject
