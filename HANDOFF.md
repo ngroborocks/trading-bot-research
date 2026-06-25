@@ -28,13 +28,13 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 - `module_05` — Intraday technicals (VWAP/RSI/MACD/EMA) ← **CODE READY, smoke-tested; backtest BLOCKED on data (B2). Finding 13**
 - `module_06–07` — Intraday news + combined ← **DESIGNED, blocked on intraday data + second-level news timestamps (B2)**
 
-**Phase 3: Portfolio layer (Week 3):**
-- Multi-ticker screener, capital allocation (equal weight → risk parity → Kelly)
-- Claude API confidence scoring for position sizing
+**Phase 3: Portfolio + agents:**
+- `portfolio_engine.py` — DONE ✓ equal/risk-parity/Kelly. **Combo 1 (02a SPY + 01a GE) equal-weight = Calmar 0.29, best in study, generalizes OOS to 1.33. Finding 18/19**
+- Claude agent layer (`modules/agents/`) — BUILT, **BLOCKED** on real Anthropic key. Finding 17.
 
-**Final deliverable:** Research paper with Sharpe ratio, max drawdown, Calmar ratio, win rate. In-sample (1993–2023) vs out-of-sample (2024–2025).
+**Final deliverable:** Research paper — outline at `research_paper_outline.md`. In-sample (→2023) vs out-of-sample (2024-01..2026-05). Findings 01–19 in RESEARCH_NOTES.md; FINAL Scoreboard there; per-phase numbers in `results/*.json`.
 
-**Timeline:** 4 weeks. Currently **Day 11 (Session 6 complete, ready for Session 7 NGC training)**.
+**Timeline:** **Session 8 complete — Phases A–E done** except the two API/data blockers (Anthropic key, paid PR feed). Project is paper-ready.
 
 ---
 
@@ -253,32 +253,34 @@ calmar_ratio        0.18        0.18        0.16      0.16
 
 ---
 
-## Next Immediate Steps (post-Session 7 — Combinations + Allocation phase)
+## Next Immediate Steps (post-Session 8 — project is paper-ready)
 
-**State:** All long-term modules (01a–04) are built and backtested. See the
-"Master Comparison — All Modules" scoreboard in RESEARCH_NOTES.md. Key routing
-result: **EDGAR risk-off works on single names with credit risk (GE), momentum
-works on indices (SPY), nothing beats buy & hold on AAPL.**
+**State:** Phases A–E complete. Modules 01–10, the agent layer, the portfolio
+layer, and the out-of-sample test are all built and committed. Central results:
+(1) EDGAR/news signals are **drawdown reducers**, and the edge is a filing-frequency
+detector, not sentiment; (2) the **transaction-cost frequency wall** kills active
+intraday strategies (better data → more trades → worse); (3) **equal-weight
+diversification** (Combo 1) is the best, most robust result and generalizes OOS;
+(4) the 2024-2026 OOS was a bull market, so no active strategy beat buy & hold.
+Paper outline: `research_paper_outline.md`. Scoreboard + Findings 01–19 in RESEARCH_NOTES.md.
 
-### Priority 1: Portfolio engine (multi-ticker capital allocation)
-1. Build `portfolio_engine.py` — strategy interface `(signals_dict, date) -> {ticker: shares}`.
-2. First combo to test (per the routing result): `02a` momentum on an index sleeve +
-   `01a` EDGAR risk-off on a single-name (credit-risk) sleeve.
-3. Allocation rules in order: equal weight → risk parity → Kelly.
-4. Backtest the combined portfolio vs each standalone module on the same engine.
+### Priority 1: Unblock the LLM arm (B1 — needs a real `sk-ant-...` key)
+- `run_module_01c.py` → fills the 01c-iii Claude sentiment row.
+- `run_phase_c.py` → backtests the 6 agents vs their algo equivalents + meta-agent (Finding 17 → 17-results).
+- Then Phase D Combo 3 (all-agents portfolio).
 
-### Priority 2: Clear the two blockers (see Open Blockers B1/B2)
-- **B1** add `ANTHROPIC_API_KEY` → run `run_module_01c.py` to fill the 01c-iii (Claude) row.
-- **B2** `pip install alpaca-py` + Alpaca keys → cache minute bars → run `run_module_05.py`,
-  then build the real module_06/07 intraday backtests.
+### Priority 2: Strengthen the evidence (no blocker)
+- Fetch GDELT/NYT/Benzinga for GE → test the multi-source hypothesis on a credit-event stock (Finding 11/15 gap).
+- Expand EDGAR labels across many tickers → the only path for ML sentiment to beat keywords (Finding 12).
+- Obtain an OOS **bear** window (or wait for one) → the only fair test of the drawdown-reduction edge (Finding 19 limitation).
+- Intraday OOS: fetch 2024+ minute bars + Benzinga, re-run module_06 overlay.
 
-### Priority 3: Out-of-sample (only after combinations are locked)
-1. Re-run the winning combos with `allow_holdout=True` on 2024–2025 data.
-2. Compare in-sample vs out-of-sample Sharpe/DD/Calmar — the paper's headline robustness test.
+### Priority 3: Paper write-up
+- Expand `research_paper_outline.md` into the full manuscript using `results/*.json` + Findings.
 
-### Open data gaps to consider
-- GDELT/NYT are AAPL-only → fetch for GE to test the multi-source hypothesis on a credit-event stock (Finding 11).
-- More labeled EDGAR filings across many tickers would be needed before ML sentiment could beat keywords (Finding 12).
+### Known data gaps
+- News (GDELT/NYT) is AAPL-only; Benzinga is 2020-2023 only.
+- module_08 press releases blocked (B3, no free historical PR archive).
 
 ---
 

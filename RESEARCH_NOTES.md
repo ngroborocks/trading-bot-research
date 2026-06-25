@@ -137,6 +137,32 @@ In-sample 1980/1993–2023, ONE BacktestEngine config (capital 100k, commission 
 
 ---
 
+## FINAL Scoreboard — Phases A-E (Session 8)
+
+Extends the Session-7 module table above with the intraday, news-expansion, portfolio, and out-of-sample results. Full detail in Findings 13b–19; machine-readable in `results/*.json`. Engine identical throughout (100k / 0.1% / 0.05%).
+
+**Long-term daily (in-sample) — best per category** (from the Session-7 table): EDGAR `01a` keyword (GE: Sharpe 0.33, DD −57.1%, Calmar 0.16); technical `02a` 12-1 momentum (SPY: 0.38 / −33.7% / 0.26); news = none beat buy & hold. Adding a 4th news source (`09`, +Benzinga) *hurt* (Calmar 0.22→0.21).
+
+**Intraday (AAPL, 2020-2023, corrected metrics):**
+
+| Module | trades | return | Sharpe | Calmar |
+|---|---|---|---|---|
+| buy & hold | 1 | +158% | 0.78 | 0.80 |
+| 06 daily-news overlay | 46 | +107% | 0.60 | 0.55 |
+| 05 technicals | 4,914 | −99.9% | −17.5 | −0.82 |
+| 07 tech+news | 4,933 | −99.9% | −17.4 | −0.82 |
+| 10 timestamped news | 2,098 | −92.2% | −2.55 | −0.50 |
+
+**Portfolio (Phase D):** Combo 1 (02a SPY + 01a GE) equal-weight = **Calmar 0.29, DD −28.5%** — best risk-adjusted in the study, beats both standalones; risk-parity 0.17, Kelly 0.21. Combo 4 (LT+DT) equal 0.45 Calmar (2020-2023).
+
+**Out-of-sample (2024-01..2026-05, bull market):** Combo 1 equal generalized best (Calmar 0.29→**1.33**, OOS DD −19.0%); no active strategy beat buy & hold (no crisis to reduce); only 02a-AAPL momentum degraded.
+
+**Best overall (by Calmar, in-sample):** Combo 1 equal-weight portfolio (0.29) > 02a momentum on SPY (0.26) > everything else.
+
+**Blocked (ready-to-run):** 01c-iii Claude (B1), module_08 press releases (B3), Phase C agents + Combo 3 (B1). All have code; need a real Anthropic key / a paid PR feed.
+
+---
+
 ## Finding 08 — FinBERT Underperforms Keywords on EDGAR (Session 6)
 
 **What happened:** Ran module_01b (FinBERT zero-shot) on AAPL and GE, compared to module_01a (keyword-based).
