@@ -197,6 +197,33 @@ All signals `.shift(1)`'d (no look-ahead), same position convention as 01a (full
 
 ---
 
+## Finding 11 — Multi-Source News Sentiment ≈ Buy & Hold on AAPL; More Sources Didn't Help (Session 7)
+
+**What happened:** Built module_03 — combined **EDGAR + GDELT + NYT** sentiment using **FinBERT** as the scoring model. Rationale for the model choice: the trained 01c models collapsed (n=136) and the 01a keyword lists are 8-K-specific, so the best available sentiment model for *news* is FinBERT zero-shot — and FinBERT was pretrained on financial news, GDELT/NYT's native domain (the same domain-fit reason it *failed* on filings in Finding 08). Per-doc score = P(positive) − P(negative). Daily signal = trailing-30-day mean sentiment across the selected sources; risk-off when composite < −0.1. (The EDGAR frequency-spike detector is deliberately omitted — a spike in news *volume* is not inherently bearish.)
+
+**Data constraint:** GDELT (3,249 docs, headline-only) and NYT (2,650 docs) are cached **for AAPL only**, so module_03 is AAPL-only. FinBERT scored all ~6,131 docs on the 4070 Ti; scores cached to `data/news/{source}/AAPL_finbert03.parquet`.
+
+**Results (AAPL):**
+
+| Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|
+| buy & hold | 173,802% | 0.53 | −81.8% | 0.23 | 1 |
+| 01a keyword EDGAR | 35,786% | 0.45 | −80.1% | 0.18 | 197 |
+| 03-edgar (FinBERT, EDGAR) | 166,992% | 0.52 | −82.0% | 0.23 | 4 |
+| 03-news (FinBERT, GDELT+NYT) | 143,823% | 0.52 | −82.0% | 0.22 | 83 |
+| 03-all (FinBERT, all 3) | 132,013% | 0.51 | −82.0% | 0.22 | 81 |
+
+**Conclusion — a clean null result:**
+1. **No drawdown protection on AAPL.** Every FinBERT news variant sits at −82% max DD, indistinguishable from buy & hold's −81.8%. AAPL's −80% drawdowns (2000, 2008) were not preceded by a sustained negative 30-day news-sentiment reading in these feeds, so the risk-off trigger never engaged when it mattered.
+2. **More sources did not help — it slightly hurt.** Adding GDELT+NYT to EDGAR moved return 166,992% → 132,013% (more spurious brief exits) with no Sharpe/Calmar/DD improvement. **Finding 04's "source diversity improves robustness" hypothesis is not supported on AAPL.**
+3. **FinBERT behaves sensibly on news** (unlike on filings) — scores are well-distributed — but the risk-off *framing* extracts no value on a stock whose news is persistently positive. This is consistent with Finding 01: AAPL is the wrong stock for a risk-off signal of any kind.
+
+**Biggest limitation (logged as future work):** The multi-source hypothesis can only be fairly tested on a stock with real credit events (GE) — but GDELT/NYT were never fetched for GE. **Next:** fetch GDELT+NYT for GE, re-run module_03 on GE, and compare against 01a's −57.1% GE drawdown. Until then, the "does multi-source news beat single-source EDGAR" question is answered only for a stock (AAPL) where neither works.
+
+**Files:** `modules/strategies/long_term/module_03_multisource_news.py`, `run_module_03.py`, `results/module_03.json`, `data/news/{edgar,gdelt,nyt}/AAPL_finbert03.parquet`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
