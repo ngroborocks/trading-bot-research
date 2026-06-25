@@ -417,6 +417,26 @@ So a dedicated module_08 would largely duplicate signals we already have, and a 
 
 ---
 
+## Finding 16 — Module_10 (True Intraday News): Better Timestamps Make It Worse (Session 8)
+
+**What happened:** Built the *real* intraday news strategy that module_06 couldn't — Benzinga news carries **second-level timestamps**, so the position can react within minutes of a headline (trailing 4-hour FinBERT sentiment, no look-ahead). Compared to module_06 (daily-resolution news) on AAPL intraday.
+
+**Results (AAPL intraday, corrected metrics):**
+
+| Module | strategy | return | Sharpe | MaxDD | Calmar | trades |
+|---|---|---|---|---|---|---|
+| buy & hold | hold | +158.0% | 0.78 | −33.6% | 0.80 | 1 |
+| 06 | daily-resolution news | +106.6% | 0.60 | −36.4% | 0.55 | **46** |
+| 10 | intraday-precise news | **−92.2%** | −2.55 | −93.8% | −0.50 | **2,098** |
+
+**KEY FINDING — better data made it worse.** Reacting to news at second-level precision flips the position **2,098 times** (vs module_06's 46) because dense Benzinga flow (~14 items/day) crosses the sentiment threshold constantly. Cost drag `(0.9985)^2098 ≈ −96%` wipes it out, even though per-trade direction is unchanged (win rate 0.42, same as 06). **module_06's daily-resolution "limitation" was actually protective** — coarse aggregation trades rarely and survives.
+
+This confirms the transaction-cost frequency wall (Finding 13b) from a third angle: at retail costs (0.15%/fill), **trade frequency dominates data quality, signal precision, and source richness.** Upgrading to a better-timestamped data source *hurt* because it invited more trading. A viable intraday-news strategy would need aggressive hysteresis / time-aggregation to throttle turnover back toward module_06's regime — i.e., deliberately throw away the timestamp precision.
+
+**Files:** `modules/strategies/intraday/module_10_intraday_news.py`, `run_module_10.py`, `results/module_10.json`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
