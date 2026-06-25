@@ -153,6 +153,50 @@ At n=136 with 40 bearish examples total, neither model learns a bearish signal. 
 
 ---
 
+## Finding 10 — Module_02 Technicals: Time-Series Momentum (02a) Beats Buy & Hold on SPY; Mean Reversion & ADX Disappoint (Session 7)
+
+**What happened:** Built three rule-based technical submodules and backtested on AAPL, GE, SPY (in-sample 1980/1993–2023) through the locked engine:
+
+- **02a** — 12-1 time-series momentum: long if `Close[t-21]/Close[t-252]-1 > 0`, else cash.
+- **02b** — z-score mean reversion: enter long when `(Close-SMA20)/STD20 < -1`, exit when `> +1`, hold between.
+- **02c** — ADX(14) trend filter: long when `ADX>25 AND +DI>-DI`, else cash.
+
+All signals `.shift(1)`'d (no look-ahead), same position convention as 01a (full = 95% capital, flat = 0).
+
+**Results:**
+
+| Stock | Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|---|
+| AAPL | buy & hold | 184,068% | 0.53 | −81.0% | 0.24 | 1 |
+| AAPL | 02a momentum | 11,989% | 0.39 | −83.6% | 0.14 | 229 |
+| AAPL | 02b mean-rev | 35% | 0.06 | −87.7% | 0.01 | 457 |
+| AAPL | 02c ADX | 3,197% | 0.30 | −58.6% | 0.14 | 401 |
+| GE | buy & hold | 15,369% | 0.29 | −85.5% | 0.10 | 1 |
+| GE | 02a momentum | 3,685% | 0.19 | −56.9% | 0.11 | 378 |
+| GE | 02b mean-rev | 262% | 0.01 | −80.4% | 0.03 | 710 |
+| GE | 02c ADX | −19% | −0.33 | −72.7% | −0.00 | 539 |
+| SPY | buy & hold | 1,722% | 0.38 | −54.7% | 0.18 | 1 |
+| **SPY** | **02a momentum** | **1,189%** | **0.38** | **−33.7%** | **0.26** | 115 |
+| SPY | 02b mean-rev | 143% | −0.00 | −45.6% | 0.06 | 351 |
+| SPY | 02c ADX | −1% | −0.70 | −29.1% | −0.00 | 223 |
+
+**Winner: 02a (12-1 momentum).** The standout is **SPY**, where 02a matches buy & hold's Sharpe (0.38) while cutting max drawdown from −54.7% to **−33.7%** → Calmar **0.26 vs 0.18**. This is the textbook time-series-momentum result: on a diversified index, the 12-1 rule sidesteps the worst of 2000–02 and 2008 without giving up the long-run uptrend. **It's the first signal in the project to beat buy & hold on a risk-adjusted basis on its natural instrument.**
+
+**Negative results (both genuine, both useful for the paper):**
+- **02b mean reversion fails on equities.** Buying 1σ dips and selling 1σ rips produces a high win rate (0.62–0.64) but catastrophic risk/reward: you buy every dip in a downtrend (falling knives), giving near-zero/negative Sharpe and 450–710 trades of churn. Mean reversion needs range-bound assets, not trending equities.
+- **02c ADX trims drawdown but at a punishing return cost** (AAPL −58.6% DD but only 3,197% return; GE/SPY go outright negative Sharpe). The ADX>25 + DI filter whipsaws in and out (223–539 trades), exiting good trends and re-entering late.
+
+**Cross-module insight (shaping the eventual portfolio layer):**
+- On **GE**, EDGAR **01a still wins** (Sharpe 0.33 / Calmar 0.16 / DD −57.1%) over 02a (0.19 / 0.11 / −56.9%) — single-name credit events are better caught by 8-K language than by price trend.
+- On **SPY** (an index that files no 8-Ks), **02a momentum is the best available signal** (Calmar 0.26).
+- → **Signals are instrument-specific.** The portfolio layer should route EDGAR signals to single names with credit risk and momentum to broad indices, not apply one signal everywhere.
+
+**Design decisions logged:** 12-1 window = 252/21 trading days (Jegadeesh-Titman / Moskowitz-Ooi-Pedersen standard, skip-most-recent-month to dodge short-term reversal); z-score = 20-day SMA ± 1σ (standard Bollinger); ADX = Wilder(14), threshold 25 (Wilder's own "trending" cutoff), EMA(α=1/14) as the standard pandas Wilder-smoothing equivalent. Buy & hold reference enters at bar 1 (full history); timed strategies carry their natural indicator warmup (252/20/28) — immaterial over multi-decade windows.
+
+**Files:** `modules/strategies/long_term/module_02a_momentum.py`, `module_02b_meanrev.py`, `module_02c_adx.py`, `run_module_02.py`, `results/module_02.json`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
