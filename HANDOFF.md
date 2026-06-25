@@ -17,15 +17,16 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 
 **Strategies to compare (Phase 1: Daily bars, 1993–2023):**
 
-- `module_01a` — SEC EDGAR 8-K filings, rule-based keywords ← **VALIDATED ✓**
+- `module_01a` — SEC EDGAR 8-K filings, rule-based keywords ← **VALIDATED ✓ (best EDGAR signal; GE DD −85.5%→−57.1%)**
 - `module_01b` — SEC EDGAR 8-K filings, FinBERT sentiment ← **TESTED: Underperforms 01a by 4-5%**
-- `module_01c` — SEC EDGAR 8-K filings, custom ML or Claude API ← **READY FOR TRAINING ON NGC**
-- `module_02` — Price momentum / MA crossover (50/200) ← Week 2
-- `module_03` — Multi-source news sentiment (EDGAR + GDELT + NYT) ← Week 2
-- `module_04` — Web scrape + keyword extraction ← Week 3
+- `module_01c` — SEC EDGAR ML, 3 submodules ← **DONE ✓ (01c-i FinBERT-FT, 01c-ii DistilBERT both collapse at n=136; 01c-iii Claude BLOCKED, B1). Finding 09**
+- `module_02` — Momentum / mean-rev / ADX (02a/02b/02c) ← **DONE ✓ (02a 12-1 momentum beats B&H on SPY, Calmar 0.26). Finding 10**
+- `module_03` — Multi-source news sentiment (EDGAR + GDELT + NYT, FinBERT) ← **DONE ✓ (null on AAPL; more sources didn't help; AAPL-only). Finding 11**
+- `module_04` — TF-IDF + Logistic Regression keyword extraction ← **DONE ✓ (best classifier macro-F1 0.35 but trades like keywords). Finding 12**
 
 **Phase 2: Day-trading (1-minute bars):**
-- `module_05–07` — Technical indicators, news feed, and combinations ← Week 3
+- `module_05` — Intraday technicals (VWAP/RSI/MACD/EMA) ← **CODE READY, smoke-tested; backtest BLOCKED on data (B2). Finding 13**
+- `module_06–07` — Intraday news + combined ← **DESIGNED, blocked on intraday data + second-level news timestamps (B2)**
 
 **Phase 3: Portfolio layer (Week 3):**
 - Multi-ticker screener, capital allocation (equal weight → risk parity → Kelly)
@@ -250,59 +251,42 @@ calmar_ratio        0.18        0.18        0.16      0.16
 
 ---
 
-## Next Immediate Steps (Session 7)
+## Next Immediate Steps (post-Session 7 — Combinations + Allocation phase)
 
-### Priority 1: Clarify module_01c Training Approach
+**State:** All long-term modules (01a–04) are built and backtested. See the
+"Master Comparison — All Modules" scoreboard in RESEARCH_NOTES.md. Key routing
+result: **EDGAR risk-off works on single names with credit risk (GE), momentum
+works on indices (SPY), nothing beats buy & hold on AAPL.**
 
-**User choice needed (pick one):**
+### Priority 1: Portfolio engine (multi-ticker capital allocation)
+1. Build `portfolio_engine.py` — strategy interface `(signals_dict, date) -> {ticker: shares}`.
+2. First combo to test (per the routing result): `02a` momentum on an index sleeve +
+   `01a` EDGAR risk-off on a single-name (credit-risk) sleeve.
+3. Allocation rules in order: equal weight → risk parity → Kelly.
+4. Backtest the combined portfolio vs each standalone module on the same engine.
 
-1. **Fine-tune FinBERT only**
-   - Use: `train_module_01c.py` (ready to submit now)
-   - Time: ~15 min on A100 GPU ($1-2 cost)
-   - Result: New model checkpoint
+### Priority 2: Clear the two blockers (see Open Blockers B1/B2)
+- **B1** add `ANTHROPIC_API_KEY` → run `run_module_01c.py` to fill the 01c-iii (Claude) row.
+- **B2** `pip install alpaca-py` + Alpaca keys → cache minute bars → run `run_module_05.py`,
+  then build the real module_06/07 intraday backtests.
 
-2. **Train new model from scratch**
-   - Options: DistilBERT, RoBERTa, custom BERT, TF-IDF + logistic regression
-   - Time: 30 min - 1 hour depending on architecture
-   - Cost: $2-5 on A100
-   - **Requires:** Specify which architecture
+### Priority 3: Out-of-sample (only after combinations are locked)
+1. Re-run the winning combos with `allow_holdout=True` on 2024–2025 data.
+2. Compare in-sample vs out-of-sample Sharpe/DD/Calmar — the paper's headline robustness test.
 
-3. **Do both (compare)**
-   - Fine-tune FinBERT AND train new model
-   - Time: 45 min total
-   - Cost: $3-7
-   - Result: Two model checkpoints + comparison
-
-**Recommendation:** Do **option 2 or 3**. Fine-tuning alone didn't help module_01b. A fresh model (DistilBERT or FinRoBERTa) might better fit EDGAR domain.
-
-### Priority 2: Submit to NGC
-
-Once approach decided:
-1. Update `train_module_01c.py` if needed
-2. Create NGC batch job submission script
-3. Monitor job for cost warnings (test free tier)
-4. Download trained model when complete (~15 min)
-5. Run backtest: compare module_01c vs 01a/01b on AAPL + GE
-
-### Priority 3: Backtest & Document
-
-1. Load trained model from NGC
-2. Run module_01c backtest on AAPL + GE
-3. Compare metrics: 01a (keyword) vs 01b (FinBERT) vs 01c (your model)
-4. Update RESEARCH_NOTES.md with Finding 09
-5. Decide: keep 01c or try Claude API instead?
-
-### Priority 4: Build module_02 (Momentum)
-
-If module_01c successful:
-1. Implement 50/200 MA crossover signal
-2. Test on same AAPL + GE data
-3. Compare against 01a/01b/01c
-4. Lock in the strongest EDGAR signal + proceed to portfolio engine
+### Open data gaps to consider
+- GDELT/NYT are AAPL-only → fetch for GE to test the multi-source hypothesis on a credit-event stock (Finding 11).
+- More labeled EDGAR filings across many tickers would be needed before ML sentiment could beat keywords (Finding 12).
 
 ---
 
 ## API Keys & Secrets (all in `.env`)
+
+> ⚠️ **As of Session 7 there is NO `.env` file in the repo and none of these keys
+> are present in the environment** (verified). The statuses below are historical
+> (from the laptop setup). This is the root of Open Blockers B1 (Anthropic) and
+> B2 (Alpaca). Recreate `.env` with the needed keys to unblock. Never commit `.env`
+> (it is gitignored).
 
 ```
 ALPACA_KEY=PK***      (Paper trading, set and tested)
