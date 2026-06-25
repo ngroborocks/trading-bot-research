@@ -257,6 +257,27 @@ The balanced linear model is the only one that doesn't fully collapse — it sep
 
 ---
 
+## Finding 13 — Intraday Modules (05–07): Code Ready, Backtests Blocked on Data (Session 7)
+
+**What happened:** Attempted the day-trading phase. All three intraday modules are **blocked on data** (HANDOFF Open Blocker B2): no 1-minute bars cached, `alpaca-py` not installed, and no Alpaca API keys / `.env`. Per the GO-MODE protocol (fetch *or* document + skip), Alpaca fetch is impossible without keys, so the deliverable is ready-to-run code + a detailed TODO, not fabricated results.
+
+**module_05 (technicals) — built and smoke-tested.** `modules/strategies/intraday/module_05_intraday_tech.py` implements VWAP (session-anchored), RSI(14), MACD(12,26,9), and EMA(9/21) crossover, combined into a long/flat intraday signal:
+> long when EMA9 > EMA21 AND MACD > signal AND Close > VWAP AND RSI < 70, else flat (all `.shift(1)`'d).
+
+It backtests through the **same BacktestEngine** the moment minute bars exist. A **code smoke test on daily AAPL bars** confirms it executes end-to-end (1,715 trades) — this is a code-integration check only, **not** a day-trading result (VWAP degenerates to typical price on daily bars; the daily Sharpe of −0.48 is meaningless here).
+
+**module_06 (intraday news) — designed, double-blocked.** Needs (a) intraday price [B2] *and* (b) news with intraday-precise timestamps. **Honest data limitation:** our GDELT/NYT/EDGAR caches are ~daily resolution (publication date, not second-level), and EDGAR 8-Ks are end-of-day events. So even with minute bars, matching "news → intraday move within seconds/minutes" is not well-supported by the cached data. A faithful module_06 would require a timestamped real-time news feed (e.g., Benzinga/Alpaca news API), logged as future work.
+
+**module_07 (technicals + news) — designed, depends on 05 + 06.** Fusion of the module_05 technical signal with the module_06 news signal (rank combos by Sharpe/Calmar). Blocked until 05 and 06 have real data.
+
+**Side fix:** `intraday_loader.py` had the recurring Windows Unicode bug (Finding 05) — `→` in the download log and the API-key error message crashed the cp1252 console and *masked* the real blocker. Replaced with `->`; the true error (`alpaca-py` missing / keys absent) now surfaces cleanly.
+
+**Decision:** proceed to STEP 8 (summary) with the long-term modules (01–04), which are complete and data-backed. Intraday phase resumes when B2 is unblocked.
+
+**Files:** `modules/strategies/intraday/__init__.py`, `modules/strategies/intraday/module_05_intraday_tech.py`, `run_module_05.py`; `modules/intraday_loader.py` (Unicode fix).
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**

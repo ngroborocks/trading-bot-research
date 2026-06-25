@@ -42,6 +42,7 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 | # | Blocker | Affects | Status / Unblock |
 |---|---------|---------|------------------|
 | B1 | `ANTHROPIC_API_KEY` not set (no `.env`, not in process env) | module_01c-iii (Claude reasoning scorer) | Code is written and ready-to-run (`module_01c_edgar_ml.py` scorer="claude", `claude-sonnet-4-6`, prompt caching). To unblock: create `.env` in repo root with `ANTHROPIC_API_KEY=sk-ant-...` then run `python run_module_01c.py` — Claude scores will compute, cache to `data/news/edgar/{ticker}_01c_claude.parquet`, and backtest automatically. ~593 filings (AAPL+GE) × ~1 call each. |
+| B2 | No intraday (1-minute) data — `alpaca-py` not installed, no `ALPACA_KEY`/`ALPACA_SECRET`, nothing cached in `data/intraday/` | module_05 (real backtest), module_06, module_07 | module_05 code is written + smoke-tested on daily bars (`modules/strategies/intraday/module_05_intraday_tech.py`). To unblock: (1) `pip install alpaca-py`; (2) add `ALPACA_KEY`/`ALPACA_SECRET` to `.env` (free Alpaca paper account → IEX minute bars ~2020+); (3) `python -c "from modules.intraday_loader import load_intraday; load_intraday('AAPL','1Min')"` to cache; (4) `python run_module_05.py`. module_06/07 also need intraday-precise news timestamps (current GDELT/NYT caches are ~daily resolution) — see Finding 13. |
 
 ---
 

@@ -47,7 +47,7 @@ def _get_client():
         raise EnvironmentError(
             "Alpaca API keys not set.\n"
             "  1. Sign up free at https://alpaca.markets\n"
-            "  2. Paper Trading → API Keys → Generate\n"
+            "  2. Paper Trading -> API Keys -> Generate\n"
             "  3. Add to .env:\n"
             "       ALPACA_KEY=your_key\n"
             "       ALPACA_SECRET=your_secret"
@@ -86,7 +86,7 @@ def load_intraday(
             df = df[df.index < _HOLDOUT_START]
         return df
 
-    print(f"[intraday] {ticker} {interval}: downloading from Alpaca ({start} → {end})...")
+    print(f"[intraday] {ticker} {interval}: downloading from Alpaca ({start} -> {end})...")
 
     from alpaca.data.requests import StockBarsRequest
     from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
