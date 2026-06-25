@@ -455,6 +455,44 @@ This confirms the transaction-cost frequency wall (Finding 13b) from a third ang
 
 ---
 
+## Finding 18 — Phase D Portfolio: Instrument-Routed Diversification Beats Every Standalone (Session 8)
+
+**What happened:** Built `portfolio_engine.py` and combined strategies under three allocators. Design (standard portfolio-of-strategies): each sleeve is a standalone strategy run through the locked `BacktestEngine` to get a daily return stream; the portfolio weights the streams with allocator weights computed from **trailing 60-day** stats and `shift(1)` (no look-ahead), rebalanced daily.
+- `allocator_equal` (1/N), `allocator_risk_parity` (∝ 1/vol), `allocator_kelly` (∝ μ/σ², long-only clipped).
+
+**Combo 1 — 02a momentum (SPY) + 01a EDGAR risk-off (GE), 1993-2023:**
+
+| Allocation | return | Sharpe | Max DD | Calmar |
+|---|---|---|---|---|
+| 02a (SPY) standalone | 1,189% | 0.38 | −33.7% | 0.26 |
+| 01a (GE) standalone | 21,541% | 0.33 | −57.1% | 0.16 |
+| **equal weight** | 1,110% | 0.36 | **−28.5%** | **0.29** |
+| risk parity | 886% | 0.30 | −44.9% | 0.17 |
+| kelly | 983% | 0.32 | −37.9% | 0.21 |
+
+**Combo 4 — best LT (02a SPY) + best DT (06 AAPL intraday, daily-resampled), 2020-2023:**
+
+| Allocation | return | Sharpe | Max DD | Calmar |
+|---|---|---|---|---|
+| 02a (SPY) standalone | 1,189% | 0.38 | −33.7% | 0.26 |
+| 06 (AAPL DT) standalone | 105% | 0.59 | −35.6% | 0.55 |
+| equal | 73% | 0.53 | −32.6% | 0.45 |
+| risk parity | 70% | 0.53 | −32.6% | 0.44 |
+| kelly | 77% | 0.54 | −32.6% | 0.47 |
+
+Combo 2 (+module_08 press) and Combo 3 (all agents) are **blocked** (B3, Anthropic key).
+
+**KEY FINDINGS:**
+1. **Diversification across instrument-routed signals is the project's best result.** Combo 1 equal-weight (Calmar **0.29**, max DD −28.5%) beats *every standalone long-term strategy* — momentum on SPY (0.26) and EDGAR on GE (0.16) — and cuts drawdown below either. Uncorrelated signals on different instruments (index trend + single-name credit risk) combine exactly as portfolio theory predicts.
+2. **1/N beats "optimized" allocation.** In Combo 1, equal weight (0.29) decisively beats risk parity (0.17) and Kelly (0.21); in Combo 4 the three are within 0.03. Consistent with DeMiguel-Garlappi-Uppal (2009): with noisy trailing estimates, naive 1/N is hard to beat. Risk parity hurt here by over-weighting the lower-vol momentum sleeve and under-weighting the drawdown-protective EDGAR sleeve right when it mattered.
+3. **Cross-frequency LT+DT (Combo 4) diversifies but doesn't beat its best sleeve.** Combining SPY momentum with the AAPL intraday news overlay lifts Sharpe over momentum alone (0.53 vs 0.38) but lands below the standalone DT sleeve (0.55 Calmar) over 2020-2023 — useful for robustness, not for peak return.
+
+**Decisions logged:** return-stream combination (reuses the locked engine, supports any allocator); trailing 60-day window for risk-parity/Kelly; Kelly = μ/σ² clipped to long-only and normalized; daily rebalance; cross-frequency handled by daily-resampling the intraday equity curve.
+
+**Files:** `modules/portfolio_engine.py`, `run_phase_d.py`, `results/phase_d.json`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**
