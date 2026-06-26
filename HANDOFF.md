@@ -42,10 +42,9 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 
 | # | Blocker | Affects | Status / Unblock |
 |---|---------|---------|------------------|
-| B1 | `ANTHROPIC_API_KEY` not set (no `.env`, not in process env) | module_01c-iii (Claude reasoning scorer) | Code is written and ready-to-run (`module_01c_edgar_ml.py` scorer="claude", `claude-sonnet-4-6`, prompt caching). To unblock: create `.env` in repo root with `ANTHROPIC_API_KEY=sk-ant-...` then run `python run_module_01c.py` — Claude scores will compute, cache to `data/news/edgar/{ticker}_01c_claude.parquet`, and backtest automatically. ~593 filings (AAPL+GE) × ~1 call each. |
-| B2 | ~~No intraday data~~ **RESOLVED (Session 8)** — Alpaca keys provided, `alpaca-py` installed, split-adjusted 1-min bars cached for AAPL/GE/SPY | module_05/06/07 | DONE. modules 05/06/07 backtested (Finding 13b). module_06/07 use daily-resolution news; true intraday news is module_10 (Benzinga). |
-| B3 | No free *separable historical* press-release archive (IR pages = recent-only, PR wires = paid, Benzinga doesn't tag PR vs news) | module_08 | Scaffold built (mirrors 01a). To unblock: drop `data/news/press_releases/{ticker}.parquet` from a paid PR API and run. PR content is otherwise captured via EDGAR EX-99.1 (01a) + Benzinga (09). See Finding 14. |
-| B1-anthropic | `ANTHROPIC_API_KEY` is a placeholder (`401 invalid x-api-key`) | module_01c-iii (Claude), all Phase C agents, Phase D Combo 3 | Replace placeholder in `.env` with a real `sk-ant-...` key, then run `run_module_01c.py` (Claude scorer) and the Phase C agent backtests. Code is written and ready. |
+| B1 | ~~`ANTHROPIC_API_KEY` placeholder~~ **RESOLVED (Session 9)** — real key added to `.env` | module_01c-iii (Claude), Phase C agents, Combo 3 | DONE. 01c-iii Claude scored (F09 update: GE Calmar 0.15 vs 01a 0.16); Phase C agents backtested (F17 update: no agent beats algo); Combo 3 (F18: negative-Sharpe). All committed Session 9. |
+| B2 | ~~No intraday data~~ **RESOLVED (Session 8)** | module_05/06/07 | DONE (Finding 13b/16). |
+| B3 | No free *separable historical* press-release archive (IR pages recent-only, PR wires paid, Benzinga doesn't tag PR vs news) | module_08 | **STILL OPEN.** Scaffold built (mirrors 01a). Unblock: drop `data/news/press_releases/{ticker}.parquet` from a paid PR API and run. PR content otherwise captured via EDGAR EX-99.1 (01a) + Benzinga (09). See Finding 14. |
 
 ---
 
@@ -253,21 +252,22 @@ calmar_ratio        0.18        0.18        0.16      0.16
 
 ---
 
-## Next Immediate Steps (post-Session 8 — project is paper-ready)
+## Next Immediate Steps (post-Session 9 — paper drafted, B1 resolved)
 
-**State:** Phases A–E complete. Modules 01–10, the agent layer, the portfolio
-layer, and the out-of-sample test are all built and committed. Central results:
-(1) EDGAR/news signals are **drawdown reducers**, and the edge is a filing-frequency
-detector, not sentiment; (2) the **transaction-cost frequency wall** kills active
-intraday strategies (better data → more trades → worse); (3) **equal-weight
-diversification** (Combo 1) is the best, most robust result and generalizes OOS;
-(4) the 2024-2026 OOS was a bull market, so no active strategy beat buy & hold.
-Paper outline: `research_paper_outline.md`. Scoreboard + Findings 01–19 in RESEARCH_NOTES.md.
+**State:** Phases A–E complete AND the Session-9 parallel work is done. B1 (Anthropic)
+resolved: 01c-iii Claude, Phase C agents, and Combo 3 all backtested (Findings 09/17/18
+updated). Supplemental evidence added: F11b (GE multi-source news), F12b (14× EDGAR
+labels), F19b (bear-market sub-periods). The research paper is drafted section-by-section
+in `paper/` (10 sections + editor pass → `paper/full_paper.md`). Central results unchanged
+and now over-determined: (1) no text/ML/LLM method (incl. Claude reasoning + agent layer)
+beats the keyword+frequency EDGAR baseline; (2) transaction-cost frequency wall; (3)
+equal-weight diversification is best (Calmar 0.29 IS → 1.33 OOS) and amplifies edge but
+can't create it (Combo 3 agents negative-Sharpe); (4) bull OOS, with F19b confirming the
+bear-market drawdown-reduction edge. Only **B3 (press releases)** remains blocked.
 
-### Priority 1: Unblock the LLM arm (B1 — needs a real `sk-ant-...` key)
-- `run_module_01c.py` → fills the 01c-iii Claude sentiment row.
-- `run_phase_c.py` → backtests the 6 agents vs their algo equivalents + meta-agent (Finding 17 → 17-results).
-- Then Phase D Combo 3 (all-agents portfolio).
+### Priority 1: Finish the manuscript
+- Review `paper/edits.md` (editor's findings) and `paper/full_paper.md` (assembled).
+- Expand to a full manuscript / convert to LaTeX; add figures (equity curves, drawdown plots).
 
 ### Priority 2: Strengthen the evidence (no blocker)
 - Fetch GDELT/NYT/Benzinga for GE → test the multi-source hypothesis on a credit-event stock (Finding 11/15 gap).
