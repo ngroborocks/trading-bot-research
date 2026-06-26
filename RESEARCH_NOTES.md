@@ -627,6 +627,19 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 23 — Multiple-Comparison Correction / White's Reality Check (Session 11, W1.2; answers F20 review)
+
+`run_reality_check.py` applies White's Reality Check (2000) with a stationary bootstrap (Politis-Romano; mean block 20, B=2,000, seed 12345) to the **24** daily strategy×instrument×allocator configs searched before Combo 1 was selected ex-post. Performance measure = mean daily return differential vs each config's **matched buy & hold**. `results/multiple_comparison.json`.
+
+**Result (mean-return loss function) — a clean, expected null:**
+- **0 of 24 configs beat buy & hold even in-sample** (every f_k < 0); 0 nominally significant (all one-sided p > 0.5).
+- Best config (`03_3src/AAPL`): uncorrected p = 0.575, **RC p = 1.000**.
+- **Combo 1 equal-weight:** ranks 9th of 24 by mean differential; nominal p = 0.77, **snooping-adjusted p = 1.000**. All three Combo-1 allocators underperform a 50/50 SPY+GE buy & hold on mean return.
+
+**Honest interpretation (critical):** this is the *anticipated* outcome and is **not** a contradiction of Finding 18. The EDGAR/news/combo strategies were never claimed to beat buy & hold on **mean return** — they win on **risk-adjusted** terms (Calmar 0.29, DD −28.5%) precisely *because* they sit in cash during crashes, which structurally forgoes the equity premium on flat days and lowers mean daily return. A mean-return Reality Check therefore tests the wrong loss function for drawdown-reducers. The strong, clean conclusion that holds: **on mean return, the entire 24-config search fails to beat buy & hold after correction** — so any "edge over passive on average return" is not snooping-robust. The fair test of the *risk-adjusted* Combo-1 claim is a **Calmar/Sharpe-differential** Reality Check (run as the W1.2 follow-up below / Finding 23b).
+
+---
+
 ## Finding 22 — Cost-Sensitivity Analysis (Session 11, W1.1; answers F20 review)
 
 `run_cost_sensitivity.py` re-runs the headline strategies at 5 total-per-fill cost levels (0/5/10/15/20 bps; commission:slippage in the current 2:1 ratio, level 15 = the locked 0.001/0.0005 default). Validation: combo1 at 15 bps reproduces `phase_d.json` (Calmar 0.2948); module_05 at 15 bps reproduces `module_05.json` (−0.999). Outputs: `results/cost_sensitivity.json`, 11 charts in `charts/cost_sensitivity/`.

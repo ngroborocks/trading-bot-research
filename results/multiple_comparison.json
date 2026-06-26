@@ -1,0 +1,244 @@
+{
+  "method": "White's Reality Check (2000), stationary bootstrap (Politis-Romano 1994)",
+  "engine": {
+    "initial_capital": 100000,
+    "commission": 0.001,
+    "slippage": 0.0005
+  },
+  "performance_measure": "mean daily return differential vs matched buy&hold",
+  "bootstrap": {
+    "B": 2000,
+    "mean_block_length": 20,
+    "seed": 12345
+  },
+  "n_configs": 24,
+  "best_config": "03_3src/AAPL",
+  "best_f": -6.75e-06,
+  "best_sqrt_n_f_V": -0.000703,
+  "best_nominal_p": 0.575388,
+  "RC_pvalue": 1.0,
+  "combo1_equal_nominal_p": 0.772503,
+  "combo1_equal_RC_adjusted_p": 1.0,
+  "combo1_equal_f": -7.7e-05,
+  "n_configs_beating_bh_in_sample": 0,
+  "n_configs_nominally_sig_5pct": 0,
+  "any_beats_bh_after_correction_5pct": false,
+  "per_config": [
+    {
+      "config": "03_3src/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -6.75e-06,
+      "sqrt_n_f": -0.000703,
+      "t_stat": -0.1901,
+      "nominal_p_onesided": 0.575388,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "09_4src/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -3.768e-05,
+      "sqrt_n_f": -0.003925,
+      "t_stat": -0.7036,
+      "nominal_p_onesided": 0.759166,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01a/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -3.856e-05,
+      "sqrt_n_f": -0.004817,
+      "t_stat": -0.4924,
+      "nominal_p_onesided": 0.688783,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01c-ii/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -4.014e-05,
+      "sqrt_n_f": -0.005014,
+      "t_stat": -0.5296,
+      "nominal_p_onesided": 0.701793,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01c-i/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -4.024e-05,
+      "sqrt_n_f": -0.005027,
+      "t_stat": -0.5315,
+      "nominal_p_onesided": 0.702477,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "04/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -4.024e-05,
+      "sqrt_n_f": -0.005027,
+      "t_stat": -0.5315,
+      "nominal_p_onesided": 0.702477,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01c-iii/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -4.606e-05,
+      "sqrt_n_f": -0.005753,
+      "t_stat": -0.6035,
+      "nominal_p_onesided": 0.726896,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02a/SPY",
+      "n": 7785,
+      "f_mean_daily_diff": -7.504e-05,
+      "sqrt_n_f": -0.006621,
+      "t_stat": -0.8824,
+      "nominal_p_onesided": 0.811208,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "combo1_equal",
+      "n": 7785,
+      "f_mean_daily_diff": -7.7e-05,
+      "sqrt_n_f": -0.006794,
+      "t_stat": -0.7471,
+      "nominal_p_onesided": 0.772503,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "combo1_kelly",
+      "n": 7785,
+      "f_mean_daily_diff": -8.607e-05,
+      "sqrt_n_f": -0.007594,
+      "t_stat": -0.7826,
+      "nominal_p_onesided": 0.78308,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "combo1_risk_parity",
+      "n": 7785,
+      "f_mean_daily_diff": -9.638e-05,
+      "sqrt_n_f": -0.008504,
+      "t_stat": -0.9073,
+      "nominal_p_onesided": 0.817872,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01a/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.0001922,
+      "sqrt_n_f": -0.020022,
+      "t_stat": -1.8321,
+      "nominal_p_onesided": 0.966534,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02a/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -0.00016088,
+      "sqrt_n_f": -0.020097,
+      "t_stat": -1.6718,
+      "nominal_p_onesided": 0.95272,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01c-i/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00019637,
+      "sqrt_n_f": -0.020456,
+      "t_stat": -1.8716,
+      "nominal_p_onesided": 0.969367,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01c-ii/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00019662,
+      "sqrt_n_f": -0.020482,
+      "t_stat": -1.8737,
+      "nominal_p_onesided": 0.969513,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "04/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00020315,
+      "sqrt_n_f": -0.021163,
+      "t_stat": -1.9338,
+      "nominal_p_onesided": 0.973434,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "01c-iii/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00023257,
+      "sqrt_n_f": -0.024227,
+      "t_stat": -2.1927,
+      "nominal_p_onesided": 0.985834,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02b/SPY",
+      "n": 7785,
+      "f_mean_daily_diff": -0.00028247,
+      "sqrt_n_f": -0.024923,
+      "t_stat": -3.5433,
+      "nominal_p_onesided": 0.999802,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02b/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -0.00030064,
+      "sqrt_n_f": -0.037557,
+      "t_stat": -3.3881,
+      "nominal_p_onesided": 0.999648,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02c/SPY",
+      "n": 7785,
+      "f_mean_daily_diff": -0.00043578,
+      "sqrt_n_f": -0.03845,
+      "t_stat": -3.4427,
+      "nominal_p_onesided": 0.999712,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02a/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00037833,
+      "sqrt_n_f": -0.039412,
+      "t_stat": -2.3728,
+      "nominal_p_onesided": 0.991174,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02c/GE",
+      "n": 15605,
+      "f_mean_daily_diff": -0.00045782,
+      "sqrt_n_f": -0.057191,
+      "t_stat": -3.6642,
+      "nominal_p_onesided": 0.999876,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02c/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00065362,
+      "sqrt_n_f": -0.068089,
+      "t_stat": -2.8869,
+      "nominal_p_onesided": 0.998055,
+      "beats_bh_in_sample": false
+    },
+    {
+      "config": "02b/AAPL",
+      "n": 10852,
+      "f_mean_daily_diff": -0.00082135,
+      "sqrt_n_f": -0.085562,
+      "t_stat": -4.6442,
+      "nominal_p_onesided": 0.999998,
+      "beats_bh_in_sample": false
+    }
+  ]
+}
