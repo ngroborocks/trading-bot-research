@@ -67,6 +67,42 @@
     }
   },
   "combo3_all_agents": {
-    "blocked": "Phase C agents need real ANTHROPIC_API_KEY"
+    "equal": {
+      "total_return": 0.1166,
+      "annualised_return": 0.0124,
+      "sharpe_ratio": -0.3734,
+      "max_drawdown": -0.2238,
+      "calmar_ratio": 0.0552,
+      "start": "2015-01-02",
+      "end": "2023-12-29",
+      "n_days": 2264
+    },
+    "risk_parity": {
+      "total_return": -0.0918,
+      "annualised_return": -0.0107,
+      "sharpe_ratio": -0.5096,
+      "max_drawdown": -0.3015,
+      "calmar_ratio": -0.0354,
+      "start": "2015-01-02",
+      "end": "2023-12-29",
+      "n_days": 2264
+    },
+    "kelly": {
+      "total_return": 0.2436,
+      "annualised_return": 0.0246,
+      "sharpe_ratio": -0.0818,
+      "max_drawdown": -0.2976,
+      "calmar_ratio": 0.0825,
+      "start": "2015-01-02",
+      "end": "2023-12-29",
+      "n_days": 2264
+    },
+    "_meta_standalone": {
+      "total_return": 0.2284,
+      "annualised_return": 0.0232,
+      "sharpe_ratio": -0.0924,
+      "max_drawdown": -0.3084,
+      "calmar_ratio": 0.0751
+    }
   }
 }

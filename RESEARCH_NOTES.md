@@ -159,7 +159,13 @@ Extends the Session-7 module table above with the intraday, news-expansion, port
 
 **Best overall (by Calmar, in-sample):** Combo 1 equal-weight portfolio (0.29) > 02a momentum on SPY (0.26) > everything else.
 
-**Blocked (ready-to-run):** 01c-iii Claude (B1), module_08 press releases (B3), Phase C agents + Combo 3 (B1). All have code; need a real Anthropic key / a paid PR feed.
+**Session 9 additions (B1 unblocked with a real Anthropic key):**
+- **01c-iii Claude EDGAR sentiment** (F09 update): GE Calmar 0.15 / AAPL 0.17 — marginally *below* 01a keyword; even LLM reasoning doesn't beat the frequency baseline.
+- **Phase C agents** (F17 update): no agent beats its algo equivalent; all Sharpe ≤ 0 on GE 2015-2023; agent_momentum (−0.04) > rigid 02a (−0.23).
+- **Combo 3 all-agents portfolio** (F18): negative-Sharpe under every allocator — diversification can't manufacture edge.
+- **Supplementals:** F11b (GE multi-source news still doesn't help), F12b (14× EDGAR labels → learns issuer identity, ceiling is structural), F19b (bear-market sub-periods confirm the drawdown-reduction edge).
+
+**Still blocked:** module_08 press releases (B3 — no free historical PR archive; needs a paid wire API).
 
 ---
 
@@ -569,7 +575,18 @@ Ran the 6 agents (claude-sonnet-4-6) on **GE 2015-2023** (2,264 bars, decide_eve
 | risk parity | 70% | 0.53 | −32.6% | 0.44 |
 | kelly | 77% | 0.54 | −32.6% | 0.47 |
 
-Combo 2 (+module_08 press) and Combo 3 (all agents) are **blocked** (B3, Anthropic key).
+Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
+
+**Combo 3 — all-agents portfolio (5 specialist agents, GE 2015-2023, Session 9 / W1.3):**
+
+| Allocation | return | Sharpe | Max DD | Calmar |
+|---|---|---|---|---|
+| equal | 11.7% | −0.37 | −22.4% | 0.06 |
+| risk parity | −9.2% | −0.51 | −30.1% | −0.04 |
+| kelly | 24.4% | −0.08 | −29.8% | 0.08 |
+| (meta-agent solo, ref) | 22.8% | −0.09 | −30.8% | 0.08 |
+
+**Diversification cannot rescue the agent layer.** Where Combo 1 (rule-based momentum + EDGAR) reached Calmar 0.29 in-sample and generalized to 1.33 OOS, Combo 3 (all agents) is **negative-Sharpe under every allocator** — because the agents have no individual edge to diversify (Finding 17). Equal-weight's shallower drawdown (−22.4%) is an artifact of agent_edgar's all-cash sleeve, not skill. This is the cleanest statement of the diversification principle: **equal-weight amplifies edge, it does not create it** — the same allocator that turned two good rule-based signals into the project's best result turns five weak agents into a weak portfolio.
 
 **KEY FINDINGS:**
 1. **Diversification across instrument-routed signals is the project's best result.** Combo 1 equal-weight (Calmar **0.29**, max DD −28.5%) beats *every standalone long-term strategy* — momentum on SPY (0.26) and EDGAR on GE (0.16) — and cuts drawdown below either. Uncorrelated signals on different instruments (index trend + single-name credit risk) combine exactly as portfolio theory predicts.
