@@ -1,0 +1,98 @@
+{
+  "window": "2015-01-02..2023-12-29",
+  "decide_every": 21,
+  "agents": {
+    "agent_edgar": {
+      "total_return": 0.0,
+      "annualised_return": 0.0,
+      "sharpe_ratio": 0.0,
+      "max_drawdown": 0.0,
+      "calmar_ratio": NaN,
+      "win_rate": NaN,
+      "num_trades": 0,
+      "final_equity": 100000.0
+    },
+    "agent_momentum": {
+      "total_return": 0.271,
+      "annualised_return": 0.027,
+      "sharpe_ratio": -0.0395,
+      "max_drawdown": -0.2878,
+      "calmar_ratio": 0.094,
+      "win_rate": 0.4167,
+      "num_trades": 13,
+      "final_equity": 127097.84
+    },
+    "agent_news": {
+      "total_return": 0.0281,
+      "annualised_return": 0.0031,
+      "sharpe_ratio": -0.448,
+      "max_drawdown": -0.269,
+      "calmar_ratio": 0.0115,
+      "win_rate": 0.25,
+      "num_trades": 5,
+      "final_equity": 102806.34
+    },
+    "agent_press": {
+      "total_return": 0.3136,
+      "annualised_return": 0.0308,
+      "sharpe_ratio": -0.0156,
+      "max_drawdown": -0.3305,
+      "calmar_ratio": 0.0933,
+      "win_rate": 0.5,
+      "num_trades": 7,
+      "final_equity": 131356.85
+    },
+    "agent_intraday": {
+      "total_return": -0.0846,
+      "annualised_return": -0.0098,
+      "sharpe_ratio": -0.5216,
+      "max_drawdown": -0.2802,
+      "calmar_ratio": -0.035,
+      "win_rate": 0.4,
+      "num_trades": 6,
+      "final_equity": 91535.66
+    },
+    "agent_meta": {
+      "total_return": 0.2284,
+      "annualised_return": 0.0232,
+      "sharpe_ratio": -0.0923,
+      "max_drawdown": -0.3084,
+      "calmar_ratio": 0.0751,
+      "win_rate": 0.25,
+      "num_trades": 9,
+      "final_equity": 122841.19
+    }
+  },
+  "refs": {
+    "buyhold": {
+      "total_return": -0.0238,
+      "annualised_return": -0.0027,
+      "sharpe_ratio": 0.0278,
+      "max_drawdown": -0.785,
+      "calmar_ratio": -0.0034,
+      "win_rate": NaN,
+      "num_trades": 1,
+      "final_equity": 97624.52
+    },
+    "01a_edgar": {
+      "total_return": 0.2393,
+      "annualised_return": 0.0242,
+      "sharpe_ratio": -0.0168,
+      "max_drawdown": -0.4655,
+      "calmar_ratio": 0.0519,
+      "win_rate": 0.52,
+      "num_trades": 76,
+      "final_equity": 123931.05
+    },
+    "02a_momentum": {
+      "total_return": -0.0469,
+      "annualised_return": -0.0053,
+      "sharpe_ratio": -0.2256,
+      "max_drawdown": -0.4414,
+      "calmar_ratio": -0.0121,
+      "win_rate": 0.3889,
+      "num_trades": 37,
+      "final_equity": 95306.76
+    }
+  }
+}

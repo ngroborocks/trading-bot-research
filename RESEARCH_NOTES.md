@@ -523,6 +523,25 @@ This confirms the transaction-cost frequency wall (Finding 13b) from a third ang
 
 **Files:** `modules/agents/__init__.py`, `modules/agents/base_agent.py`, `modules/agents/agents.py`, `run_phase_c.py`.
 
+### Finding 17 UPDATE — Agent Backtest Results (Session 9, W1.2, B1 unblocked)
+
+Ran the 6 agents (claude-sonnet-4-6) on **GE 2015-2023** (2,264 bars, decide_every=21 → 106 decisions/agent, ~635 Claude calls) vs their algorithmic equivalents on the same window/engine. GE 2015-2023 is a deliberately hard regime (the 2015-2019 collapse + COVID + recovery). Convention: every agent starts flat and must actively output "buy" to hold; "sell"→cash; "hold"→keep prior.
+
+| Agent | return | Sharpe | Max DD | Calmar | Algo equivalent (Sharpe/Calmar) |
+|---|---|---|---|---|---|
+| agent_edgar | 0.0% | 0.00 | 0.0% | n/a | 01a (−0.02 / 0.05) |
+| agent_momentum | 27.1% | −0.04 | −28.8% | 0.09 | 02a (−0.23 / −0.01) |
+| agent_news | 2.8% | −0.45 | −26.9% | 0.01 | — |
+| agent_press | 31.4% | −0.02 | −33.1% | 0.09 | (no PR data; price fallback) |
+| agent_intraday | −8.5% | −0.52 | −28.0% | −0.04 | (daily proxy) |
+| agent_meta | 22.8% | −0.09 | −30.8% | 0.08 | — |
+
+**Conclusion — LLM agents do not beat the rule-based signals.** Every agent and every algorithmic baseline posts a Sharpe of ≤ 0 over this hard GE window; the LLM reasoning layer unlocked no alpha. The only relative bright spot is **agent_momentum (Sharpe −0.04) modestly beating the rigid 12-1 algo (−0.23)** — the LLM was more adaptive than a fixed lookback during GE's regime shifts. **agent_edgar never chose to go long** (0% / all-cash): asked to actively buy, it treated distressed-GE as uninvestable throughout 2015-2023 — which avoided the decline but also missed the recovery (interpretable as excessive caution, and an artifact of the flat-start "must-buy" convention for a signal that is natively a default-invested risk-off rule). **agent_meta did not improve on the best single agent.** Net: across EDGAR sentiment (Findings 09/09b/12/12b) and now the agent layer, no ML/LLM construct beats the simple keyword + frequency baseline — the central result of the project.
+
+**Limitations:** one stock, one hard period, monthly decisions, a uniform flat-start convention (mismatched to default-invested agents like edgar), press/intraday agents degraded (no data / daily proxy). A fuller evaluation would vary instrument, decision cadence, and per-agent default stance.
+
+**Files:** `results/phase_c.json`, `results/agent_returns.parquet`.
+
 ---
 
 ## Finding 18 — Phase D Portfolio: Instrument-Routed Diversification Beats Every Standalone (Session 8)
