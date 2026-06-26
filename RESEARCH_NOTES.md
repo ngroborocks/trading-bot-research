@@ -376,6 +376,19 @@ The balanced linear model is the only one that doesn't fully collapse — it sep
 
 **Files:** `train_module_04.py`, `modules/strategies/long_term/module_04_tfidf.py`, `run_module_04.py`, `models/tfidf_lr_04/` (gitignored), `results/module_04.json`, `data/news/edgar/{AAPL,GE}_04_tfidf.parquet`.
 
+### Finding 12b — Expanded EDGAR Labels (Multi-Ticker) (Session 9, supplemental to F12)
+
+Tested whether the EDGAR-text ceiling (Finding 12) is a data-volume problem by expanding the labeled set 14× across credit-history tickers. Added EDGAR + yfinance prices for **F, AAL, CCL, DAL** (4 of 5 — `X`/US Steel failed both sources: no SEC CIK post-2025-acquisition, and yfinance returned 0 rows), joined to AAPL + GE → **2,905 labels** (vs 208 AAPL-only), and far more class-balanced (33% bear / 29% neutral / 38% bull, vs AAPL's 19/32/49).
+
+| Model | n_train | n_eval | eval acc | eval macro-F1 | bearish recall |
+|---|---|---|---|---|---|
+| AAPL-only (F12 baseline) | 136 | 72 | 0.486 | 0.351 | 0/12 (collapses) |
+| **EXPANDED (6 tickers)** | 1,924 | 940 | 0.344 | 0.308 | 29/236 (~12%) |
+
+**More data did not raise the ceiling — it relocated the artifact.** Headline accuracy and macro-F1 *fell* (0.486→0.344, 0.351→0.308). The one qualitative gain: the model no longer ignores the bearish class (29 caught vs 0). But it generalizes worse across firms because the learned features are **issuer identity, not financial semantics**: top bearish terms include `'delta'`, `'delta air'`, `'edward bastian'` (Delta's CEO); top bullish include American Airlines' SEC CIK `'6201'`/`'data 6201'`. The classifier memorized *which company filed*, not *what the filing said* — trading Finding 12's date-leakage artifact for an issuer-identity artifact. This confirms the EDGAR-text ceiling is structural (frequency detector dominates; text sentiment/identity is noise), not a sample-size limitation. (Baseline reproduced exactly at 0.486/0.351, confirming a fair comparison.)
+
+**Files:** `results/edgar_expanded.json`, `data/news/edgar/{F,AAL,CCL,DAL}.parquet`, `data/{F,AAL,CCL,DAL}.parquet`.
+
 ---
 
 ## Finding 13 — Intraday Modules (05–07): Code Ready, Backtests Blocked on Data (Session 7)

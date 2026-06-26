@@ -1,0 +1,194 @@
+{
+  "task": "W3.2 / Finding 12b - expanded EDGAR labels across credit-history tickers",
+  "tickers_attempted": [
+    "AAPL",
+    "GE",
+    "F",
+    "X",
+    "AAL",
+    "CCL",
+    "DAL"
+  ],
+  "tickers_skipped": {
+    "X": "no SEC CIK (delisted, absent from company_tickers.json) AND yfinance returned 0 rows -> failed both EDGAR and price"
+  },
+  "split_date": "2016-01-01",
+  "label_rule": "forward 30 trading-day return; >+5% bull, <-5% bear, else neutral",
+  "vectorizer": "TfidfVectorizer(max_features=5000, ngram(1,2), stop_words=english, min_df=2, sublinear_tf=True)",
+  "classifier": "LogisticRegression(max_iter=2000, class_weight=balanced, C=1.0)",
+  "per_ticker_labels": {
+    "AAPL": {
+      "total": 208,
+      "train_pre2016": 136,
+      "eval_2016plus": 72,
+      "dist_bear_neu_bull": {
+        "-1": 40,
+        "0": 67,
+        "1": 101
+      }
+    },
+    "GE": {
+      "total": 336,
+      "train_pre2016": 196,
+      "eval_2016plus": 140,
+      "dist_bear_neu_bull": {
+        "-1": 90,
+        "0": 159,
+        "1": 87
+      }
+    },
+    "F": {
+      "total": 723,
+      "train_pre2016": 500,
+      "eval_2016plus": 223,
+      "dist_bear_neu_bull": {
+        "-1": 244,
+        "0": 245,
+        "1": 234
+      }
+    },
+    "AAL": {
+      "total": 851,
+      "train_pre2016": 628,
+      "eval_2016plus": 223,
+      "dist_bear_neu_bull": {
+        "-1": 249,
+        "0": 144,
+        "1": 458
+      }
+    },
+    "CCL": {
+      "total": 269,
+      "train_pre2016": 153,
+      "eval_2016plus": 116,
+      "dist_bear_neu_bull": {
+        "-1": 72,
+        "0": 106,
+        "1": 91
+      }
+    },
+    "DAL": {
+      "total": 518,
+      "train_pre2016": 352,
+      "eval_2016plus": 166,
+      "dist_bear_neu_bull": {
+        "-1": 263,
+        "0": 115,
+        "1": 140
+      }
+    }
+  },
+  "expanded_total_labels": 2905,
+  "expanded_label_dist": {
+    "-1": 958,
+    "0": 836,
+    "1": 1111
+  },
+  "baseline_aapl_only": {
+    "n_train": 136,
+    "n_eval": 72,
+    "eval_accuracy": 0.4861,
+    "eval_macro_f1": 0.351,
+    "confusion_matrix": [
+      [
+        0,
+        3,
+        9
+      ],
+      [
+        1,
+        13,
+        13
+      ],
+      [
+        0,
+        11,
+        22
+      ]
+    ],
+    "top_bearish": [
+      "21 2015",
+      "2008",
+      "january",
+      "2008 nbsp",
+      "january nbsp",
+      "2006",
+      "25 2012",
+      "2006 nbsp",
+      "dated january",
+      "restated",
+      "09",
+      "bylaws"
+    ],
+    "top_bullish": [
+      "2009",
+      "april 23",
+      "160",
+      "160 160",
+      "23",
+      "21 2009",
+      "2009 nbsp",
+      "2004",
+      "march",
+      "24",
+      "23 2013",
+      "nbsp july"
+    ]
+  },
+  "expanded_multi_ticker": {
+    "n_train": 1924,
+    "n_eval": 940,
+    "eval_accuracy": 0.3436,
+    "eval_macro_f1": 0.3078,
+    "confusion_matrix": [
+      [
+        29,
+        158,
+        113
+      ],
+      [
+        51,
+        195,
+        79
+      ],
+      [
+        49,
+        167,
+        99
+      ]
+    ],
+    "top_bearish": [
+      "2007",
+      "delta",
+      "2008",
+      "delta air",
+      "air lines",
+      "lines",
+      "edward",
+      "2007 amr",
+      "bastian",
+      "edward bastian",
+      "air",
+      "january"
+    ],
+    "top_bullish": [
+      "2009",
+      "2003",
+      "charles",
+      "charles marlett",
+      "marlett",
+      "0000006201",
+      "6201",
+      "data 6201",
+      "september",
+      "1998",
+      "airways",
+      "160 september"
+    ]
+  },
+  "published_baseline_finding12": {
+    "eval_accuracy": 0.486,
+    "eval_macro_f1": 0.351,
+    "note": "AAPL-only, n_train=136 n_eval=72"
+  }
+}
