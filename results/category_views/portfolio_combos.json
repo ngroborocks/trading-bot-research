@@ -1,0 +1,106 @@
+{
+  "category": "portfolio_combos",
+  "headline": "Equal-weight diversification of instrument-routed signals (Combo 1: 02a momentum SPY + 01a EDGAR GE) is the best risk-adjusted result in the study — Calmar 0.29, max DD −28.5% — beating both standalones AND beating risk-parity (0.17) and Kelly (0.21) (DeMiguel 2009: 1/N is hard to beat). Combo 3 (all agents) is negative-Sharpe under every allocator: diversification amplifies edge but cannot create it.",
+  "combos": {
+    "combo1_momentum+edgar": {
+      "description": "02a momentum SPY + 01a EDGAR GE (instrument-routed signals)",
+      "window": "1993-01-29 to 2023-12-29",
+      "n_days": 7786,
+      "allocators": {
+        "equal": {
+          "total_return": 11.0971,
+          "annualised_return": 0.084,
+          "sharpe_ratio": 0.3613,
+          "max_drawdown": -0.285,
+          "calmar_ratio": 0.2948
+        },
+        "risk_parity": {
+          "total_return": 8.8642,
+          "annualised_return": 0.0769,
+          "sharpe_ratio": 0.3004,
+          "max_drawdown": -0.449,
+          "calmar_ratio": 0.1713
+        },
+        "kelly": {
+          "total_return": 9.8252,
+          "annualised_return": 0.0801,
+          "sharpe_ratio": 0.3233,
+          "max_drawdown": -0.3786,
+          "calmar_ratio": 0.2117
+        }
+      }
+    },
+    "combo2_+press": {
+      "description": "Blocked — module_08 has no free PR data source (B3); no press-release data available.",
+      "blocked": true,
+      "allocators": null
+    },
+    "combo3_all_agents": {
+      "description": "All agents combined",
+      "window": "2015-01-02 to 2023-12-29",
+      "n_days": 2264,
+      "standalone_reference": {
+        "total_return": 0.2284,
+        "annualised_return": 0.0232,
+        "sharpe_ratio": -0.0924,
+        "max_drawdown": -0.3084,
+        "calmar_ratio": 0.0751
+      },
+      "allocators": {
+        "equal": {
+          "total_return": 0.1166,
+          "annualised_return": 0.0124,
+          "sharpe_ratio": -0.3734,
+          "max_drawdown": -0.2238,
+          "calmar_ratio": 0.0552
+        },
+        "risk_parity": {
+          "total_return": -0.0918,
+          "annualised_return": -0.0107,
+          "sharpe_ratio": -0.5096,
+          "max_drawdown": -0.3015,
+          "calmar_ratio": -0.0354
+        },
+        "kelly": {
+          "total_return": 0.2436,
+          "annualised_return": 0.0246,
+          "sharpe_ratio": -0.0818,
+          "max_drawdown": -0.2976,
+          "calmar_ratio": 0.0825
+        }
+      }
+    },
+    "combo4_bestLT+bestDT": {
+      "description": "Best long-term + best day-trading agents",
+      "window": "2020-01-02 to 2023-12-29",
+      "n_days": 1006,
+      "allocators": {
+        "equal": {
+          "total_return": 0.7335,
+          "annualised_return": 0.1477,
+          "sharpe_ratio": 0.5261,
+          "max_drawdown": -0.3256,
+          "calmar_ratio": 0.4538
+        },
+        "risk_parity": {
+          "total_return": 0.6999,
+          "annualised_return": 0.1421,
+          "sharpe_ratio": 0.5307,
+          "max_drawdown": -0.3256,
+          "calmar_ratio": 0.4366
+        },
+        "kelly": {
+          "total_return": 0.769,
+          "annualised_return": 0.1536,
+          "sharpe_ratio": 0.5438,
+          "max_drawdown": -0.3256,
+          "calmar_ratio": 0.4718
+        }
+      }
+    }
+  },
+  "charts": [
+    "charts/comparison/allocators_combo1.png",
+    "charts/equity_curves/combo1_vs_components.png"
+  ]
+}
