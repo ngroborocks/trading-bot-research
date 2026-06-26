@@ -640,6 +640,21 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 25 — Random-Signal Monte-Carlo Control (Session 11, W1.4; answers F20 review)
+
+Is 01a-GE's drawdown reduction (−85.5% → −57.1%) genuine signal, or could random long/flat timing matched to its frequency achieve it? `run_random_signal_control.py`: recorded 01a-GE's exact path (232 trades, 229 switches, 81.7% invested), generated 1000 random signals per method through the same engine. `results/random_signal_control.json`, `charts/random_signal/null_distribution_drawdown.png`.
+
+**Primary (block-permutation of 01a's own position path, block=20 — preserves invested-fraction + persistence + ~switch count, scatters calendar timing):**
+- Null max-drawdown: mean −0.851, **median −0.855** (= buy & hold), best-of-1000 −0.579.
+- **0 of 1000 random signals reached 01a's −57.1% → p-value = 1.0000** (01a beats every frequency-matched random signal).
+- (Secondary iid-Bernoulli at 81.7% rate: ~4,660 switches → costs shred it, maxDD mean −0.979; also p=1.0.)
+
+**Verdict — a strong positive result (opposite of the "plausibly not distinguishable" prior).** 01a's drawdown reduction is clearly distinguishable from frequency-matched random timing. The mechanism is **event-clustered exit timing**: 01a's exits fire on 8-K filing-frequency spikes that precede real GE crashes; block-permutation keeps the *number* and *persistence* of exits but scatters their *timing*, so they stop coinciding with drawdowns and protection collapses back to −85.5%. So the edge is *timing of exits against real events*, not merely time-in-cash — direct positive evidence for the frequency-detector thesis. **Honest caveat:** this validates that the timing is non-random in-sample; it does not prove tradeable OOS, and −57.1% is still a brutal absolute drawdown.
+
+**Agent baseline (de-confound):** on GE 2015-2023, the *algorithmic* 01a_edgar reference (76 trades, Sharpe −0.0168) beats **93.5%** of frequency-matched random signals (only 6.5% beat it) — so even its near-zero risk-adjusted return is non-random-timing. The intended *agent_edgar vs random* test cannot be made because agent_edgar made **0 trades** — NOTE: this is the flat-start "must-buy" convention artifact (F17), **not** an API outage (Phase C ran S9 with a working key); the degenerate agent result is inconclusive, as already stated in F17.
+
+---
+
 ## Finding 23b — Risk-Adjusted Reality Check (Session 11, W1.2 follow-up)
 
 The mean-return RC (F23) tests the wrong loss function for drawdown-reducers, so this applies White's RC to the metric the claim is actually about — a full-sample **Calmar differential** and **Sharpe differential** vs matched buy & hold, across the same 24 configs (studentized White RC, stationary block bootstrap, mean block 20, B=2,000, same index draw applied to strategy + benchmark to preserve joint dependence). `results/multiple_comparison_riskadj.json`.
