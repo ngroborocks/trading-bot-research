@@ -547,6 +547,28 @@ Combo 2 (+module_08 press) and Combo 3 (all agents) are **blocked** (B3, Anthrop
 
 ---
 
+## Finding 19b — Bear-Market Sub-Period Analysis (Session 9, supplemental to F19)
+
+Finding 19's bull-market OOS could not test the signals' actual edge (drawdown reduction). This supplemental analysis isolates that edge on the three in-sample bear markets (all pre-2024). Each strategy runs through the full locked engine; its equity curve is sliced to the window; the DD delta is `strat_DD − buyhold_DD` for the same ticker (**positive = shallower/better**). Combo = equal-weight EDGAR-GE + momentum-SPY, benchmarked vs a 50/50 GE+SPY buy-and-hold.
+
+| Bear window | Strategy | Total return | Max DD | Buy&hold DD | DD delta |
+|---|---|---|---|---|---|
+| Dot-com 2000–2002 | 01a EDGAR (GE) | −31.1% | −46.3% | −61.9% | +15.6 pp |
+| Dot-com 2000–2002 | 02a Momentum (SPY) | −6.5% | −13.2% | −47.5% | +34.3 pp |
+| Dot-com 2000–2002 | Combo (equal) | −18.1% | −28.5% | −54.1% | +25.6 pp |
+| GFC 2007-10–2009-06 | 01a EDGAR (GE) | −24.8% | −27.4% | −82.7% | **+55.4 pp** |
+| GFC 2007-10–2009-06 | 02a Momentum (SPY) | −14.5% | −15.5% | −55.2% | +39.7 pp |
+| GFC 2007-10–2009-06 | Combo (equal) | −18.4% | −19.8% | −71.2% | +51.4 pp |
+| COVID 2020-02–2020-06 | 01a EDGAR (GE) | −15.8% | −21.8% | −58.2% | +36.5 pp |
+| COVID 2020-02–2020-06 | 02a Momentum (SPY) | −13.4% | −33.7% | −33.7% | +0.0 pp |
+| COVID 2020-02–2020-06 | Combo (equal) | −14.2% | −27.7% | −44.3% | +16.6 pp |
+
+**Interpretation:** the signals genuinely reduced crisis drawdowns in every *slow-developing* bear market — the edge the 2024-2026 bull OOS could not show. Strongest case: GFC, where EDGAR cut GE's drawdown 55.4 pp (−82.7% → −27.4%) and the combo landed at −19.8% vs −71.2% blended buy-and-hold. The one clear failure is **momentum in the COVID flash-crash** (+0.0 pp): a 252-day trend signal is structurally too slow to flip risk-off before a February-March gap-down, so it ate the full SPY drawdown — while EDGAR's filing-driven exits still cushioned GE (+36.5 pp). Net: these strategies reduce drawdown most against grinding bear markets and least against sudden shocks. This is the strongest available evidence for the signals' core value proposition.
+
+**Files:** `results/bear_windows.json`.
+
+---
+
 ## Session 6 Summary (May 16, 2026)
 
 **Accomplishments:**

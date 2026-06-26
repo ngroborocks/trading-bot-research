@@ -1,0 +1,122 @@
+{
+  "dotcom": {
+    "start": "2000-01-01",
+    "end": "2002-12-31",
+    "strategies": {
+      "buyhold_GE": {
+        "total_return": -0.4868,
+        "max_drawdown": -0.6187,
+        "n_days": 752
+      },
+      "buyhold_SPY": {
+        "total_return": -0.3693,
+        "max_drawdown": -0.4752,
+        "n_days": 752
+      },
+      "01a_edgar_GE": {
+        "total_return": -0.3114,
+        "max_drawdown": -0.4625,
+        "n_days": 752,
+        "bh_ticker": "GE",
+        "bh_max_drawdown": -0.6187,
+        "vs_buyhold_dd_delta": 0.1562
+      },
+      "02a_momentum_SPY": {
+        "total_return": -0.0646,
+        "max_drawdown": -0.1318,
+        "n_days": 752,
+        "bh_ticker": "SPY",
+        "bh_max_drawdown": -0.4752,
+        "vs_buyhold_dd_delta": 0.3434
+      },
+      "combo_equalweight": {
+        "total_return": -0.1805,
+        "max_drawdown": -0.285,
+        "n_days": 752,
+        "bh_ticker": "GE+SPY 50/50",
+        "bh_max_drawdown": -0.5408,
+        "vs_buyhold_dd_delta": 0.2558
+      }
+    }
+  },
+  "GFC": {
+    "start": "2007-10-01",
+    "end": "2009-06-30",
+    "strategies": {
+      "buyhold_GE": {
+        "total_return": -0.6923,
+        "max_drawdown": -0.827,
+        "n_days": 441
+      },
+      "buyhold_SPY": {
+        "total_return": -0.3786,
+        "max_drawdown": -0.5519,
+        "n_days": 441
+      },
+      "01a_edgar_GE": {
+        "total_return": -0.2482,
+        "max_drawdown": -0.2735,
+        "n_days": 441,
+        "bh_ticker": "GE",
+        "bh_max_drawdown": -0.827,
+        "vs_buyhold_dd_delta": 0.5535
+      },
+      "02a_momentum_SPY": {
+        "total_return": -0.1446,
+        "max_drawdown": -0.1554,
+        "n_days": 441,
+        "bh_ticker": "SPY",
+        "bh_max_drawdown": -0.5519,
+        "vs_buyhold_dd_delta": 0.3965
+      },
+      "combo_equalweight": {
+        "total_return": -0.1839,
+        "max_drawdown": -0.198,
+        "n_days": 441,
+        "bh_ticker": "GE+SPY 50/50",
+        "bh_max_drawdown": -0.7119,
+        "vs_buyhold_dd_delta": 0.5139
+      }
+    }
+  },
+  "COVID": {
+    "start": "2020-02-01",
+    "end": "2020-06-30",
+    "strategies": {
+      "buyhold_GE": {
+        "total_return": -0.4415,
+        "max_drawdown": -0.5824,
+        "n_days": 104
+      },
+      "buyhold_SPY": {
+        "total_return": -0.0388,
+        "max_drawdown": -0.3372,
+        "n_days": 104
+      },
+      "01a_edgar_GE": {
+        "total_return": -0.1581,
+        "max_drawdown": -0.2179,
+        "n_days": 104,
+        "bh_ticker": "GE",
+        "bh_max_drawdown": -0.5824,
+        "vs_buyhold_dd_delta": 0.3645
+      },
+      "02a_momentum_SPY": {
+        "total_return": -0.134,
+        "max_drawdown": -0.3371,
+        "n_days": 104,
+        "bh_ticker": "SPY",
+        "bh_max_drawdown": -0.3372,
+        "vs_buyhold_dd_delta": 0.0001
+      },
+      "combo_equalweight": {
+        "total_return": -0.1417,
+        "max_drawdown": -0.2768,
+        "n_days": 104,
+        "bh_ticker": "GE+SPY 50/50",
+        "bh_max_drawdown": -0.4426,
+        "vs_buyhold_dd_delta": 0.1658
+      }
+    }
+  }
+}
