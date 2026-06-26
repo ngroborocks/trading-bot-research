@@ -1,0 +1,183 @@
+{
+  "category": "Long-term EDGAR / news / sentiment",
+  "headline": "Six EDGAR text methods all converge to the identical GE max drawdown -57.1% (vs buy&hold -85.5%); the edge is a filing-frequency-spike detector, not sentiment. Best classifier (TF-IDF macro-F1 0.351) trades no better; even Claude reasoning loses to keywords. Multi-source news adds nothing (AAPL or GE).",
+  "modules": [
+    {
+      "name": "01a (keyword)",
+      "ticker": "GE",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 215.4106,
+        "sharpe_ratio": 0.3289,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.1588
+      }
+    },
+    {
+      "name": "01a (keyword)",
+      "ticker": "AAPL",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 357.8564,
+        "sharpe_ratio": 0.4463,
+        "max_drawdown": -0.8008,
+        "calmar_ratio": 0.1828
+      }
+    },
+    {
+      "name": "01c-i (FinBERT fine-tuned)",
+      "ticker": "GE",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 208.8636,
+        "sharpe_ratio": 0.3263,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.1578
+      }
+    },
+    {
+      "name": "01c-i (FinBERT fine-tuned)",
+      "ticker": "AAPL",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 340.405,
+        "sharpe_ratio": 0.4434,
+        "max_drawdown": -0.8014,
+        "calmar_ratio": 0.181
+      }
+    },
+    {
+      "name": "01c-ii (DistilBERT)",
+      "ticker": "GE",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 209.7008,
+        "sharpe_ratio": 0.3267,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.158
+      }
+    },
+    {
+      "name": "01c-ii (DistilBERT)",
+      "ticker": "AAPL",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 341.1808,
+        "sharpe_ratio": 0.4435,
+        "max_drawdown": -0.8008,
+        "calmar_ratio": 0.1812
+      }
+    },
+    {
+      "name": "01c-iii (Claude)",
+      "ticker": "GE",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 190.5656,
+        "sharpe_ratio": 0.3193,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.155
+      }
+    },
+    {
+      "name": "01c-iii (Claude)",
+      "ticker": "AAPL",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 233.8719,
+        "sharpe_ratio": 0.4218,
+        "max_drawdown": -0.8008,
+        "calmar_ratio": 0.1688
+      }
+    },
+    {
+      "name": "04 (TF-IDF)",
+      "ticker": "GE",
+      "source": "results/module_04.json",
+      "metrics": {
+        "total_return": 208.8636,
+        "sharpe_ratio": 0.3263,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.1578
+      }
+    },
+    {
+      "name": "04 (TF-IDF)",
+      "ticker": "AAPL",
+      "source": "results/module_04.json",
+      "metrics": {
+        "total_return": 316.6522,
+        "sharpe_ratio": 0.4392,
+        "max_drawdown": -0.8014,
+        "calmar_ratio": 0.1786
+      }
+    },
+    {
+      "name": "03 (3-source news)",
+      "ticker": "AAPL",
+      "source": "results/module_03.json",
+      "metrics": {
+        "total_return": 1320.1319,
+        "sharpe_ratio": 0.5124,
+        "max_drawdown": -0.8198,
+        "calmar_ratio": 0.2215
+      }
+    },
+    {
+      "name": "09 (4-source news)",
+      "ticker": "AAPL",
+      "source": "results/module_09.json",
+      "metrics": {
+        "total_return": 1037.3408,
+        "sharpe_ratio": 0.5004,
+        "max_drawdown": -0.8198,
+        "calmar_ratio": 0.2135
+      }
+    },
+    {
+      "name": "09 (4-source news)",
+      "ticker": "GE",
+      "source": "results/module_09_GE.json",
+      "metrics": {
+        "total_return": 108.4123,
+        "sharpe_ratio": 0.2676,
+        "max_drawdown": -0.8552,
+        "calmar_ratio": 0.0921
+      }
+    }
+  ],
+  "reference_baselines": [
+    {
+      "name": "buy&hold",
+      "ticker": "GE",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 153.6683,
+        "sharpe_ratio": 0.2881,
+        "max_drawdown": -0.8552,
+        "calmar_ratio": 0.0992
+      }
+    },
+    {
+      "name": "buy&hold",
+      "ticker": "AAPL",
+      "source": "results/module_01c.json",
+      "metrics": {
+        "total_return": 1738.0169,
+        "sharpe_ratio": 0.5261,
+        "max_drawdown": -0.818,
+        "calmar_ratio": 0.2312
+      }
+    }
+  ],
+  "notes": [
+    "01b (FinBERT zero-shot) is documented in Finding 08: it underperforms the 01a keyword baseline by ~4-5% and has no results-json row here.",
+    "All six EDGAR text methods (01a keyword, 01c-i FinBERT fine-tuned, 01c-ii DistilBERT, 01c-iii Claude, 01b FinBERT zero-shot, 04 TF-IDF) share the identical GE max drawdown of -57.1%, set by the filing-frequency-spike exit, not by sentiment classification.",
+    "Best classifier on eval metrics is 04 TF-IDF+LogReg (macro-F1 0.351), yet it does not trade better than keywords; bearish recall collapses to 0/12 on the AAPL-only eval set."
+  ],
+  "charts": [
+    "charts/comparison/by_method_GE.png",
+    "charts/equity_curves/all_strategies_GE.png",
+    "charts/intuition/edgar_filing_frequency_overlay.png"
+  ]
+}
