@@ -241,6 +241,21 @@ At n=136 with 40 bearish examples total, neither model learns a bearish signal. 
 
 **Files:** `create_training_data.py` (rewritten, parquet), `train_module_01c.py` (rewritten, cuda:1 mask + macro-F1), `modules/strategies/long_term/module_01c_edgar_ml.py` (new), `run_module_01c.py` (new), `models/finbert_01c/`, `models/distilbert_01c/`, `results/module_01c.json`.
 
+### Finding 09 UPDATE — 01c-iii Claude Reasoning Result (Session 9, B1 unblocked)
+
+With a real Anthropic key, ran 01c-iii: `claude-sonnet-4-6` (chain-of-thought, prompt caching) scored all 232 AAPL + 361 GE 8-Ks for forward-return confidence in [−1,1]. **Unlike the collapsed fine-tuned models, Claude produced genuinely differentiated sentiment** — AAPL scores mean +0.04, range [−0.85, +0.75], 18 bearish / 25 bullish; GE mean +0.04, 36 bearish / 67 bullish (vs FinBERT's 4 bearish on GE). So the LLM actually reasoned and called distress where it saw it. (3 of 361 GE filings returned unparseable JSON → scored 0.0; negligible. ~593 calls, system prompt cached.)
+
+| Stock | Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|---|
+| AAPL | 01a keyword | 35,786% | 0.45 | −80.1% | 0.18 | 197 |
+| AAPL | **01c-iii Claude** | 23,387% | 0.42 | −80.1% | 0.17 | 193 |
+| GE | 01a keyword | 21,541% | 0.33 | −57.1% | 0.16 | 232 |
+| GE | **01c-iii Claude** | 19,057% | 0.32 | −57.1% | 0.15 | 229 |
+
+**Conclusion — even LLM reasoning does not beat keywords on EDGAR.** Claude is marginally *worse* than 01a on both stocks (AAPL Calmar 0.17 vs 0.18; GE 0.15 vs 0.16), with the identical GE −57.1% drawdown (driven by the shared frequency-spike detector). This closes the question Finding 08 deferred ("if FinBERT is marginal, try Claude"): the answer is no. The EDGAR text-method ranking is now fully over-determined: **keyword ≥ Claude ≈ FinBERT(zero-shot/fine-tuned) ≈ DistilBERT ≈ TF-IDF**, all bounded by the frequency detector, which no sentiment/reasoning layer improves on. Claude's differentiated bearish calls did not help because its few extra exits added noise rather than catching drawdowns the frequency detector missed.
+
+**Files:** `data/news/edgar/{AAPL,GE}_01c_claude.parquet`, `results/module_01c.json` (01c-iii row filled).
+
 ---
 
 ## Finding 10 — Module_02 Technicals: Time-Series Momentum (02a) Beats Buy & Hold on SPY; Mean Reversion & ADX Disappoint (Session 7)

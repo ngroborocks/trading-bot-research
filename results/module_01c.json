@@ -41,7 +41,14 @@
       "final_equity": 34218078.17
     },
     "01c-iii": {
-      "error": "RuntimeError: ANTHROPIC_API_KEY not set (no .env, not in environment). module_01c-iii (Claude) cannot run until the key is provided."
+      "total_return": 233.8719,
+      "annualised_return": 0.1351,
+      "sharpe_ratio": 0.4218,
+      "max_drawdown": -0.8008,
+      "calmar_ratio": 0.1688,
+      "win_rate": 0.5052,
+      "num_trades": 193,
+      "final_equity": 23487194.6
     }
   },
   "GE": {
@@ -86,7 +93,14 @@
       "final_equity": 21070080.6
     },
     "01c-iii": {
-      "error": "RuntimeError: ANTHROPIC_API_KEY not set (no .env, not in environment). module_01c-iii (Claude) cannot run until the key is provided."
+      "total_return": 190.5656,
+      "annualised_return": 0.0886,
+      "sharpe_ratio": 0.3193,
+      "max_drawdown": -0.5713,
+      "calmar_ratio": 0.155,
+      "win_rate": 0.5132,
+      "num_trades": 229,
+      "final_equity": 19156555.12
     }
   }
 }
