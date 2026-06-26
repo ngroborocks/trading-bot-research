@@ -232,3 +232,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# arXiv submission zip — derived, rebuild with build_arxiv_zip.py
+paper/latex/arxiv_submission.zip
+paper/latex/*.bbl
+paper/latex/*.aux
+paper/latex/*.pdf
+paper/latex/*.log
