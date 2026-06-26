@@ -8,7 +8,7 @@
 
 ## Abstract
 
-We construct a modular backtesting framework that evaluates 14 single-strategy modules, a six-agent LLM decision layer, and a portfolio-allocation layer through one identical execution engine (initial capital $100,000, 0.1% commission, 0.05% slippage, all signals lagged one bar so no look-ahead is possible, and a strict 2024-onward hold-out untouched during development), permitting like-for-like comparison across SEC EDGAR filings, multi-source news, price technicals, and 1-minute intraday data. Four results follow. First, across six EDGAR text methods — hand-coded keywords, zero-shot and fine-tuned FinBERT, a DistilBERT classifier, TF-IDF with logistic regression, and claude-sonnet-4-6 per-filing reasoning — none beats the keyword baseline; all converge to an identical GE maximum drawdown of −57.1% (versus −85.5% for buy-and-hold) because the edge resides in a filing-frequency-spike detector, not in sentiment, and the best classifier (TF-IDF, macro-F1 0.351) is not the best trader. Second, a transaction-cost frequency wall renders high-turnover intraday strategies structurally unprofitable: a 1-minute technical strategy returns −99.9% over 4,914 trades, and upgrading to second-level news timestamps worsened performance (−92.2% over 2,098 trades) by inviting more trading. Third, naive equal-weight diversification of instrument-routed signals is the best risk-adjusted result in the study (Calmar 0.29 in-sample, generalizing to 1.33 out-of-sample), beating risk-parity (0.17) and Kelly (0.21). Fourth, the LLM agent layer adds no alpha: every agent posts a Sharpe ≤ 0 and none beats its algorithmic equivalent. The 2024–2026 hold-out was a bull market that cannot test drawdown reduction; we address this with a bear-market sub-period analysis confirming the protective edge.
+We construct a modular backtesting framework that evaluates 14 single-strategy modules, a six-agent LLM decision layer, and a portfolio-allocation layer through one identical execution engine (initial capital $100,000, 0.1% commission, 0.05% slippage, all signals lagged one bar so no look-ahead is possible, and a strict 2024-onward hold-out untouched during development), permitting like-for-like comparison across SEC EDGAR filings, multi-source news, price technicals, and 1-minute intraday data. Four results follow. First, across six EDGAR text methods — hand-coded keywords, zero-shot and fine-tuned FinBERT, a DistilBERT classifier, TF-IDF with logistic regression, and claude-sonnet-4-6 per-filing reasoning — none beats the keyword baseline; all converge to an identical GE maximum drawdown of −57.1% (versus −85.5% for buy-and-hold) because the edge resides in a filing-frequency-spike detector, not in sentiment, and the best classifier (TF-IDF, macro-F1 0.351) is not the best trader. Second, a transaction-cost frequency wall renders high-turnover intraday strategies structurally unprofitable: a 1-minute technical strategy returns −99.9% over 4,914 trades, and upgrading to second-level news timestamps worsened performance (−92.2% over 2,098 trades) by inviting more trading. Third, naive equal-weight diversification of instrument-routed signals is the best risk-adjusted result in the study (Calmar 0.29 in-sample, generalizing to 1.33 out-of-sample), beating risk-parity (0.17) and Kelly (0.21). Fourth, the LLM agent layer adds no economically meaningful alpha: every agent posts a Sharpe ≤ 0, and only agent_momentum (−0.04) edges its rigid algorithmic counterpart (02a, −0.23) — a difference that, on 5–13 trades per agent, is not statistically distinguishable from zero. The 2024–2026 hold-out was a bull market that cannot test drawdown reduction; we address this with a bear-market sub-period analysis confirming the protective edge.
 
 ---
 
@@ -783,7 +783,7 @@ market — the strongest case being the GFC, where the EDGAR signal cut GE's dra
 percentage points** (−82.70\% → −27.35\%) and the equal-weight combo landed at −19.80\% against a
 −71.19\% blended buy-and-hold — and failed only against the COVID flash-crash, where a 252-day
 trend signal was structurally too slow to flip risk-off before the gap-down. This in-sample
-sub-period evidence, not the bull-market hold-out, is the strongest available demonstration of the
+sub-period evidence, not the bull-market hold-out, is the best in-sample (ex-post-selected, not out-of-sample) demonstration of the
 signals' core value proposition.
 
 ---
@@ -923,7 +923,7 @@ full SPY drawdown (−33.71% vs −33.72%). The filing-driven EDGAR exits, by
 contrast, still cushioned GE in the same shock (+36.45 pp). The net reading is
 that these strategies reduce drawdown most against grinding bear markets and
 least against sudden shocks, and that the combination inherits both behaviours
-from its components. This sub-period analysis is the strongest available
+from its components. This sub-period analysis is the best available in-sample (ex-post-selected, not out-of-sample)
 evidence for the signals' core value proposition — evidence that the 2024-2026
 hold-out, by the accident of its regime, could not itself provide.
 
@@ -1222,6 +1222,24 @@ stance, comparing against its natural algorithmic baseline. Whether LLM reasonin
 can ever beat the simple rule-based signal remains the most interesting open
 question — but the current evidence across EDGAR sentiment and the agent layer
 alike points firmly to *no*.
+
+## Section 11. Threats to Validity (External-Review Addendum)
+
+An independent skeptical review (a `claude-sonnet-4-6` "quantitative-analyst reviewer," run over this manuscript and the underlying `results/*.json`; full list in `paper/review_accounting.md`) raised 41 issues. We summarise the substantive ones here rather than silently revise them, because most are inherent to a completed, single-analyst, three-ticker study and bound the strength of our claims.
+
+**Selection and data-snooping.** GE is *selected on the dependent variable* — it was chosen because it had 2015–2019 distress, so its −85.5%→−57.1% drawdown reduction is an in-sample fit, not generalizable alpha. On the order of ~10² strategy×instrument×allocator configurations were examined and Combo 1 (equal-weight) was selected ex-post with no White's Reality Check / Bonferroni correction; its 0.29 in-sample Calmar should carry a data-snooping discount. Hyperparameters (z=1.5 spike, −0.1 exit, 252/21 momentum, TF-IDF=5000, C=1.0) were set on the full in-sample period; the hold-out guard prevents accidental 2024+ use but not implicit in-sample tuning.
+
+**Out-of-sample and bear-window caveats.** The 2024–2026 hold-out is a *single bull regime* (~594 days); all OOS metrics are regime-conditional. OOS Calmar 1.33 is not a robustness proof — passive buy-and-hold GE achieved a higher OOS Calmar (2.56), so Combo 1 did not beat passive in the hold-out. The bear-window sub-periods (Finding 19b) are *in-sample and ex-post selected* (now labelled as such above): they illustrate the mechanism but are not out-of-sample evidence.
+
+**Label/backtest overlap.** The 30-trading-day forward-return labels training 01c-i/ii/04 overlap the same in-sample period later backtested, so the AAPL backtest is partly in-sample for those models (noted in F09); GE is out-of-company, mitigating but not eliminating this for the headline GE results.
+
+**Agent-layer claims are weak-sample.** Each agent made only 5–13 trades; the Sharpe differences (including agent_momentum's −0.04 vs 02a's −0.23) are not statistically distinguishable from zero, and no random-signal Monte-Carlo control was run. Two of six agents ran on degraded data (press→price fallback; intraday→daily proxy), and agents decided monthly (every 21 bars) versus the algorithms' daily cadence — so "the agent layer adds no alpha" is confounded with "monthly decisions lose to daily rules" and effectively rests on ~3 valid agents. agent_edgar's all-cash, zero-trade outcome is degenerate and is treated as inconclusive, not as evidence.
+
+**Metric and cost caveats.** Negative Sharpe alongside positive total return is an artifact of subtracting a 4% annual risk-free rate — it denotes underperformance versus cash, not a loss. The 0.1% commission / 0.05% slippage assumptions are not stress-tested: for illiquid distressed GE and 1-minute bars true costs are likely higher (which would *strengthen* the cost-wall result), while the post-2019 zero-commission retail regime is lower; a sensitivity analysis is future work. The TF-IDF model's macro-F1 (0.351) is only marginally above a majority-class baseline and rests on leaked identity tokens (dates, CEO names, SEC CIKs; F12/F12b).
+
+**Net effect on the conclusions.** The three principal findings — (i) on EDGAR filings, frequency dominates sentiment; (ii) the transaction-cost frequency wall; (iii) equal-weight ≥ optimized allocation — survive as *directional, mechanism-level* results, but their *magnitudes and risk-adjusted superlatives are in-sample and uncorrected for selection*. The honest summary is unchanged in spirit and explicitly softened in strength: the marketed edges did not beat simple baselines in this study, and the simple baselines are drawdown reducers whose out-of-sample, selection-corrected edge remains unproven.
+
+---
 
 ---
 

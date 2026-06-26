@@ -627,6 +627,19 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 20 — External Adversarial Review (Session 10, W6)
+
+An LLM "quantitative-analyst reviewer" (`modules/agents/accounting_reviewer.py`, claude-sonnet-4-6) critiqued `paper/full_paper.md` + `results/*.json` → `paper/review_accounting.md`: **14 CRITICAL, 18 IMPORTANT, 9 MINOR**. Key valid critiques (now reflected in the paper's "Threats to Validity" addendum + softened claims):
+1. **GE selection-on-dependent-variable** — GE chosen *because* it had distress; the −57.1% headline is an in-sample fit, not generalizable alpha.
+2. **Multiple comparisons / data-snooping** — ~10² configs searched, Combo 1 selected ex-post with no Reality-Check correction.
+3. **OOS is one bull regime** — OOS Calmar 1.33 isn't robustness; passive GE actually beat it (OOS Calmar 2.56). Bear windows (F19b) are in-sample/ex-post, not OOS.
+4. **Factual error fixed** — "no agent beats its algorithmic equivalent" was false (agent_momentum −0.04 > 02a −0.23); abstract corrected, with the caveat that 5–13 trades make it statistically insignificant.
+5. **Label/backtest overlap** (F09), **cost-assumptions not stress-tested**, **TF-IDF leaks identity tokens** (F12b), **negative-Sharpe = 4% rf artifact** (now explained).
+
+**Response:** fixed the factual error + softened in-sample superlatives in `full_paper.md`; added a "Threats to Validity (External-Review Addendum)" section consolidating the threats honestly. The three principal findings survive as directional/mechanism-level results; their magnitudes are in-sample and uncorrected for selection. Cost-sensitivity, a random-signal agent control, and a pre-registered multi-ticker universe are logged as future work.
+
+---
+
 ## Finding 19b — Bear-Market Sub-Period Analysis (Session 9, supplemental to F19)
 
 Finding 19's bull-market OOS could not test the signals' actual edge (drawdown reduction). This supplemental analysis isolates that edge on the three in-sample bear markets (all pre-2024). Each strategy runs through the full locked engine; its equity curve is sliced to the window; the DD delta is `strat_DD − buyhold_DD` for the same ticker (**positive = shallower/better**). Combo = equal-weight EDGAR-GE + momentum-SPY, benchmarked vs a 50/50 GE+SPY buy-and-hold.
