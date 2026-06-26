@@ -277,28 +277,27 @@ calmar_ratio        0.18        0.18        0.16      0.16
 
 ---
 
-## Next Immediate Steps (post-Session 9 — paper drafted, B1 resolved)
+## Next Immediate Steps (post-Session 10 — paper polished, charts, live system, reviewed)
 
-**State:** Phases A–E complete AND the Session-9 parallel work is done. B1 (Anthropic)
-resolved: 01c-iii Claude, Phase C agents, and Combo 3 all backtested (Findings 09/17/18
-updated). Supplemental evidence added: F11b (GE multi-source news), F12b (14× EDGAR
-labels), F19b (bear-market sub-periods). The research paper is drafted section-by-section
-in `paper/` (10 sections + editor pass → `paper/full_paper.md`). Central results unchanged
-and now over-determined: (1) no text/ML/LLM method (incl. Claude reasoning + agent layer)
-beats the keyword+frequency EDGAR baseline; (2) transaction-cost frequency wall; (3)
-equal-weight diversification is best (Calmar 0.29 IS → 1.33 OOS) and amplifies edge but
-can't create it (Combo 3 agents negative-Sharpe); (4) bull OOS, with F19b confirming the
-bear-market drawdown-reduction edge. Only **B3 (press releases)** remains blocked.
+**State:** Phases A–E + Sessions 9–10 done. Session 10 added: paper polish + executive
+summary + one-page handout (`paper/`), 22 charts (`charts/`, via `modules/visualization.py`),
+6 category views (`results/category_views/`), a **live paper-trading system** (`modules/live/`,
+validated on Alpaca) + **runtime CLI** (`modules/runtime/`), an **external adversarial review**
+(F20, `paper/review_accounting.md`, 14 CRITICAL/18 IMPORTANT) with a Threats-to-Validity
+addendum + fixes, a **gap audit** (`paper/plan_audit.md`), and the **01a freq-vs-sentiment
+ablation** (F21: frequency alone = full −57.1% GE drawdown). Only **B3 (press releases)** blocked.
 
-### Priority 1: Finish the manuscript
-- Review `paper/edits.md` (editor's findings) and `paper/full_paper.md` (assembled).
-- Expand to a full manuscript / convert to LaTeX; add figures (equity curves, drawdown plots).
+### Priority 1: Address the review's rigor critiques (F20 / `plan_audit.md` P1)
+- **Cost-sensitivity analysis** — re-run headline results at 0/5/10/20 bps (tests how robust the cost-wall + "nothing beats buy-and-hold" are).
+- **Multiple-comparison correction** — White's Reality Check / SPA over the ~10² configs before headlining Combo 1.
+- **Pre-registered credit-event universe** — removes GE selection-on-dependent-variable bias.
+- **Random-signal Monte-Carlo control + daily-cadence agent_edgar** — de-confound the agent-layer claim.
 
-### Priority 2: Strengthen the evidence (no blocker)
-- Fetch GDELT/NYT/Benzinga for GE → test the multi-source hypothesis on a credit-event stock (Finding 11/15 gap).
-- Expand EDGAR labels across many tickers → the only path for ML sentiment to beat keywords (Finding 12).
-- Obtain an OOS **bear** window (or wait for one) → the only fair test of the drawdown-reduction edge (Finding 19 limitation).
-- Intraday OOS: fetch 2024+ minute bars + Benzinga, re-run module_06 overlay.
+### Priority 2: Finish the manuscript
+- `paper/full_paper.md` (10 sections + Threats-to-Validity addendum, ~13.8k words) → expand / convert to LaTeX; embed the `charts/` figures.
+
+### Priority 3: Strengthen the evidence (data; mostly future work)
+- Intraday OOS (fetch 2024+ minute bars + Benzinga, re-run module_06); OOS **bear** window; GE/multi-ticker GDELT+NYT (F11b gap); paid PR feed for module_08 (B3).
 
 ### Priority 3: Paper write-up
 - Expand `research_paper_outline.md` into the full manuscript using `results/*.json` + Findings.
