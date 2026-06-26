@@ -1,0 +1,440 @@
+{
+  "cost_levels_bps": [
+    0,
+    5,
+    10,
+    15,
+    20
+  ],
+  "cost_split": {
+    "0": {
+      "commission": 0.0,
+      "slippage": 0.0
+    },
+    "5": {
+      "commission": 0.00033333,
+      "slippage": 0.00016667
+    },
+    "10": {
+      "commission": 0.00066667,
+      "slippage": 0.00033333
+    },
+    "15": {
+      "commission": 0.001,
+      "slippage": 0.0005
+    },
+    "20": {
+      "commission": 0.00133333,
+      "slippage": 0.00066667
+    }
+  },
+  "strategies": {
+    "buyhold_GE": {
+      "0": {
+        "total_return": 153.6952,
+        "sharpe_ratio": 0.2882,
+        "max_drawdown": -0.8551,
+        "calmar_ratio": 0.0992,
+        "num_trades": 1
+      },
+      "5": {
+        "total_return": 153.6947,
+        "sharpe_ratio": 0.2882,
+        "max_drawdown": -0.8551,
+        "calmar_ratio": 0.0992,
+        "num_trades": 1
+      },
+      "10": {
+        "total_return": 153.6942,
+        "sharpe_ratio": 0.2882,
+        "max_drawdown": -0.8551,
+        "calmar_ratio": 0.0992,
+        "num_trades": 1
+      },
+      "15": {
+        "total_return": 153.6938,
+        "sharpe_ratio": 0.2882,
+        "max_drawdown": -0.8551,
+        "calmar_ratio": 0.0992,
+        "num_trades": 1
+      },
+      "20": {
+        "total_return": 153.6933,
+        "sharpe_ratio": 0.2882,
+        "max_drawdown": -0.8551,
+        "calmar_ratio": 0.0992,
+        "num_trades": 1
+      }
+    },
+    "buyhold_AAPL": {
+      "0": {
+        "total_return": 1840.681,
+        "sharpe_ratio": 0.5329,
+        "max_drawdown": -0.8103,
+        "calmar_ratio": 0.2354,
+        "num_trades": 1
+      },
+      "5": {
+        "total_return": 1840.6805,
+        "sharpe_ratio": 0.5328,
+        "max_drawdown": -0.8103,
+        "calmar_ratio": 0.2354,
+        "num_trades": 1
+      },
+      "10": {
+        "total_return": 1840.6801,
+        "sharpe_ratio": 0.5328,
+        "max_drawdown": -0.8104,
+        "calmar_ratio": 0.2354,
+        "num_trades": 1
+      },
+      "15": {
+        "total_return": 1840.6796,
+        "sharpe_ratio": 0.5328,
+        "max_drawdown": -0.8104,
+        "calmar_ratio": 0.2354,
+        "num_trades": 1
+      },
+      "20": {
+        "total_return": 1840.6792,
+        "sharpe_ratio": 0.5328,
+        "max_drawdown": -0.8104,
+        "calmar_ratio": 0.2354,
+        "num_trades": 1
+      }
+    },
+    "buyhold_SPY": {
+      "0": {
+        "total_return": 17.2182,
+        "sharpe_ratio": 0.384,
+        "max_drawdown": -0.5465,
+        "calmar_ratio": 0.1802,
+        "num_trades": 1
+      },
+      "5": {
+        "total_return": 17.2177,
+        "sharpe_ratio": 0.384,
+        "max_drawdown": -0.5465,
+        "calmar_ratio": 0.1802,
+        "num_trades": 1
+      },
+      "10": {
+        "total_return": 17.2172,
+        "sharpe_ratio": 0.3839,
+        "max_drawdown": -0.5466,
+        "calmar_ratio": 0.1802,
+        "num_trades": 1
+      },
+      "15": {
+        "total_return": 17.2167,
+        "sharpe_ratio": 0.3839,
+        "max_drawdown": -0.5466,
+        "calmar_ratio": 0.1802,
+        "num_trades": 1
+      },
+      "20": {
+        "total_return": 17.2162,
+        "sharpe_ratio": 0.3839,
+        "max_drawdown": -0.5467,
+        "calmar_ratio": 0.1802,
+        "num_trades": 1
+      }
+    },
+    "01a_GE": {
+      "0": {
+        "total_return": 257.1675,
+        "sharpe_ratio": 0.3449,
+        "max_drawdown": -0.5709,
+        "calmar_ratio": 0.1643,
+        "num_trades": 231
+      },
+      "5": {
+        "total_return": 243.1577,
+        "sharpe_ratio": 0.3398,
+        "max_drawdown": -0.571,
+        "calmar_ratio": 0.1626,
+        "num_trades": 230
+      },
+      "10": {
+        "total_return": 229.196,
+        "sharpe_ratio": 0.3345,
+        "max_drawdown": -0.5711,
+        "calmar_ratio": 0.1607,
+        "num_trades": 231
+      },
+      "15": {
+        "total_return": 215.4106,
+        "sharpe_ratio": 0.3289,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.1588,
+        "num_trades": 232
+      },
+      "20": {
+        "total_return": 202.6218,
+        "sharpe_ratio": 0.3235,
+        "max_drawdown": -0.5714,
+        "calmar_ratio": 0.1569,
+        "num_trades": 230
+      }
+    },
+    "01a_AAPL": {
+      "0": {
+        "total_return": 467.8865,
+        "sharpe_ratio": 0.462,
+        "max_drawdown": -0.7922,
+        "calmar_ratio": 0.1938,
+        "num_trades": 198
+      },
+      "5": {
+        "total_return": 428.5994,
+        "sharpe_ratio": 0.4568,
+        "max_drawdown": -0.7951,
+        "calmar_ratio": 0.1901,
+        "num_trades": 197
+      },
+      "10": {
+        "total_return": 391.7456,
+        "sharpe_ratio": 0.4516,
+        "max_drawdown": -0.7979,
+        "calmar_ratio": 0.1865,
+        "num_trades": 196
+      },
+      "15": {
+        "total_return": 357.8564,
+        "sharpe_ratio": 0.4463,
+        "max_drawdown": -0.8008,
+        "calmar_ratio": 0.1828,
+        "num_trades": 197
+      },
+      "20": {
+        "total_return": 326.8671,
+        "sharpe_ratio": 0.441,
+        "max_drawdown": -0.8037,
+        "calmar_ratio": 0.1791,
+        "num_trades": 197
+      }
+    },
+    "02a_SPY": {
+      "0": {
+        "total_return": 13.7887,
+        "sharpe_ratio": 0.4147,
+        "max_drawdown": -0.3371,
+        "calmar_ratio": 0.2702,
+        "num_trades": 116
+      },
+      "5": {
+        "total_return": 13.1288,
+        "sharpe_ratio": 0.403,
+        "max_drawdown": -0.3371,
+        "calmar_ratio": 0.2655,
+        "num_trades": 116
+      },
+      "10": {
+        "total_return": 12.4947,
+        "sharpe_ratio": 0.3914,
+        "max_drawdown": -0.3371,
+        "calmar_ratio": 0.2606,
+        "num_trades": 115
+      },
+      "15": {
+        "total_return": 11.8864,
+        "sharpe_ratio": 0.3797,
+        "max_drawdown": -0.3371,
+        "calmar_ratio": 0.2558,
+        "num_trades": 115
+      },
+      "20": {
+        "total_return": 11.3029,
+        "sharpe_ratio": 0.368,
+        "max_drawdown": -0.3371,
+        "calmar_ratio": 0.251,
+        "num_trades": 115
+      }
+    },
+    "02a_GE": {
+      "0": {
+        "total_return": 65.2339,
+        "sharpe_ratio": 0.2398,
+        "max_drawdown": -0.553,
+        "calmar_ratio": 0.1267,
+        "num_trades": 375
+      },
+      "5": {
+        "total_return": 53.9648,
+        "sharpe_ratio": 0.2243,
+        "max_drawdown": -0.5583,
+        "calmar_ratio": 0.1197,
+        "num_trades": 378
+      },
+      "10": {
+        "total_return": 44.613,
+        "sharpe_ratio": 0.2089,
+        "max_drawdown": -0.5636,
+        "calmar_ratio": 0.1129,
+        "num_trades": 377
+      },
+      "15": {
+        "total_return": 36.8522,
+        "sharpe_ratio": 0.1934,
+        "max_drawdown": -0.5688,
+        "calmar_ratio": 0.1062,
+        "num_trades": 378
+      },
+      "20": {
+        "total_return": 30.412,
+        "sharpe_ratio": 0.178,
+        "max_drawdown": -0.576,
+        "calmar_ratio": 0.0994,
+        "num_trades": 378
+      }
+    },
+    "02a_AAPL": {
+      "0": {
+        "total_return": 168.3057,
+        "sharpe_ratio": 0.4085,
+        "max_drawdown": -0.8325,
+        "calmar_ratio": 0.152,
+        "num_trades": 230
+      },
+      "5": {
+        "total_return": 150.3254,
+        "sharpe_ratio": 0.4009,
+        "max_drawdown": -0.8337,
+        "calmar_ratio": 0.1483,
+        "num_trades": 226
+      },
+      "10": {
+        "total_return": 134.2543,
+        "sharpe_ratio": 0.3932,
+        "max_drawdown": -0.8349,
+        "calmar_ratio": 0.1446,
+        "num_trades": 230
+      },
+      "15": {
+        "total_return": 119.8876,
+        "sharpe_ratio": 0.3856,
+        "max_drawdown": -0.8364,
+        "calmar_ratio": 0.1408,
+        "num_trades": 229
+      },
+      "20": {
+        "total_return": 107.0471,
+        "sharpe_ratio": 0.378,
+        "max_drawdown": -0.8378,
+        "calmar_ratio": 0.1371,
+        "num_trades": 228
+      }
+    },
+    "03edgar_AAPL": {
+      "0": {
+        "total_return": 1677.4548,
+        "sharpe_ratio": 0.5243,
+        "max_drawdown": -0.8192,
+        "calmar_ratio": 0.2297,
+        "num_trades": 5
+      },
+      "5": {
+        "total_return": 1674.9399,
+        "sharpe_ratio": 0.5243,
+        "max_drawdown": -0.8194,
+        "calmar_ratio": 0.2296,
+        "num_trades": 5
+      },
+      "10": {
+        "total_return": 1672.427,
+        "sharpe_ratio": 0.5242,
+        "max_drawdown": -0.8196,
+        "calmar_ratio": 0.2295,
+        "num_trades": 4
+      },
+      "15": {
+        "total_return": 1669.9197,
+        "sharpe_ratio": 0.5241,
+        "max_drawdown": -0.8197,
+        "calmar_ratio": 0.2294,
+        "num_trades": 4
+      },
+      "20": {
+        "total_return": 1667.4163,
+        "sharpe_ratio": 0.524,
+        "max_drawdown": -0.8199,
+        "calmar_ratio": 0.2293,
+        "num_trades": 4
+      }
+    },
+    "combo1": {
+      "0": {
+        "total_return": 13.0565,
+        "sharpe_ratio": 0.4038,
+        "max_drawdown": -0.2728,
+        "calmar_ratio": 0.3273,
+        "num_trades": null
+      },
+      "5": {
+        "total_return": 12.3882,
+        "sharpe_ratio": 0.3899,
+        "max_drawdown": -0.2753,
+        "calmar_ratio": 0.3182,
+        "num_trades": null
+      },
+      "10": {
+        "total_return": 11.7339,
+        "sharpe_ratio": 0.3757,
+        "max_drawdown": -0.2794,
+        "calmar_ratio": 0.3072,
+        "num_trades": null
+      },
+      "15": {
+        "total_return": 11.0971,
+        "sharpe_ratio": 0.3613,
+        "max_drawdown": -0.285,
+        "calmar_ratio": 0.2948,
+        "num_trades": null
+      },
+      "20": {
+        "total_return": 10.4988,
+        "sharpe_ratio": 0.3472,
+        "max_drawdown": -0.2905,
+        "calmar_ratio": 0.2832,
+        "num_trades": null
+      }
+    },
+    "05_intraday_AAPL": {
+      "0": {
+        "total_return": -0.0703,
+        "sharpe_ratio": -0.3794,
+        "max_drawdown": -0.264,
+        "calmar_ratio": -0.0686,
+        "num_trades": 26356
+      },
+      "5": {
+        "total_return": -0.9988,
+        "sharpe_ratio": -15.0459,
+        "max_drawdown": -0.9988,
+        "calmar_ratio": -0.814,
+        "num_trades": 14217
+      },
+      "10": {
+        "total_return": -0.9988,
+        "sharpe_ratio": -16.4133,
+        "max_drawdown": -0.9988,
+        "calmar_ratio": -0.8174,
+        "num_trades": 7292
+      },
+      "15": {
+        "total_return": -0.999,
+        "sharpe_ratio": -17.4993,
+        "max_drawdown": -0.999,
+        "calmar_ratio": -0.8224,
+        "num_trades": 4914
+      },
+      "20": {
+        "total_return": -0.9991,
+        "sharpe_ratio": -18.8153,
+        "max_drawdown": -0.9991,
+        "calmar_ratio": -0.829,
+        "num_trades": 3731
+      }
+    }
+  }
+}

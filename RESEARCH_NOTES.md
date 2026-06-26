@@ -627,6 +627,30 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 22 — Cost-Sensitivity Analysis (Session 11, W1.1; answers F20 review)
+
+`run_cost_sensitivity.py` re-runs the headline strategies at 5 total-per-fill cost levels (0/5/10/15/20 bps; commission:slippage in the current 2:1 ratio, level 15 = the locked 0.001/0.0005 default). Validation: combo1 at 15 bps reproduces `phase_d.json` (Calmar 0.2948); module_05 at 15 bps reproduces `module_05.json` (−0.999). Outputs: `results/cost_sensitivity.json`, 11 charts in `charts/cost_sensitivity/`.
+
+**Daily Calmar vs cost (active vs its own buy & hold):**
+
+| Strategy | 0 bps | 10 bps | 15 bps (default) | 20 bps |
+|---|---|---|---|---|
+| buy&hold AAPL | 0.2354 | 0.2354 | 0.2354 | 0.2354 |
+| 01a AAPL | 0.1938 | 0.1865 | 0.1828 | 0.1791 |
+| buy&hold GE | 0.0992 | 0.0992 | 0.0992 | 0.0992 |
+| **01a GE** | 0.1643 | 0.1607 | 0.1588 | 0.1569 |
+| buy&hold SPY | 0.1802 | 0.1802 | 0.1802 | 0.1802 |
+| **02a SPY** | 0.2702 | 0.2606 | 0.2558 | 0.2510 |
+| **combo1** | 0.3273 | 0.3072 | 0.2948 | 0.2832 |
+
+**module_05 intraday (AAPL 1-min) — total return vs cost:** 0 bps **−7.0%** (Calmar −0.069, 26,356 trades) → 5 bps −99.88% → 15 bps −99.90% (4,914 trades).
+
+**Findings (two refinements to the paper):**
+1. **Cost-robust rankings.** Costs only shift levels, never reorder; every daily strategy's standing is stable across 0–20 bps. The active strategies beat their *own* buy & hold on Calmar at every cost on GE and SPY (and combo1 beats every single-ticker buy & hold at every cost) — so the "nothing beats buy & hold" framing is AAPL-/OOS-specific, not universal in-sample. This is consistent with the paper's in-sample momentum/drawdown claims and adds that they survive 0–20 bps.
+2. **The intraday result is not a *pure* cost-wall.** module_05 is already a net loser at 0 bps (−7.0%); costs convert a manageable loss into near-total wipeout (−99.9%). So it is a **weak signal amplified by costs**, not "a perfect signal killed by costs." Findings 13b/16 should be (and now are, via synthesis) qualified accordingly — the cost-frequency wall is real, but it acts on an already-unprofitable signal.
+
+---
+
 ## Finding 21 — 01a Frequency-vs-Sentiment Ablation (Session 10, W7; answers F20 review)
 
 The review noted "frequency is the edge" was demonstrated for DistilBERT (zero score variance) but only *asserted* for 01a. Decomposing 01a's composite (kw_signal + freq_signal) and backtesting each on GE:
