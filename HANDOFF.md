@@ -287,14 +287,16 @@ validated on Alpaca) + **runtime CLI** (`modules/runtime/`), an **external adver
 addendum + fixes, a **gap audit** (`paper/plan_audit.md`), and the **01a freq-vs-sentiment
 ablation** (F21: frequency alone = full −57.1% GE drawdown). Only **B3 (press releases)** blocked.
 
-### Priority 1: Address the review's rigor critiques (F20 / `plan_audit.md` P1)
-- **Cost-sensitivity analysis** — re-run headline results at 0/5/10/20 bps (tests how robust the cost-wall + "nothing beats buy-and-hold" are).
-- **Multiple-comparison correction** — White's Reality Check / SPA over the ~10² configs before headlining Combo 1.
-- **Pre-registered credit-event universe** — removes GE selection-on-dependent-variable bias.
-- **Random-signal Monte-Carlo control + daily-cadence agent_edgar** — de-confound the agent-layer claim.
+### Priority 1: Address the review's rigor critiques — ✅ DONE (Session 11, F22–F25)
+- **F22 cost-sensitivity (0–20 bps):** daily rankings cost-stable; intraday is already −7.0% at 0 bps (weak signal, not a pure cost-wall).
+- **F23/F23b multiple-comparison (White's Reality Check, 24 configs):** none beats B&H on mean return after correction; Combo 1's Calmar advantage is the best found but **not snooping-robust** (nominal p 0.011 → adjusted 0.32).
+- **F24 pre-registered universe:** 01a drawdown reduction generalizes (7/8 names, mean +14.4 pp; GE not unique) — rebuts the selection-bias critique. (8/22 ran; energy/retail unsampled = remaining gap.)
+- **F25 random-signal control:** 01a's −57.1% beats 0/1000 frequency-matched random signals — timing is non-random (event-clustered). agent_edgar 0-trade is a flat-start artifact (F17), so the daily-cadence de-confound is still open.
+- Synthesized into `full_paper.md` (superlatives qualified, Section 11 robustness reframe).
 
-### Priority 2: Finish the manuscript
-- `paper/full_paper.md` (10 sections + Threats-to-Validity addendum, ~13.8k words) → expand / convert to LaTeX; embed the `charts/` figures.
+### Priority 2: Finish the manuscript — in progress (Session 11 W2)
+- LaTeX conversion under `paper/latex/` (arXiv-ready). pdflatex not installed locally → compile with the documented command. Embed `charts/` figures.
+- Remaining: complete the universe (energy/retail), daily-cadence agent control, an OOS bear window.
 
 ### Priority 3: Strengthen the evidence (data; mostly future work)
 - Intraday OOS (fetch 2024+ minute bars + Benzinga, re-run module_06); OOS **bear** window; GE/multi-ticker GDELT+NYT (F11b gap); paid PR feed for module_08 (B3).
