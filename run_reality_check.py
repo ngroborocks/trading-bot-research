@@ -129,6 +129,69 @@ def combo1_differentials(data_cache):
 
 
 # ---------------------------------------------------------------------------
+# Paired (strategy, benchmark) daily-return series per config — for the
+# RISK-ADJUSTED Reality Check (Calmar / Sharpe are path functionals, so we
+# cannot collapse to a per-bar differential; we must keep both paths aligned).
+# ---------------------------------------------------------------------------
+
+def build_paired_series(data_cache):
+    """Return {label: (strat_ret_array, bench_ret_array)} aligned on common dates.
+
+    Same 24 configs as the mean-return RC; the strategy/benchmark pairing is identical.
+    """
+    pairs = {}
+    bh = {tk: buyhold_returns(tk, data_cache) for tk in data_cache}
+
+    for label, tk, make_fn, warmup in build_single_configs():
+        sr = strat_returns(make_fn, tk, warmup, data_cache)
+        br = bh[tk]
+        common = sr.index.intersection(br.index)
+        pairs[label] = (sr.loc[common].to_numpy(), br.loc[common].to_numpy())
+
+    # Combo 1: portfolio returns vs 50/50 SPY+GE buy&hold (same construction as diffs)
+    s_spy = strat_returns(lambda d: m02a.make_strategy("SPY", d, initial_capital=CAPITAL), "SPY", 252, data_cache)
+    s_ge  = strat_returns(lambda d: m01a.make_strategy("GE",  d, initial_capital=CAPITAL), "GE",  30,  data_cache)
+    sleeves = {"02a_SPY_mom": s_spy, "01a_GE_edgar": s_ge}
+    bench_df = pd.DataFrame({"SPY": bh["SPY"], "GE": bh["GE"]}).dropna(how="any")
+    bench_ret = 0.5 * bench_df["SPY"] + 0.5 * bench_df["GE"]
+    for alloc_name, alloc in pe.ALLOCATORS.items():
+        port_ret = pe.run_portfolio(sleeves, alloc)["returns"]
+        common = port_ret.index.intersection(bench_ret.index)
+        pairs[f"combo1_{alloc_name}"] = (port_ret.loc[common].to_numpy(),
+                                         bench_ret.loc[common].to_numpy())
+    return pairs
+
+
+# ---------------------------------------------------------------------------
+# Risk-adjusted performance metrics on a daily-return array (match the project's
+# definitions in BacktestEngine.calculate_metrics / portfolio_engine).
+# ---------------------------------------------------------------------------
+
+RISK_FREE = 0.04
+
+
+def _calmar(ret: np.ndarray) -> float:
+    eq = np.cumprod(1.0 + ret)
+    total = eq[-1] - 1.0
+    n = len(eq)
+    ann = (1.0 + total) ** (252.0 / n) - 1.0
+    run_max = np.maximum.accumulate(eq)
+    dd = (eq - run_max) / run_max
+    max_dd = dd.min()
+    if max_dd == 0:
+        return np.nan
+    return ann / abs(max_dd)
+
+
+def _sharpe(ret: np.ndarray) -> float:
+    excess = ret - RISK_FREE / 252.0
+    sd = excess.std(ddof=0)
+    if sd == 0:
+        return 0.0
+    return float(excess.mean() / sd * np.sqrt(252.0))
+
+
+# ---------------------------------------------------------------------------
 # Stationary bootstrap (Politis-Romano 1994)
 # ---------------------------------------------------------------------------
 
@@ -150,6 +213,150 @@ def stationary_bootstrap_indices(n, mean_block, rng):
     offset = pos - anchor_pos                     # steps since the block started
     base = starts[anchor_pos]                     # the fresh start value of this block
     return (base + offset) % n
+
+
+# ---------------------------------------------------------------------------
+# Risk-adjusted Reality Check (studentized White RC on a scalar metric differential)
+# ---------------------------------------------------------------------------
+
+def risk_adjusted_rc(pairs, metric_fn, metric_name, rng):
+    """White RC on f_k = metric(strat) - metric(benchmark), a full-sample scalar.
+
+    For each config we resample the underlying daily returns with the stationary
+    block bootstrap (same index draw applied to BOTH the strategy and its benchmark,
+    preserving their joint dependence), recompute the metric differential per
+    resample, and studentize by the bootstrap SE. The null max-statistic uses the
+    RE-CENTERED bootstrap differentials (f*_b - f_k)/se_k.
+
+        V        = max_k  f_k / se_k
+        V*_b     = max_k (f*_{k,b} - f_k) / se_k
+        RC p     = mean_b [ V*_b >= V ]
+    """
+    labels = list(pairs.keys())
+    K = len(labels)
+    n_k = np.array([len(pairs[l][0]) for l in labels])
+
+    # observed differentials
+    f_k = np.array([metric_fn(pairs[l][0]) - metric_fn(pairs[l][1]) for l in labels])
+
+    # bootstrap differentials: B x K
+    boot = np.empty((B, K))
+    print(f"[RC-{metric_name}] stationary bootstrap: B={B}, mean_block={MEAN_BLOCK}, K={K} ...")
+    for j, l in enumerate(labels):
+        sr, br = pairs[l]
+        n = n_k[j]
+        for b in range(B):
+            ix = stationary_bootstrap_indices(n, MEAN_BLOCK, rng)
+            boot[b, j] = metric_fn(sr[ix]) - metric_fn(br[ix])
+        if (j + 1) % 6 == 0 or j == K - 1:
+            print(f"    {metric_name}: {j + 1}/{K} configs bootstrapped")
+
+    se_k = boot.std(axis=0, ddof=1)
+    se_k = np.where(se_k > 0, se_k, np.nan)
+
+    # studentized observed statistics
+    t_k = f_k / se_k
+    V = float(np.nanmax(t_k))
+    best_i = int(np.nanargmax(t_k))
+
+    # per-config nominal one-sided p (H0: f_k <= 0) from the bootstrap t-distribution:
+    # p = fraction of recentered bootstrap stats >= observed t_k
+    recentered = (boot - f_k[None, :]) / se_k[None, :]      # B x K
+    nominal_p = np.array([float((recentered[:, j] >= t_k[j]).mean()) for j in range(K)])
+
+    # null max-statistic across configs (data-snooping correction)
+    Vstar = np.nanmax(recentered, axis=1)                   # length B
+    rc_p = float((Vstar >= V).mean())
+
+    # Combo 1 equal-weight standing
+    ci = labels.index("combo1_equal")
+    combo1_rc_p = float((Vstar >= t_k[ci]).mean())
+
+    per_config = []
+    for j, l in enumerate(labels):
+        per_config.append({
+            "config": l,
+            "n": int(n_k[j]),
+            f"{metric_name}_strat": round(float(metric_fn(pairs[l][0])), 4),
+            f"{metric_name}_bench": round(float(metric_fn(pairs[l][1])), 4),
+            "f_diff": round(float(f_k[j]), 5),
+            "se": round(float(se_k[j]), 5) if not np.isnan(se_k[j]) else None,
+            "t_stat": round(float(t_k[j]), 4),
+            "nominal_p_onesided": round(float(nominal_p[j]), 6),
+            "beats_bench_in_sample": bool(f_k[j] > 0),
+        })
+    per_config.sort(key=lambda r: (r["t_stat"] if r["t_stat"] == r["t_stat"] else -1e9), reverse=True)
+
+    return {
+        "metric": metric_name,
+        "n_configs": K,
+        "best_config": labels[best_i],
+        f"best_{metric_name}_diff": round(float(f_k[best_i]), 5),
+        "best_t_stat_V": round(V, 4),
+        "best_nominal_p": round(float(nominal_p[best_i]), 6),
+        "RC_pvalue": round(rc_p, 6),
+        "combo1_equal_diff": round(float(f_k[ci]), 5),
+        "combo1_equal_strat": round(float(metric_fn(pairs['combo1_equal'][0])), 4),
+        "combo1_equal_bench": round(float(metric_fn(pairs['combo1_equal'][1])), 4),
+        "combo1_equal_nominal_p": round(float(nominal_p[ci]), 6),
+        "combo1_equal_RC_adjusted_p": round(combo1_rc_p, 6),
+        "n_configs_beating_bench_in_sample": int((f_k > 0).sum()),
+        "n_configs_nominally_sig_5pct": int((nominal_p < 0.05).sum()),
+        "any_beats_bench_after_correction_5pct": bool(rc_p < 0.05),
+        "per_config": per_config,
+    }
+
+
+def run_risk_adjusted():
+    """Build paired series and run the Calmar- and Sharpe-differential Reality Checks."""
+    tickers = ["AAPL", "GE", "SPY"]
+    data_cache = {tk: load(tk) for tk in tickers}
+
+    print("[RC-riskadj] building paired (strategy, benchmark) return series ...")
+    pairs = build_paired_series(data_cache)
+    for l, (sr, br) in pairs.items():
+        print(f"    {l:18s} n={len(sr):5d}  calmar {_calmar(sr):.3f} vs {_calmar(br):.3f}  "
+              f"sharpe {_sharpe(sr):.3f} vs {_sharpe(br):.3f}")
+
+    rng = np.random.default_rng(SEED)
+    calmar_res = risk_adjusted_rc(pairs, _calmar, "calmar", rng)
+    rng = np.random.default_rng(SEED)          # reset so Sharpe uses the same draws
+    sharpe_res = risk_adjusted_rc(pairs, _sharpe, "sharpe", rng)
+
+    out = {
+        "method": ("Studentized White Reality Check (2000) on a full-sample risk-adjusted "
+                   "metric differential vs matched buy&hold; stationary block bootstrap "
+                   "(Politis-Romano 1994) of the underlying daily returns (same index draw "
+                   "applied to strategy and benchmark)."),
+        "engine": {"initial_capital": CAPITAL, "commission": 0.001, "slippage": 0.0005},
+        "bootstrap": {"B": B, "mean_block_length": MEAN_BLOCK, "seed": SEED},
+        "calmar_differential": calmar_res,
+        "sharpe_differential": sharpe_res,
+    }
+    Path("results").mkdir(exist_ok=True)
+    outpath = Path("results/multiple_comparison_riskadj.json")
+    outpath.write_text(json.dumps(out, indent=2))
+    print(f"\nSaved -> {outpath}")
+
+    for res in (calmar_res, sharpe_res):
+        m = res["metric"]
+        print("\n" + "=" * 70)
+        print(f"Risk-adjusted Reality Check — {m.upper()} differential")
+        print("=" * 70)
+        print(f"configs tested              : {res['n_configs']}")
+        print(f"best config                 : {res['best_config']}")
+        print(f"  best {m} diff            : {res[f'best_{m}_diff']}")
+        print(f"  best studentized V        : {res['best_t_stat_V']}")
+        print(f"  best nominal one-sided p  : {res['best_nominal_p']:.4f}")
+        print(f"  RC (snooping-adj) p-value : {res['RC_pvalue']:.4f}")
+        print(f"configs beating bench (IS)  : {res['n_configs_beating_bench_in_sample']} / {res['n_configs']}")
+        print(f"nominally sig at 5%         : {res['n_configs_nominally_sig_5pct']} / {res['n_configs']}")
+        print(f"ANY beats bench after RC@5% : {res['any_beats_bench_after_correction_5pct']}")
+        print(f"Combo1 equal {m}: strat {res['combo1_equal_strat']} vs bench {res['combo1_equal_bench']} "
+              f"(diff {res['combo1_equal_diff']})")
+        print(f"Combo1 equal nominal p      : {res['combo1_equal_nominal_p']:.4f}")
+        print(f"Combo1 equal RC-adjusted p  : {res['combo1_equal_RC_adjusted_p']:.4f}")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -284,4 +491,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if mode in ("all", "mean"):
+        main()
+    if mode in ("all", "riskadj"):
+        run_risk_adjusted()

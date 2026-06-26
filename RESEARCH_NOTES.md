@@ -640,6 +640,20 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 23b — Risk-Adjusted Reality Check (Session 11, W1.2 follow-up)
+
+The mean-return RC (F23) tests the wrong loss function for drawdown-reducers, so this applies White's RC to the metric the claim is actually about — a full-sample **Calmar differential** and **Sharpe differential** vs matched buy & hold, across the same 24 configs (studentized White RC, stationary block bootstrap, mean block 20, B=2,000, same index draw applied to strategy + benchmark to preserve joint dependence). `results/multiple_comparison_riskadj.json`.
+
+**Calmar differential — internally correct selection, but NOT snooping-robust:**
+- **Combo 1 equal-weight is the single best config** by Calmar advantage: 0.2944 vs the 50/50 SPY+GE benchmark's 0.1226 → **diff +0.1719**, studentized V = 2.011. The ex-post pick was internally correct.
+- **Uncorrected one-sided p = 0.0115** (significant); **RC-adjusted p = 0.318 — NOT significant** (robust across seeds 0.316/0.340/0.316). Only 1/24 nominally significant (Combo 1 itself); **0/24 survive correction**.
+
+**Sharpe differential — no edge even nominally:** Combo 1 Sharpe 0.3605 vs 0.3044 (diff +0.0562), nominal p = 0.29, RC p = 0.9995. The Combo-1 advantage is overwhelmingly *drawdown*-driven (Calmar denominator), not return-per-volatility.
+
+**Verdict (now reflected in the paper):** "Combo 1 is the best risk-adjusted result" is **true as a within-study ranking** (highest Calmar advantage; the only even-nominally-significant config) but is **NOT data-snooping-robust** — correcting for ~24 configs inflates the Calmar p from 0.011 to ≈0.32. The strongest defensible statement: *Combo 1 equal-weight is the best configuration found and shows a **suggestive but not statistically established (post-correction)** drawdown-control advantage over passive buy & hold.* The OOS generalization (Calmar 0.29→1.33) is encouraging corroboration, not independent proof.
+
+---
+
 ## Finding 22 — Cost-Sensitivity Analysis (Session 11, W1.1; answers F20 review)
 
 `run_cost_sensitivity.py` re-runs the headline strategies at 5 total-per-fill cost levels (0/5/10/15/20 bps; commission:slippage in the current 2:1 ratio, level 15 = the locked 0.001/0.0005 default). Validation: combo1 at 15 bps reproduces `phase_d.json` (Calmar 0.2948); module_05 at 15 bps reproduces `module_05.json` (−0.999). Outputs: `results/cost_sensitivity.json`, 11 charts in `charts/cost_sensitivity/`.
