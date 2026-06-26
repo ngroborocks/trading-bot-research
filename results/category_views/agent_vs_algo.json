@@ -1,0 +1,74 @@
+{
+  "category": "agent_vs_algo",
+  "window": "2015-01-02..2023-12-29",
+  "ticker": "GE",
+  "headline": "No LLM agent beats its algorithmic equivalent; every agent posts Sharpe <= 0 over GE's hard 2015-2023 regime. The only relative bright spot: agent_momentum (Sharpe -0.04) beats the rigid 12-1 algo (-0.23). agent_edgar went all-cash (over-cautious). The agent layer adds no alpha.",
+  "agents": {
+    "agent_edgar": {
+      "total_return": 0.0,
+      "sharpe_ratio": 0.0,
+      "max_drawdown": 0.0,
+      "calmar_ratio": null,
+      "num_trades": 0
+    },
+    "agent_momentum": {
+      "total_return": 0.271,
+      "sharpe_ratio": -0.0395,
+      "max_drawdown": -0.2878,
+      "calmar_ratio": 0.094,
+      "num_trades": 13
+    },
+    "agent_news": {
+      "total_return": 0.0281,
+      "sharpe_ratio": -0.448,
+      "max_drawdown": -0.269,
+      "calmar_ratio": 0.0115,
+      "num_trades": 5
+    },
+    "agent_press": {
+      "total_return": 0.3136,
+      "sharpe_ratio": -0.0156,
+      "max_drawdown": -0.3305,
+      "calmar_ratio": 0.0933,
+      "num_trades": 7
+    },
+    "agent_intraday": {
+      "total_return": -0.0846,
+      "sharpe_ratio": -0.5216,
+      "max_drawdown": -0.2802,
+      "calmar_ratio": -0.035,
+      "num_trades": 6
+    },
+    "agent_meta": {
+      "total_return": 0.2284,
+      "sharpe_ratio": -0.0923,
+      "max_drawdown": -0.3084,
+      "calmar_ratio": 0.0751,
+      "num_trades": 9
+    }
+  },
+  "refs": {
+    "buyhold": {
+      "total_return": -0.0238,
+      "sharpe_ratio": 0.0278,
+      "max_drawdown": -0.785,
+      "calmar_ratio": -0.0034,
+      "num_trades": 1
+    },
+    "01a_edgar": {
+      "total_return": 0.2393,
+      "sharpe_ratio": -0.0168,
+      "max_drawdown": -0.4655,
+      "calmar_ratio": 0.0519,
+      "num_trades": 76
+    },
+    "02a_momentum": {
+      "total_return": -0.0469,
+      "sharpe_ratio": -0.2256,
+      "max_drawdown": -0.4414,
+      "calmar_ratio": -0.0121,
+      "num_trades": 37
+    }
+  },
+  "chart": "charts/comparison/agent_vs_algorithmic.png"
+}
