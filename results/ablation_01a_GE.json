@@ -1,0 +1,42 @@
+{
+  "buy&hold": {
+    "total_return": 153.6683,
+    "annualised_return": 0.0848,
+    "sharpe_ratio": 0.2881,
+    "max_drawdown": -0.8552,
+    "calmar_ratio": 0.0992,
+    "win_rate": NaN,
+    "num_trades": 1,
+    "final_equity": 15466830.73
+  },
+  "full (kw+freq)": {
+    "total_return": 215.4106,
+    "annualised_return": 0.0907,
+    "sharpe_ratio": 0.3289,
+    "max_drawdown": -0.5713,
+    "calmar_ratio": 0.1588,
+    "win_rate": 0.5238,
+    "num_trades": 232,
+    "final_equity": 21641063.72
+  },
+  "freq_only": {
+    "total_return": 209.7008,
+    "annualised_return": 0.0902,
+    "sharpe_ratio": 0.3267,
+    "max_drawdown": -0.5713,
+    "calmar_ratio": 0.158,
+    "win_rate": 0.513,
+    "num_trades": 231,
+    "final_equity": 21070080.6
+  },
+  "sentiment_only": {
+    "total_return": 262.3509,
+    "annualised_return": 0.0942,
+    "sharpe_ratio": 0.3367,
+    "max_drawdown": -0.6304,
+    "calmar_ratio": 0.1494,
+    "win_rate": 0.5741,
+    "num_trades": 109,
+    "final_equity": 26335086.86
+  }
+}

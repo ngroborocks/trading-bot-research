@@ -627,6 +627,21 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 21 — 01a Frequency-vs-Sentiment Ablation (Session 10, W7; answers F20 review)
+
+The review noted "frequency is the edge" was demonstrated for DistilBERT (zero score variance) but only *asserted* for 01a. Decomposing 01a's composite (kw_signal + freq_signal) and backtesting each on GE:
+
+| Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|
+| buy & hold | 15,367% | 0.29 | −85.5% | 0.10 | 1 |
+| full (kw + freq) | 21,541% | 0.33 | −57.1% | 0.16 | 232 |
+| **freq_only** | 20,970% | 0.33 | **−57.1%** | 0.16 | 231 |
+| sentiment_only | 26,235% | 0.34 | −63.0% | 0.15 | 109 |
+
+**The frequency-spike detector alone reproduces the full −57.1% drawdown** (identical to the full composite), confirming it carries essentially all of 01a's drawdown protection — now demonstrated for the keyword module itself, not just DistilBERT. **Nuance (vs the looser "0% sentiment" framing):** keyword sentiment *alone* still cuts drawdown to −63.0% (the crisis terms do catch some distress), with higher return (26,235%) but worse risk control than frequency. So the precise statement is: *frequency sets the drawdown floor (−57.1%); keyword sentiment adds return but weaker protection (−63.0%).* `results/ablation_01a_GE.json`.
+
+---
+
 ## Finding 20 — External Adversarial Review (Session 10, W6)
 
 An LLM "quantitative-analyst reviewer" (`modules/agents/accounting_reviewer.py`, claude-sonnet-4-6) critiqued `paper/full_paper.md` + `results/*.json` → `paper/review_accounting.md`: **14 CRITICAL, 18 IMPORTANT, 9 MINOR**. Key valid critiques (now reflected in the paper's "Threats to Validity" addendum + softened claims):
