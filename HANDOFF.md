@@ -294,9 +294,10 @@ ablation** (F21: frequency alone = full −57.1% GE drawdown). Only **B3 (press 
 - **F25 random-signal control:** 01a's −57.1% beats 0/1000 frequency-matched random signals — timing is non-random (event-clustered). agent_edgar 0-trade is a flat-start artifact (F17), so the daily-cadence de-confound is still open.
 - Synthesized into `full_paper.md` (superlatives qualified, Section 11 robustness reframe).
 
-### Priority 2: Finish the manuscript — in progress (Session 11 W2)
-- LaTeX conversion under `paper/latex/` (arXiv-ready). pdflatex not installed locally → compile with the documented command. Embed `charts/` figures.
-- Remaining: complete the universe (energy/retail), daily-cadence agent control, an OOS bear window.
+### Priority 2: Finish the manuscript — ✅ LaTeX + submission package done (Session 11 W2/W3)
+- `paper/latex/` is arXiv-ready (11 sections, 9 embedded figures, bibliography; static-verified — all cites/figures resolve). **pdflatex not installed locally** → compile with `paper/latex/README.md`'s command (TeX Live/MiKTeX/Overleaf) to get `main.pdf`/`main.bbl`.
+- Submission: `paper/SUBMISSION_GUIDE.md` (SSRN first — arXiv needs endorsement; q-fin.TR primary), `paper/arxiv_cover_letter.md`, `paper/venue_targets.md`, `paper/college_app_supplement/`. Build zip: `python build_arxiv_zip.py`.
+- Remaining open work: compile the PDF locally; complete the universe (energy/retail, 14 unfetched tickers); daily-cadence agent_edgar control; an OOS bear window.
 
 ### Priority 3: Strengthen the evidence (data; mostly future work)
 - Intraday OOS (fetch 2024+ minute bars + Benzinga, re-run module_06); OOS **bear** window; GE/multi-ticker GDELT+NYT (F11b gap); paid PR feed for module_08 (B3).
