@@ -71,7 +71,7 @@ $$
 and commission is then charged on notional, so a buy pays `fill * (1 + commission)`
 per share and a sell receives `fill * (1 - commission)`. The combined round-trip
 friction is therefore 0.15% per fill (0.1% commission + 0.05% slippage). This
-fixed cost structure is the lever behind the project's central intraday result
+fixed cost structure is the lever behind a principal intraday finding
 (Section 3.5; Findings 13b, 16): at 0.15% per fill, the survival factor
 $(1 - 0.0015)^N$ decays so fast that trade frequency $N$, not signal quality,
 governs intraday viability.
@@ -239,7 +239,7 @@ Modules 03 and 09 aggregate news from multiple sources to test whether source di
 
 ### 3.5 Intraday Signals (1-Minute Bars)
 
-Four modules trade 1-minute bars (AAPL/GE/SPY, 2020–2023, split-adjusted, ~390k RTH bars each), exposing the project's second central result (Findings 13b, 16).
+Four modules trade 1-minute bars (AAPL/GE/SPY, 2020–2023, split-adjusted, ~390k RTH bars each), exposing a second principal finding (Findings 13b, 16).
 
 - **05 — technicals.** Long when EMA(9) > EMA(21) **and** MACD > signal **and** Close > session-anchored VWAP **and** RSI(14) < 70, else flat.
 - **06 — daily-news overlay.** The module 03 daily news signal sampled at minute frequency.
@@ -351,7 +351,7 @@ full-history figures reported in Section 6.)
 
 For reference on the same window, GE buy-and-hold returned −2.38% (Sharpe
 0.0278, max drawdown −78.50%); the 01a EDGAR algorithm returned 23.93% (Sharpe
-−0.0168, max drawdown −46.55%, 76 trades); and the 02a momentum algorithm
+−0.0168, max drawdown −46.55%, 76 trades; 2015-2023-window figures, distinct from the full-history 01a results in Section 6); and the 02a momentum algorithm
 returned −4.69% (Sharpe −0.2256, max drawdown −44.14%, 37 trades).
 
 ### 4.5 Interpretation
@@ -424,7 +424,7 @@ winner: no signal dominates across instruments, because the EDGAR risk-off signa
 catches single-name credit events while time-series momentum captures index trend
 (Findings 09, 10, 18). This section asks whether *combining* instrument-routed
 signals into a portfolio improves the risk-adjusted result over any standalone
-sleeve, and which capital-allocation rule does so best. The central result is that
+sleeve, and which capital-allocation rule does so best. The principal finding is that
 naive equal-weight diversification produces the best in-sample risk-adjusted
 performance in the entire study (Finding 18), and that the two "optimized"
 allocators we test are beaten by it.
@@ -502,7 +502,7 @@ uncorrelated return streams. Note the equal-weight portfolio's total return
 GE EDGAR sleeve's 21,541%: diversification here buys drawdown control and Calmar,
 not peak return.
 
-Critically, the naive 1/N allocator (Calmar 0.2948) decisively beats both
+Critically, the naive 1/N allocator (Calmar 0.2948) clearly outperforms both
 "optimized" allocators: risk parity reaches only 0.1713 and Kelly only 0.2117. The
 mechanism is specific and instructive: risk parity over-weighted the lower-volatility
 momentum sleeve and under-weighted the drawdown-protective EDGAR sleeve precisely
@@ -738,7 +738,7 @@ news filter onto the high-frequency technical signal barely changes trade count 
 4{,}933), inheriting the technical strategy's ruin — **overtrading cannot be fixed by intersecting
 with a sparse signal**.
 
-The starkest evidence is module 10 (Finding 16): upgrading module 06 from daily to second-level
+The clearest evidence is module 10 (Finding 16): upgrading module 06 from daily to second-level
 Benzinga timestamps, with identical per-trade direction (win rate 0.42 in both cases), drove
 trades from 46 to 2{,}098 and return from +106.6\% to **−92.2\%**. **Better-timestamped news data
 made intraday performance worse**, because $(1 - 0.0015)^{2098} \approx -96\%$. Module 06's
@@ -764,7 +764,7 @@ EDGAR risk-off on GE, 1993–2023.
 Equal weight reaches **Calmar 0.29 at a −28.50\% maximum drawdown**, beating both standalones
 (momentum 0.26, EDGAR 0.16) and cutting drawdown below either. Two uncorrelated signals on
 different instruments (index trend + single-name credit risk) combine as portfolio theory
-predicts. The 1/N allocator **decisively beats the "optimised" allocators** — risk parity (0.17)
+predicts. The 1/N allocator **clearly outperforms the "optimised" allocators** — risk parity (0.17)
 and Kelly (0.21) — consistent with DeMiguel, Garlappi, and Uppal (2009): with noisy trailing
 estimates, naive 1/N is hard to beat. Risk parity underperformed here by over-weighting the
 lower-volatility momentum sleeve and under-weighting the drawdown-protective EDGAR sleeve when it
@@ -982,7 +982,7 @@ zero-shot, fine-tuned, linear, scaled, and via reasoning: no sentiment ceiling
 remains to raise, because the frequency detector already captures the
 event-clustering signal that distress emits.
 
-The sharpest methodological point is that **the best classifier is not the best
+A central methodological point is that **the best classifier is not the best
 trader**. TF-IDF wins on macro-F1 yet only ties keywords on every trading metric.
 Classification accuracy measures agreement with a forward-return label; trading
 P&L is determined by whether the few decisions that move equity — the exits
@@ -1038,7 +1038,7 @@ and max drawdown −28.5%, beating *both* standalones (momentum on SPY 0.2558;
 EDGAR on GE 0.1588) and cutting drawdown below either (Finding 18). It also
 generalized: out-of-sample its Calmar rose to 1.3334 with the lowest OOS
 drawdown of any active strategy, −18.99% (Finding 19). Critically, naive 1/N
-*decisively beat* the optimized allocators — risk parity (0.17) and Kelly (0.21)
+*clearly outperform* the optimized allocators — risk parity (0.17) and Kelly (0.21)
 — in-sample. This is the DeMiguel, Garlappi and Uppal (2009) result reproduced:
 with only noisy trailing 60-day estimates of means and covariances, the
 estimation error in an "optimized" weight swamps any in-sample efficiency gain,
