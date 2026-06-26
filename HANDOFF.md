@@ -63,6 +63,16 @@ Forward-tests **Combo 1** (50% momentum on SPY via module_02a + 50% EDGAR risk-o
 
 ---
 
+## Runtime / Inference Mode (Session 10, W5)
+
+"Given today, here's what to do" — advisory CLIs (do NOT trade; see `modules.live` for paper trading). Full docs: `modules/runtime/README.md`.
+
+- `python -m modules.runtime.signal_today --ticker GE --strategy 01a` (or `--portfolio combo1`) → today's action (BUY/HOLD-long vs SELL/stay-flat) + reasoning + heuristic confidence + suggested $ size.
+- `python -m modules.runtime.explain --ticker GE --strategy 01a` → `claude-sonnet-4-6` plain-English explanation of the signal.
+- Strategies: `01a` (keyword EDGAR risk-off), `02a` (12-1 momentum); `combo1` = equal-weight 02a-SPY + 01a-GE.
+
+---
+
 ## How to Resume
 
 ```powershell
