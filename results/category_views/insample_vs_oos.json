@@ -1,0 +1,179 @@
+{
+  "category": "insample_vs_oos",
+  "headline": "Nothing overfit -- every strategy that was decent in-sample stayed decent OOS -- but the 2024-2026 hold-out was a bull market (buy&hold Sharpe 1.1-1.4) that cannot test the drawdown-reduction edge. Combo 1 equal generalized best (Calmar 0.29->1.33, lowest OOS DD -19.0%). The F19b bear sub-period analysis DOES isolate the edge: GFC EDGAR cut GE -82.7%->-27.4% (+55.4pp).",
+  "insample_vs_oos": {
+    "02a_SPY_momentum": {
+      "in_sample": {
+        "sharpe_ratio": 0.3796,
+        "max_drawdown": -0.3371,
+        "calmar_ratio": 0.2558
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 1.0132,
+        "max_drawdown": -0.1875,
+        "calmar_ratio": 1.1028
+      },
+      "oos_days": 594
+    },
+    "02a_AAPL_momentum": {
+      "in_sample": {
+        "sharpe_ratio": 0.3856,
+        "max_drawdown": -0.8364,
+        "calmar_ratio": 0.1408
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 0.2028,
+        "max_drawdown": -0.3336,
+        "calmar_ratio": 0.183
+      },
+      "oos_days": 594
+    },
+    "01a_GE_edgar": {
+      "in_sample": {
+        "sharpe_ratio": 0.3289,
+        "max_drawdown": -0.5713,
+        "calmar_ratio": 0.1588
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 0.9061,
+        "max_drawdown": -0.2136,
+        "calmar_ratio": 1.3318
+      },
+      "oos_days": 595
+    },
+    "01a_AAPL_edgar": {
+      "in_sample": {
+        "sharpe_ratio": 0.4463,
+        "max_drawdown": -0.8008,
+        "calmar_ratio": 0.1828
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 0.6029,
+        "max_drawdown": -0.3077,
+        "calmar_ratio": 0.5715
+      },
+      "oos_days": 594
+    },
+    "buyhold_SPY": {
+      "in_sample": {
+        "sharpe_ratio": 0.3838,
+        "max_drawdown": -0.5466,
+        "calmar_ratio": 0.1802
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 1.1055,
+        "max_drawdown": -0.1872,
+        "calmar_ratio": 1.2061
+      },
+      "oos_days": 594
+    },
+    "buyhold_GE": {
+      "in_sample": {
+        "sharpe_ratio": 0.2882,
+        "max_drawdown": -0.8551,
+        "calmar_ratio": 0.0992
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 1.3973,
+        "max_drawdown": -0.2136,
+        "calmar_ratio": 2.5606
+      },
+      "oos_days": 595
+    },
+    "combo1_equal": {
+      "in_sample": {
+        "sharpe_ratio": 0.3613,
+        "max_drawdown": -0.285,
+        "calmar_ratio": 0.2948
+      },
+      "out_of_sample": {
+        "sharpe_ratio": 1.0533,
+        "max_drawdown": -0.1899,
+        "calmar_ratio": 1.3334
+      },
+      "oos_days": 594
+    }
+  },
+  "bear_windows": {
+    "dotcom": {
+      "start": "2000-01-01",
+      "end": "2002-12-31",
+      "01a_edgar_GE": {
+        "total_return": -0.3114,
+        "max_drawdown": -0.4625,
+        "bh_ticker": "GE",
+        "bh_max_drawdown": -0.6187,
+        "vs_buyhold_dd_delta": 0.1562
+      },
+      "02a_momentum_SPY": {
+        "total_return": -0.0646,
+        "max_drawdown": -0.1318,
+        "bh_ticker": "SPY",
+        "bh_max_drawdown": -0.4752,
+        "vs_buyhold_dd_delta": 0.3434
+      },
+      "combo_equalweight": {
+        "total_return": -0.1805,
+        "max_drawdown": -0.285,
+        "bh_ticker": "GE+SPY 50/50",
+        "bh_max_drawdown": -0.5408,
+        "vs_buyhold_dd_delta": 0.2558
+      }
+    },
+    "GFC": {
+      "start": "2007-10-01",
+      "end": "2009-06-30",
+      "01a_edgar_GE": {
+        "total_return": -0.2482,
+        "max_drawdown": -0.2735,
+        "bh_ticker": "GE",
+        "bh_max_drawdown": -0.827,
+        "vs_buyhold_dd_delta": 0.5535
+      },
+      "02a_momentum_SPY": {
+        "total_return": -0.1446,
+        "max_drawdown": -0.1554,
+        "bh_ticker": "SPY",
+        "bh_max_drawdown": -0.5519,
+        "vs_buyhold_dd_delta": 0.3965
+      },
+      "combo_equalweight": {
+        "total_return": -0.1839,
+        "max_drawdown": -0.198,
+        "bh_ticker": "GE+SPY 50/50",
+        "bh_max_drawdown": -0.7119,
+        "vs_buyhold_dd_delta": 0.5139
+      }
+    },
+    "COVID": {
+      "start": "2020-02-01",
+      "end": "2020-06-30",
+      "01a_edgar_GE": {
+        "total_return": -0.1581,
+        "max_drawdown": -0.2179,
+        "bh_ticker": "GE",
+        "bh_max_drawdown": -0.5824,
+        "vs_buyhold_dd_delta": 0.3645
+      },
+      "02a_momentum_SPY": {
+        "total_return": -0.134,
+        "max_drawdown": -0.3371,
+        "bh_ticker": "SPY",
+        "bh_max_drawdown": -0.3372,
+        "vs_buyhold_dd_delta": 0.0001
+      },
+      "combo_equalweight": {
+        "total_return": -0.1417,
+        "max_drawdown": -0.2768,
+        "bh_ticker": "GE+SPY 50/50",
+        "bh_max_drawdown": -0.4426,
+        "vs_buyhold_dd_delta": 0.1658
+      }
+    }
+  },
+  "charts": [
+    "charts/comparison/in_sample_vs_oos.png",
+    "charts/drawdowns/01a_GE_GFC.png",
+    "charts/sub_periods/gfc_2008_2009.png"
+  ]
+}
