@@ -1,0 +1,66 @@
+{
+  "run_at": "2026-06-26T08:14:17.349636+00:00",
+  "market_open": false,
+  "dry_run": false,
+  "account": {
+    "equity": 100000.0,
+    "cash": 100000.0,
+    "buying_power": 400000.0
+  },
+  "traded_strategy": "Combo 1 (50% 02a-SPY + 50% 01a-GE)",
+  "signals": {
+    "SPY": {
+      "ticker": "SPY",
+      "strategy": "02a",
+      "signal_date": "2026-05-14",
+      "exposure": 1.0,
+      "action": "LONG",
+      "reasoning": "12-1 momentum = +20.8% -> LONG",
+      "price": 734.85,
+      "weight": 0.5,
+      "target_shares": 68,
+      "held_shares": 0,
+      "delta": 68
+    },
+    "GE": {
+      "ticker": "GE",
+      "strategy": "01a",
+      "signal_date": "2026-05-15",
+      "exposure": 0.0,
+      "action": "FLAT",
+      "reasoning": "EDGAR: 2 8-K filings in trailing 90d; RISK-OFF (bearish composite/spike)",
+      "price": 371.29,
+      "weight": 0.5,
+      "target_shares": 0,
+      "held_shares": 0,
+      "delta": 0
+    }
+  },
+  "reference_signals": {
+    "01a_GE": {
+      "ticker": "GE",
+      "strategy": "01a",
+      "signal_date": "2026-05-15",
+      "exposure": 0.0,
+      "action": "FLAT",
+      "reasoning": "EDGAR: 2 8-K filings in trailing 90d; RISK-OFF (bearish composite/spike)"
+    },
+    "02a_SPY": {
+      "ticker": "SPY",
+      "strategy": "02a",
+      "signal_date": "2026-05-14",
+      "exposure": 1.0,
+      "action": "LONG",
+      "reasoning": "12-1 momentum = +20.8% -> LONG"
+    }
+  },
+  "orders_submitted": [
+    {
+      "ticker": "SPY",
+      "side": "buy",
+      "qty": 68,
+      "order_id": "3326f24d-be6c-4c6c-9aa9-2bd53ba6cc66",
+      "status": "OrderStatus.PENDING_NEW"
+    }
+  ]
+}

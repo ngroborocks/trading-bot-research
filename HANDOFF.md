@@ -48,6 +48,21 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 
 ---
 
+## Live Paper Trading (Session 10, W4)
+
+Forward-tests **Combo 1** (50% momentum on SPY via module_02a + 50% EDGAR risk-off on GE via module_01a) on the Alpaca **paper** account ($100k). Reuses the existing backtest module code to read today's LONG/FLAT exposure, sizes it to live equity, and rebalances. **Paper only — never real money.**
+
+- **Run once per market day:** `venv\Scripts\python.exe -m modules.live.live_runner` (add `--dry-run` to compute signals without submitting orders).
+- **Read the dashboard:** `venv\Scripts\python.exe -m modules.live.dashboard` (equity, P&L, positions, today's signals + reasoning; read-only).
+- **Logs:** `logs/live/<YYYY-MM-DD>.json` — one per run: account snapshot, per-sleeve signals + reasoning, orders submitted. (Validated 2026-06-26: SPY 02a LONG → BUY 68 SPY queued; GE 01a FLAT/risk-off.)
+- **Windows Task Scheduler (daily, after the close ~16:05 ET):**
+  `schtasks /create /tn "TradingBotLive" /tr "C:\Users\NEILG\Documents\trading-bot-research\venv\Scripts\python.exe -m modules.live.live_runner" /sc weekly /d MON,TUE,WED,THU,FRI /st 16:05`
+  (run from the repo dir; orders submitted while closed queue to the next open).
+- **Pause / stop:** `schtasks /end /tn "TradingBotLive"` then `schtasks /delete /tn "TradingBotLive" /f`; flatten positions in the Alpaca paper dashboard or with a one-off SELL.
+- **Caveat:** signals are as-of the latest *cached* daily bar (stamped `signal_date` in the log). For freshest signals, refresh caches (data_loader / news_loader.fetch_edgar) before the daily run.
+
+---
+
 ## How to Resume
 
 ```powershell
