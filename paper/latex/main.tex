@@ -1,0 +1,43 @@
+% Modular Backtesting of Trading Signals — main.tex
+% arXiv-ready (article class). Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\graphicspath{{figures/}}
+
+\title{Modular Backtesting of News, Filing, Technical, and LLM Trading Signals:\\
+Drawdown Reduction, Transaction-Cost Frequency Walls,\\
+and the Robustness of Naive Diversification}
+\author{Neil Gupta\\ \small Independent Research}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/methodology}
+\input{sections/modules}
+\input{sections/agents}
+\input{sections/portfolio_layer}
+\input{sections/results}
+\input{sections/out_of_sample}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/threats_to_validity}
+
+\bibliographystyle{plainnat}
+\bibliography{bibliography}
+
+\end{document}
