@@ -640,6 +640,27 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Finding 24 — Pre-Registered Credit-Event Universe (Session 11, W1.3; answers F20 review)
+
+Was GE's −85.5%→−57.1% drawdown reduction cherry-picked? `modules/universe_builder.py` pre-registers a 22-ticker universe by **sector membership** in credit-event-prone sectors (financials/industrials/energy/transportation/retail) — outcome-blind, deliberately mixing names that blew up (GE, AIG, AAL, CCL) with names that didn't (JPM, CAT, SLB). Ran module_01a + buy & hold on the 8 with EDGAR+price cached (C, BAC, WFC, GE, F, AAL, DAL, CCL; 14 skipped — fetches incomplete, energy/retail unsampled). `results/credit_event_universe.json`.
+
+| Ticker | 01a maxDD | B&H maxDD | DD reduction (pp) | 01a Calmar |
+|---|---|---|---|---|
+| C | −68.1% | −97.9% | **+29.85** | 0.077 |
+| GE | −57.1% | −85.5% | **+28.39** | 0.159 |
+| DAL | −56.5% | −72.0% | +15.54 | 0.032 |
+| WFC | −64.2% | −79.0% | +14.82 | 0.130 |
+| BAC | −80.6% | −93.2% | +12.66 | 0.081 |
+| F | −82.1% | −94.7% | +12.52 | 0.039 |
+| CCL | −87.9% | −89.9% | +2.05 | 0.050 |
+| AAL | −97.6% | −97.2% | −0.39 | −0.132 |
+
+**Aggregate:** DD reduced on **7 of 8 (87.5%)**, mean **+14.43pp**, median +13.74pp. GE (+28.39) ranks 2nd of 8 (top of the distribution, ~2× median) but is **not unique** — Citigroup beats it.
+
+**Verdict — the effect largely generalizes; GE was NOT cherry-picked.** Across an outcome-blind universe, 01a reduced drawdown on 7/8 names, and GE's reduction is matched by a name (C) selected the same way; GE is the strong end of a real, repeated effect. **Honest caveats:** (1) magnitude is GE-inflated — drop GE and mean reduction falls to ~12.4pp; (2) it is **drawdown control, not alpha** (Sharpes 0.06–0.33; AAL is net-harmful, −91.9% return — a filing-spike exit doesn't help a name that never recovers); (3) coverage is incomplete (8/22, heavily financial; energy/retail unsampled), so robust *within* the tested subset but not yet universe-wide. This directly rebuts the F20 "selection-on-dependent-variable" CRITICAL: the mechanism is repeatable, not a GE artifact.
+
+---
+
 ## Finding 25 — Random-Signal Monte-Carlo Control (Session 11, W1.4; answers F20 review)
 
 Is 01a-GE's drawdown reduction (−85.5% → −57.1%) genuine signal, or could random long/flat timing matched to its frequency achieve it? `run_random_signal_control.py`: recorded 01a-GE's exact path (232 trades, 229 switches, 81.7% invested), generated 1000 random signals per method through the same engine. `results/random_signal_control.json`, `charts/random_signal/null_distribution_drawdown.png`.
