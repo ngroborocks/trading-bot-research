@@ -314,6 +314,22 @@ All signals `.shift(1)`'d (no look-ahead), same position convention as 01a (full
 
 ---
 
+## Finding 11b — Multi-Source News on GE: Still Doesn't Help on the Credit-Event Stock (Session 9, supplemental to F11/F15)
+
+Findings 11/15 showed multi-source news sentiment doesn't help on AAPL but could only test AAPL (GDELT/NYT AAPL-only). GE EDGAR + Benzinga are cached, so we test the hypothesis on GE — the credit-event stock where news *should* matter most.
+
+| Variant | Total return | Sharpe | Max DD | Calmar | Trades |
+|---|---|---|---|---|---|
+| buy & hold | 15,367% | 0.29 | −85.5% | 0.099 | 1 |
+| **01a keyword EDGAR** | **21,541%** | **0.33** | **−57.1%** | **0.159** | 232 |
+| module_09 multi-source (edgar+benzinga FinBERT) | 10,841% | 0.27 | −85.5% | 0.092 | 45 |
+
+**The multi-source news result holds on GE — and the mechanism is now unambiguous.** The 01a keyword baseline dominates on every metric and cuts GE's worst drawdown by ~28 points (−85.5% → −57.1%). module_09's pure-FinBERT-sentiment signal leaves the **full −85.5% drawdown intact** and underperforms even buy & hold on return — because module_09/03 deliberately omit the **filing-frequency-spike detector** (it's an 8-K-specific heuristic; Finding 13b). This is direct confirmation that the GE drawdown protection comes from the frequency detector, *not* sentiment, on the exact stock where sentiment had its best shot. (GDELT-GE was not obtained — the fetch timed out with `JSONDecodeError`s after 14/36 chunks; the partial single-quarter cache was discarded rather than mislead the backtest. So module_09-GE ran on edgar+benzinga.)
+
+**Files:** `results/module_09_GE.json`, `data/news/{edgar,benzinga}/GE_finbert03.parquet`.
+
+---
+
 ## Finding 12 — TF-IDF+LogReg Is the Best EDGAR Classifier Yet Trades No Better Than Keywords (Session 7)
 
 **What happened:** Built module_04 — **TF-IDF (5000 features, 1–2 grams) + balanced Logistic Regression** on the EDGAR corpus. This is the "custom ML classifier" deferred in Finding 02. Same labels and temporal split as 01c, so keywords (01a) / transformers (01c) / linear TF-IDF (04) are directly comparable. Chosen over LDA (we want a predictive directional signal, not topic exploration) and over more transformers (a linear model with `class_weight='balanced'` is far more robust at n=136).

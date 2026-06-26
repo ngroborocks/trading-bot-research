@@ -1,0 +1,42 @@
+{
+  "ticker": "GE",
+  "engine": {
+    "initial_capital": 100000.0,
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "warmup": 30
+  },
+  "data_range": [
+    "1962-01-02",
+    "2023-12-29"
+  ],
+  "module_09_sources": [
+    "edgar",
+    "benzinga"
+  ],
+  "gdelt_ge_obtained": false,
+  "first_close": 0.6172444820404053,
+  "results": {
+    "buyhold": {
+      "total_return": 153.6683,
+      "sharpe_ratio": 0.2881,
+      "max_drawdown": -0.8552,
+      "calmar_ratio": 0.0992,
+      "num_trades": 1
+    },
+    "module_01a": {
+      "total_return": 215.4106,
+      "sharpe_ratio": 0.3289,
+      "max_drawdown": -0.5713,
+      "calmar_ratio": 0.1588,
+      "num_trades": 232
+    },
+    "module_09": {
+      "total_return": 108.4123,
+      "sharpe_ratio": 0.2676,
+      "max_drawdown": -0.8552,
+      "calmar_ratio": 0.0921,
+      "num_trades": 45
+    }
+  }
+}
