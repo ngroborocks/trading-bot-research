@@ -1,0 +1,237 @@
+{
+  "module": "module_35_putcall",
+  "description": "Contrarian options put/call EXTREMES: when the fear series is in its top decile (extreme put buying), go LONG SPY for N days expecting mean reversion. Scored as a daily return stream vs SPY buy & hold.",
+  "signal_source": "vix_proxy",
+  "signal_source_note": "real_put_call_ratio = a user-supplied CBOE/exchange put-call series was found and used. vix_proxy = no free historical put/call series was obtainable, so ^VIX (yfinance) is used as a DOCUMENTED FEAR PROXY; this is NOT the put/call ratio and the result must be read as a proxy study.",
+  "real_pcr_available": false,
+  "cboe_fetch_probe": [
+    {
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/PCALL.csv",
+      "status": 403,
+      "bytes": 243,
+      "looks_like_csv": false,
+      "body_snippet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>X6VC52BEWX15CEZR</RequestId><HostId>RoaOAZrX9O"
+    },
+    {
+      "url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/totalpc.csv",
+      "status": 403,
+      "bytes": 243,
+      "looks_like_csv": false,
+      "body_snippet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>9K2G5G54FWVTSQ6E</RequestId><HostId>gf+eKii6by"
+    },
+    {
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/_PCALL.json",
+      "status": 403,
+      "bytes": 243,
+      "looks_like_csv": false,
+      "body_snippet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>9K2KESQHPK066G4M</RequestId><HostId>WACr7kGW9m"
+    }
+  ],
+  "params": {
+    "start": "2005-01-01",
+    "end": "2023-12-31",
+    "target": "SPY",
+    "extreme_quantile": 0.9,
+    "min_trailing_days": 252,
+    "hold_days_tested": [
+      3,
+      5,
+      10,
+      21
+    ],
+    "cost_per_turnover": 0.0015,
+    "n_rules_tested": 8
+  },
+  "data_span": {
+    "start": "2005-01-03",
+    "end": "2023-12-29",
+    "n_rows": 4781
+  },
+  "fear_series_summary": {
+    "name": "vix",
+    "min": 9.14,
+    "median": 16.870001,
+    "max": 82.690002,
+    "insample_p90_threshold": 29.059999
+  },
+  "trailing_threshold_rules": [
+    {
+      "hold_days": 3,
+      "n_days": 4781,
+      "n_entries": 39,
+      "pct_days_long": 0.140347,
+      "net_metrics": {
+        "total_return": 0.476,
+        "annualised_return": 0.0207,
+        "sharpe_ratio": -0.0691,
+        "max_drawdown": -0.4821,
+        "calmar_ratio": 0.043
+      },
+      "gross_metrics": {
+        "total_return": 0.659,
+        "annualised_return": 0.027,
+        "sharpe_ratio": -0.0251,
+        "max_drawdown": -0.4743,
+        "calmar_ratio": 0.057
+      }
+    },
+    {
+      "hold_days": 5,
+      "n_days": 4781,
+      "n_entries": 30,
+      "pct_days_long": 0.155407,
+      "net_metrics": {
+        "total_return": 0.1696,
+        "annualised_return": 0.0083,
+        "sharpe_ratio": -0.1506,
+        "max_drawdown": -0.5069,
+        "calmar_ratio": 0.0164
+      },
+      "gross_metrics": {
+        "total_return": 0.2796,
+        "annualised_return": 0.0131,
+        "sharpe_ratio": -0.1173,
+        "max_drawdown": -0.501,
+        "calmar_ratio": 0.0261
+      }
+    },
+    {
+      "hold_days": 10,
+      "n_days": 4781,
+      "n_entries": 22,
+      "pct_days_long": 0.183016,
+      "net_metrics": {
+        "total_return": 0.0369,
+        "annualised_return": 0.0019,
+        "sharpe_ratio": -0.1869,
+        "max_drawdown": -0.5261,
+        "calmar_ratio": 0.0036
+      },
+      "gross_metrics": {
+        "total_return": 0.1074,
+        "annualised_return": 0.0054,
+        "sharpe_ratio": -0.1631,
+        "max_drawdown": -0.5218,
+        "calmar_ratio": 0.0103
+      }
+    },
+    {
+      "hold_days": 21,
+      "n_days": 4781,
+      "n_entries": 17,
+      "pct_days_long": 0.227986,
+      "net_metrics": {
+        "total_return": 0.2251,
+        "annualised_return": 0.0108,
+        "sharpe_ratio": -0.115,
+        "max_drawdown": -0.5114,
+        "calmar_ratio": 0.021
+      },
+      "gross_metrics": {
+        "total_return": 0.289,
+        "annualised_return": 0.0135,
+        "sharpe_ratio": -0.0974,
+        "max_drawdown": -0.5085,
+        "calmar_ratio": 0.0265
+      }
+    }
+  ],
+  "insample_threshold_rules_contrast_only": [
+    {
+      "hold_days": 3,
+      "n_days": 4781,
+      "n_entries": 35,
+      "pct_days_long": 0.120059,
+      "net_metrics": {
+        "total_return": 0.7584,
+        "annualised_return": 0.0302,
+        "sharpe_ratio": -0.0014,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0676
+      },
+      "gross_metrics": {
+        "total_return": 0.9529,
+        "annualised_return": 0.0359,
+        "sharpe_ratio": 0.0376,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0804
+      }
+    },
+    {
+      "hold_days": 5,
+      "n_days": 4781,
+      "n_entries": 28,
+      "pct_days_long": 0.133654,
+      "net_metrics": {
+        "total_return": 0.7564,
+        "annualised_return": 0.0301,
+        "sharpe_ratio": 0.0005,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0674
+      },
+      "gross_metrics": {
+        "total_return": 0.9101,
+        "annualised_return": 0.0347,
+        "sharpe_ratio": 0.0312,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0777
+      }
+    },
+    {
+      "hold_days": 10,
+      "n_days": 4781,
+      "n_entries": 24,
+      "pct_days_long": 0.161891,
+      "net_metrics": {
+        "total_return": 0.9095,
+        "annualised_return": 0.0347,
+        "sharpe_ratio": 0.0337,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0776
+      },
+      "gross_metrics": {
+        "total_return": 1.0517,
+        "annualised_return": 0.0386,
+        "sharpe_ratio": 0.0594,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0864
+      }
+    },
+    {
+      "hold_days": 21,
+      "n_days": 4781,
+      "n_entries": 20,
+      "pct_days_long": 0.212717,
+      "net_metrics": {
+        "total_return": 1.2065,
+        "annualised_return": 0.0426,
+        "sharpe_ratio": 0.0879,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.0953
+      },
+      "gross_metrics": {
+        "total_return": 1.3428,
+        "annualised_return": 0.0459,
+        "sharpe_ratio": 0.1085,
+        "max_drawdown": -0.4468,
+        "calmar_ratio": 0.1027
+      }
+    }
+  ],
+  "best_trailing_rule_hold_days": 3,
+  "best_trailing_rule_net_metrics": {
+    "total_return": 0.476,
+    "annualised_return": 0.0207,
+    "sharpe_ratio": -0.0691,
+    "max_drawdown": -0.4821,
+    "calmar_ratio": 0.043
+  },
+  "spy_buyhold_metrics": {
+    "total_return": 4.6839,
+    "annualised_return": 0.0959,
+    "sharpe_ratio": 0.3639,
+    "max_drawdown": -0.5519,
+    "calmar_ratio": 0.1738
+  },
+  "caveats": "PROXY LIMITATION: when signal_source='vix_proxy' this tests VIX (implied vol / option PRICE), not the put/call VOLUME ratio; they co-move with fear but are different, so this says little about whether the actual PCR rule works. SNOOPING: 8 rules (4 hold lengths x trailing/in-sample thresholds) were tested and the best reported; no multiple-comparison adjustment. The in-sample-threshold rules use look-ahead and are shown only for contrast. Contrarian 'buy fear' rules are heavily studied / largely arbitraged; treat weak edges as a likely null."
+}

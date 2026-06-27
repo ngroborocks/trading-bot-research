@@ -697,6 +697,12 @@ Prior-day ^TNX/dollar/gold returns predicting next-day SPY (2005–2023). Lagged
 ### Finding 33 — Crypto-Stock Correlation (module_18)
 Does BTC lead tech? Contemporaneous BTC-tech correlation ~0.18–0.23, but **lagged correlations are ~0.05 (noise)** — not predictive. Best post-hoc rule (NVDA, lag 2) nets +1,242%/Sharpe 0.87 and nominally beats QQQ buy&hold, but that's an NVDA-strategy-vs-QQQ-benchmark artifact: **NVDA buy&hold returned +10,047% (Sharpe 1.23), so the rule loses to just holding the underlying.** ~1,121 flips, cost-killed on QQQ. 9 lag×ticker tests, no correction. Null. `results/module_18.json`.
 
+### Finding 36 — Bull-Flag Continuation (module_21)
+Pole (>0.5%/20 bars) + flag consolidation + breakout long. AAPL −22.9% / GE −23.0% / SPY −3.3% vs buy&hold +158/+80/+53. Zero-cost diagnostic ~coin flip (win 0.40–0.46), so no edge pre-cost; costs finish it. Pattern is rare (tens of trades over 4yr); thresholds loosened only for sample adequacy (not returns). No demonstrable edge. `results/module_21.json`.
+
+### Finding 50 — Options Put/Call Extremes (module_35)
+**Real CBOE put/call data NOT freely obtainable** (all CDN endpoints HTTP 403; verbatim probe in JSON) → real-PCR-ready scaffold built (`load_pcr_series()` reads `data/put_call_ratio.{parquet,csv}` if provided) + **VIX proxy** tested. Contrarian "buy fear" (prior-day VIX top-decile via expanding quantile → long SPY N days): best net Sharpe −0.069 vs SPY 0.364 — sits in cash, gives up the premium. Proxy caveat (VIX = implied vol, not P/C volume); 8 rules, no correction. Null on the proxy; real PCR untested. `results/module_35.json`.
+
 ---
 
 ## Finding 24 — Pre-Registered Credit-Event Universe (Session 11, W1.3; answers F20 review)
