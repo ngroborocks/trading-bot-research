@@ -1,0 +1,11 @@
+{
+  "rc_statistic": 0.0012704317692235846,
+  "rc_pvalue": 0.924,
+  "best_meanret_config": "v4_regime_conditional",
+  "best_meanret_excess_annual": 0.013135864615544378,
+  "oos_sharpe_winners_vs_equal_and_combo1": [
+    "v4_regime_conditional"
+  ],
+  "oos_days": 594,
+  "n_configs": 10
+}

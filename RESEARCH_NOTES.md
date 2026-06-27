@@ -657,6 +657,22 @@ Designs pre-registered in `paper/preregistration_s13.md` (committed before any O
 
 In-sample standouts: **v6 vol-target (Calmar 0.46, best) and v2 diverse-assets (lowest DD −27.1%)** materially beat equal-weight on risk-adjusted metrics — but both are drawdown-control mechanisms, and the pre-registered prior expects the no-crisis 2024+ hold-out cannot reward them. v6/v2 must still clear the single OOS pass + White's Reality Check (F69/F70) before any claim. `results/capital_manager_variants_insample.json`.
 
+### Finding 69 — Variants OUT-OF-SAMPLE scoreboard (single pre-registered pass, 2024+ bull regime, 594 days)
+| Config | IS Sharpe | OOS Sharpe | OOS Calmar | OOS MaxDD |
+|---|---|---|---|---|
+| v4 regime_conditional | 0.52 | **1.05** | 1.12 | −23.9% |
+| combo1 | 0.36 | 1.05 | 1.33 | −19.0% |
+| v2 diverse_assets | 0.40 | 1.05 | **1.66** | **−10.0%** |
+| v7 min_variance | 0.42 | 1.00 | 1.02 | −21.3% |
+| equal_weight | 0.58 | 0.99 | 1.04 | −24.3% |
+| v3 / v6 / v1 | 0.58/0.60/0.62 | 0.93/0.93/0.92 | ~1.0–1.1 | ~−17 to −21% |
+| v5 (X=20→5) | 0.40–0.57 | 0.90→0.74 | — | — |
+
+**The in-sample ranking did NOT predict OOS:** the in-sample best (v1 0.62, v6 0.60) fell to mid-pack OOS, while in-sample-mediocre v2/v4 led OOS. OOS Sharpes cluster 0.74–1.05 (the bull regime lifts everything). v2 diverse-assets has the best OOS risk profile (Calmar 1.66, DD −10%) — a 6-asset risk-parity book — but only **ties** combo1 on Sharpe and underperforms 1/N on return. `results/capital_manager_variants_oos.json`.
+
+### Finding 70 — Multiple-comparison correction (White's Reality Check)
+Stationary block bootstrap (2000 resamples, block 21) of every config's OOS mean-return differential vs equal-weight: **RC p = 0.924 → no config beats 1/N after correcting for the 10-config search** (best mean-return config v4 = only +1.31%/yr excess, not significant). v4 nominally beats both equal and combo1 on OOS Sharpe — but by a hair and it **fails the reality check**. **Per the pre-registered win criterion (beat equal AND combo1 on OOS Sharpe AND survive RC at p<0.05): NO variant wins.** The pre-registered prior is confirmed: across 7 portfolio variants — risk-parity, consensus-gating, regime-conditional, drawdown-overlay, vol-targeting, min-variance — **none robustly beats naive 1/N out-of-sample.** v8 narrative-aware un-backtestable (scaffold). DeMiguel (2009) holds at variant scale. `results/s13_reality_check.json`.
+
 ## Session 12 — Expansion (modules 11–35 + capital manager; Findings 26–52)
 
 New modules across alt-data (11–18), day-trading patterns (19–23), stat-arb (24–28), sentiment-exhaustion (29–31), concepts (32–35), and a capital-manager agent. **Honesty note:** social-media alt-data (Reddit/StockTwits/YouTube/IG/TikTok) and the sentiment-exhaustion modules that depend on it have **no free historical record** to backtest against (Pushshift dead; StockTwits paid; no historical scrape) — those are built as real-time-ready scaffolds with a documented blocker, **not** fabricated backtests. Adding ~25 configs sharply inflates multiple-comparison risk, so W7 re-runs White's Reality Check over the expanded set.
