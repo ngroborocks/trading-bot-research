@@ -658,6 +658,17 @@ Meta-allocator (confidence × recent-accuracy × diversity, monthly, `.shift(1)`
 
 The capital manager has the highest Sharpe (0.62) and Calmar (0.32) of all allocators — but **honest caveats**: (1) the edge over naive equal-weight is small (0.62 vs 0.58 Sharpe); (2) it carries a **far worse drawdown (−49.4%)** than the simpler 2-instrument Combo 1 (−28.5%), because its 8 sleeves are mostly correlated AAPL/GE/SPY strategies while Combo 1 diversifies across instruments — the drawdown-overlay only partially helped; (3) this is in-sample and selected among allocators, so per S11 it must clear the **W7 multiple-comparison correction** before any "beats 1/N" claim (expected: it won't robustly). Consistent with DeMiguel (2009) — 1/N is hard to beat. `results/capital_manager.json`. Claude-reasoning mode built (`capital_manager.py`, mode="claude", logged CoT) — demo run separately.
 
+### Finding 52 — Capital Manager Out-of-Sample (W6.5)
+Built sleeves with hold-out, ran continuously, split at 2024-01-01 (OOS ends 2026-05-14, a bull regime):
+
+| Strategy | IS Sharpe/Calmar | OOS Sharpe | OOS Calmar | OOS MaxDD |
+|---|---|---|---|---|
+| capital_manager | 0.62 / 0.32 | 0.92 | 1.06 | −21.1% |
+| equal weight | 0.58 / 0.27 | **0.99** | 1.04 | −24.3% |
+| Combo 1 | 0.36 / 0.29 | **1.05** | **1.33** | **−19.0%** |
+
+**The capital manager's in-sample Sharpe edge over equal-weight does NOT generalize** — OOS, equal-weight edges it (0.99 vs 0.92) and the simple 2-instrument Combo 1 beats both on every metric (Sharpe 1.05, Calmar 1.33, lowest DD −19.0%). The confidence×accuracy weighting overfit in-sample; the added complexity bought nothing robust. **Verdict: the unified capital manager does not beat naive 1/N out-of-sample** — the single clearest confirmation of the project's recurring DeMiguel-2009 result that 1/N is hard to beat, now extended to a Claude-capable meta-allocator. (OOS is also a bull regime, per F19, so this is a generalization check, not an edge test.) `results/capital_manager_oos.json`.
+
 ### Findings 26/27/28/32 & 44/45/46 — Social alt-data + sentiment-exhaustion (modules 11/12/13/17, 29/30/31): BLOCKED, scaffolds built
 No free historical (2020–2023) record exists for these social sources, so all are real-time-ready **scaffolds** (read `data/news/<source>/{ticker}.parquet` if present, else raise a documented blocker) — **no fabricated backtests**:
 - **F26 module_11 YouTube** — Data API gives a relevance-ranked survivorship snapshot, not a time-faithful archive.
