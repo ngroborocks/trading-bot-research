@@ -1,0 +1,961 @@
+{
+  "module": "module_16_short_interest",
+  "data_status": "REAL_HISTORICAL_OBTAINED",
+  "data_source": "FINRA Consolidated (NMS) Short Interest Query API (POST api.finra.org/data/group/otcMarket/name/consolidatedShortInterest). Real bi-monthly short-interest history (~24/yr), 96 readings/ticker over 2020-2023, 0% missing on used fields. Cached per ticker, 2024+ stripped.",
+  "method": "Per ticker, signal = FINRA days-to-cover (currentShortPosition / averageDailyVolume). 'high' = >= per-ticker expanding median (past readings only); 'rising' = above prior reading. Four LONG/FLAT variants, all reported (no threshold search): BEARISH overhang (flat when high/rising) and CONTRARIAN squeeze (long when high/rising). Benchmark = buy&hold of same ticker. Same BacktestEngine(100000, 0.001, 0.0005), warmup 252. NO LOOK-AHEAD: each reading usable only after settlementDate + 12d publication lag, forward-filled, then exposure .shift(1)'d.",
+  "params": {
+    "initial_capital": 100000.0,
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "warmup": 252,
+    "capital_fraction": 0.95,
+    "publication_lag_days": 12,
+    "tickers": [
+      "AAL",
+      "CCL",
+      "DAL",
+      "F",
+      "GM",
+      "FCX",
+      "FDX",
+      "AAPL",
+      "NVDA",
+      "AMZN",
+      "MSFT",
+      "BAC",
+      "C",
+      "WFC"
+    ]
+  },
+  "caveats": [
+    "Short interest is published bi-monthly (~24 obs/yr) \u2014 a slow signal; exposure changes only when a new reading crosses the threshold.",
+    "Publication lag is modelled as a fixed 12 calendar days; FINRA's real dissemination is ~8 business days after settlement, so 12d is conservative but approximate (no exact per-reading publish timestamp is provided).",
+    "Engine is long/flat only; a true bearish bet (actual short sale) is not tested \u2014 'bearish' here means avoiding the name, which conflates the signal with simply holding cash during the avoided periods.",
+    "averageDailyVolumeQuantity is FINRA's own ADV at settlement, not recomputed.",
+    "14 cached single-name stocks; results are illustrative, not a broad universe. No meme-squeeze names (GME/AMC) are cached, so the most extreme squeeze cases are absent.",
+    "Multiple tickers x 4 variants = many comparisons; treat any single winner as noise. The aggregate (mean across tickers, beat-buyhold count) is the honest read."
+  ],
+  "aggregate": {
+    "buy_hold": {
+      "mean_sharpe": 0.2872
+    },
+    "bearish_high": {
+      "mean_sharpe": 0.1554,
+      "mean_sharpe_minus_buyhold": -0.1318,
+      "beat_buyhold_count": "5/14"
+    },
+    "contrarian_high": {
+      "mean_sharpe": -0.1759,
+      "mean_sharpe_minus_buyhold": -0.4632,
+      "beat_buyhold_count": "1/14"
+    },
+    "bearish_rising": {
+      "mean_sharpe": 0.1777,
+      "mean_sharpe_minus_buyhold": -0.1095,
+      "beat_buyhold_count": "6/14"
+    },
+    "contrarian_rising": {
+      "mean_sharpe": -0.1845,
+      "mean_sharpe_minus_buyhold": -0.4718,
+      "beat_buyhold_count": "2/14"
+    }
+  },
+  "per_ticker": {
+    "AAL": {
+      "buy_hold": {
+        "sharpe_ratio": -0.1432,
+        "max_drawdown": -0.6107,
+        "calmar_ratio": -0.1871,
+        "annualised_return": -0.1143,
+        "total_return": -0.4543,
+        "num_trades": 1,
+        "final_equity": 54568.87,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": -0.0939,
+        "max_drawdown": -0.6269,
+        "calmar_ratio": -0.1566,
+        "annualised_return": -0.0982,
+        "total_return": -0.403,
+        "num_trades": 19,
+        "final_equity": 59704.63,
+        "pct_days_invested": 0.766295707472178
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.5403,
+        "max_drawdown": -0.218,
+        "calmar_ratio": -0.0758,
+        "annualised_return": -0.0165,
+        "total_return": -0.0798,
+        "num_trades": 20,
+        "final_equity": 92021.11,
+        "pct_days_invested": 0.23370429252782193
+      },
+      "bearish_rising": {
+        "sharpe_ratio": -0.0508,
+        "max_drawdown": -0.4503,
+        "calmar_ratio": -0.0212,
+        "annualised_return": -0.0095,
+        "total_return": -0.0467,
+        "num_trades": 57,
+        "final_equity": 95328.64,
+        "pct_days_invested": 0.519872813990461
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.7164,
+        "max_drawdown": -0.5343,
+        "calmar_ratio": -0.2354,
+        "annualised_return": -0.1258,
+        "total_return": -0.4888,
+        "num_trades": 56,
+        "final_equity": 51124.18,
+        "pct_days_invested": 0.48012718600953896
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "CCL": {
+      "buy_hold": {
+        "sharpe_ratio": 0.0273,
+        "max_drawdown": -0.8756,
+        "calmar_ratio": -0.2088,
+        "annualised_return": -0.1828,
+        "total_return": -0.635,
+        "num_trades": 2,
+        "final_equity": 36501.37,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": -0.3707,
+        "max_drawdown": -0.4079,
+        "calmar_ratio": -0.2015,
+        "annualised_return": -0.0822,
+        "total_return": -0.3482,
+        "num_trades": 16,
+        "final_equity": 65178.22,
+        "pct_days_invested": 0.6120826709062003
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.4617,
+        "max_drawdown": -0.5839,
+        "calmar_ratio": -0.1232,
+        "annualised_return": -0.0719,
+        "total_return": -0.3111,
+        "num_trades": 18,
+        "final_equity": 68886.45,
+        "pct_days_invested": 0.38791732909379967
+      },
+      "bearish_rising": {
+        "sharpe_ratio": -0.4954,
+        "max_drawdown": -0.8185,
+        "calmar_ratio": -0.2062,
+        "annualised_return": -0.1688,
+        "total_return": -0.6026,
+        "num_trades": 53,
+        "final_equity": 39735.19,
+        "pct_days_invested": 0.44992050874403816
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.1118,
+        "max_drawdown": -0.4329,
+        "calmar_ratio": -0.0288,
+        "annualised_return": -0.0125,
+        "total_return": -0.0608,
+        "num_trades": 53,
+        "final_equity": 93921.67,
+        "pct_days_invested": 0.5500794912559619
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "DAL": {
+      "buy_hold": {
+        "sharpe_ratio": -0.0108,
+        "max_drawdown": -0.6885,
+        "calmar_ratio": -0.1046,
+        "annualised_return": -0.072,
+        "total_return": -0.3115,
+        "num_trades": 2,
+        "final_equity": 68849.62,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.2412,
+        "max_drawdown": -0.3449,
+        "calmar_ratio": 0.2064,
+        "annualised_return": 0.0712,
+        "total_return": 0.4096,
+        "num_trades": 27,
+        "final_equity": 140961.19,
+        "pct_days_invested": 0.6089030206677265
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -1.0727,
+        "max_drawdown": -0.7031,
+        "calmar_ratio": -0.2707,
+        "annualised_return": -0.1904,
+        "total_return": -0.6515,
+        "num_trades": 32,
+        "final_equity": 34850.9,
+        "pct_days_invested": 0.39109697933227344
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.4249,
+        "max_drawdown": -0.337,
+        "calmar_ratio": 0.3515,
+        "annualised_return": 0.1184,
+        "total_return": 0.7485,
+        "num_trades": 47,
+        "final_equity": 174847.19,
+        "pct_days_invested": 0.5476947535771065
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -1.2709,
+        "max_drawdown": -0.83,
+        "calmar_ratio": -0.3269,
+        "annualised_return": -0.2713,
+        "total_return": -0.794,
+        "num_trades": 52,
+        "final_equity": 20596.25,
+        "pct_days_invested": 0.4523052464228935
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "F": {
+      "buy_hold": {
+        "sharpe_ratio": 0.3079,
+        "max_drawdown": -0.5677,
+        "calmar_ratio": 0.1508,
+        "annualised_return": 0.0856,
+        "total_return": 0.507,
+        "num_trades": 2,
+        "final_equity": 150700.87,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.4359,
+        "max_drawdown": -0.5632,
+        "calmar_ratio": 0.2535,
+        "annualised_return": 0.1428,
+        "total_return": 0.9467,
+        "num_trades": 14,
+        "final_equity": 194673.84,
+        "pct_days_invested": 0.6526232114467408
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.4402,
+        "max_drawdown": -0.4687,
+        "calmar_ratio": -0.1252,
+        "annualised_return": -0.0587,
+        "total_return": -0.2606,
+        "num_trades": 15,
+        "final_equity": 73943.32,
+        "pct_days_invested": 0.34737678855325915
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.5323,
+        "max_drawdown": -0.5632,
+        "calmar_ratio": 0.3029,
+        "annualised_return": 0.1706,
+        "total_return": 1.195,
+        "num_trades": 46,
+        "final_equity": 219499.99,
+        "pct_days_invested": 0.5079491255961844
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.4873,
+        "max_drawdown": -0.7004,
+        "calmar_ratio": -0.1531,
+        "annualised_return": -0.1072,
+        "total_return": -0.4323,
+        "num_trades": 51,
+        "final_equity": 56774.68,
+        "pct_days_invested": 0.49205087440381556
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "GM": {
+      "buy_hold": {
+        "sharpe_ratio": 0.0991,
+        "max_drawdown": -0.5896,
+        "calmar_ratio": -0.0048,
+        "annualised_return": -0.0028,
+        "total_return": -0.014,
+        "num_trades": 1,
+        "final_equity": 98604.42,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": -0.1161,
+        "max_drawdown": -0.6217,
+        "calmar_ratio": -0.0837,
+        "annualised_return": -0.0521,
+        "total_return": -0.2343,
+        "num_trades": 27,
+        "final_equity": 76573.8,
+        "pct_days_invested": 0.6311605723370429
+      },
+      "contrarian_high": {
+        "sharpe_ratio": 0.0707,
+        "max_drawdown": -0.2942,
+        "calmar_ratio": 0.1275,
+        "annualised_return": 0.0375,
+        "total_return": 0.2019,
+        "num_trades": 27,
+        "final_equity": 120189.07,
+        "pct_days_invested": 0.3688394276629571
+      },
+      "bearish_rising": {
+        "sharpe_ratio": -0.4359,
+        "max_drawdown": -0.6676,
+        "calmar_ratio": -0.1839,
+        "annualised_return": -0.1228,
+        "total_return": -0.48,
+        "num_trades": 59,
+        "final_equity": 51998.95,
+        "pct_days_invested": 0.5031796502384738
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": 0.3048,
+        "max_drawdown": -0.2651,
+        "calmar_ratio": 0.3295,
+        "annualised_return": 0.0874,
+        "total_return": 0.519,
+        "num_trades": 59,
+        "final_equity": 151903.41,
+        "pct_days_invested": 0.4968203497615262
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "FCX": {
+      "buy_hold": {
+        "sharpe_ratio": 0.6582,
+        "max_drawdown": -0.6061,
+        "calmar_ratio": 0.4533,
+        "annualised_return": 0.2747,
+        "total_return": 2.3592,
+        "num_trades": 2,
+        "final_equity": 335918.28,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.5379,
+        "max_drawdown": -0.4184,
+        "calmar_ratio": 0.4339,
+        "annualised_return": 0.1816,
+        "total_return": 1.3,
+        "num_trades": 31,
+        "final_equity": 230003.79,
+        "pct_days_invested": 0.49523052464228934
+      },
+      "contrarian_high": {
+        "sharpe_ratio": 0.2078,
+        "max_drawdown": -0.5296,
+        "calmar_ratio": 0.1097,
+        "annualised_return": 0.0581,
+        "total_return": 0.3255,
+        "num_trades": 32,
+        "final_equity": 132550.33,
+        "pct_days_invested": 0.5047694753577107
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.9028,
+        "max_drawdown": -0.384,
+        "calmar_ratio": 0.8301,
+        "annualised_return": 0.3188,
+        "total_return": 2.9804,
+        "num_trades": 60,
+        "final_equity": 398035.58,
+        "pct_days_invested": 0.5278219395866455
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.2002,
+        "max_drawdown": -0.6118,
+        "calmar_ratio": -0.1334,
+        "annualised_return": -0.0816,
+        "total_return": -0.3462,
+        "num_trades": 62,
+        "final_equity": 65380.7,
+        "pct_days_invested": 0.47217806041335453
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "FDX": {
+      "buy_hold": {
+        "sharpe_ratio": 0.362,
+        "max_drawdown": -0.5148,
+        "calmar_ratio": 0.213,
+        "annualised_return": 0.1097,
+        "total_return": 0.6812,
+        "num_trades": 1,
+        "final_equity": 168115.97,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.2398,
+        "max_drawdown": -0.3522,
+        "calmar_ratio": 0.2012,
+        "annualised_return": 0.0708,
+        "total_return": 0.4073,
+        "num_trades": 27,
+        "final_equity": 140730.09,
+        "pct_days_invested": 0.6979332273449921
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.0406,
+        "max_drawdown": -0.4584,
+        "calmar_ratio": 0.0308,
+        "annualised_return": 0.0141,
+        "total_return": 0.0725,
+        "num_trades": 25,
+        "final_equity": 107249.21,
+        "pct_days_invested": 0.302066772655008
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.0636,
+        "max_drawdown": -0.3748,
+        "calmar_ratio": 0.0801,
+        "annualised_return": 0.03,
+        "total_return": 0.1591,
+        "num_trades": 61,
+        "final_equity": 115906.47,
+        "pct_days_invested": 0.5166931637519873
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": 0.1408,
+        "max_drawdown": -0.3771,
+        "calmar_ratio": 0.1199,
+        "annualised_return": 0.0452,
+        "total_return": 0.247,
+        "num_trades": 61,
+        "final_equity": 124699.47,
+        "pct_days_invested": 0.48330683624801274
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "AAPL": {
+      "buy_hold": {
+        "sharpe_ratio": 0.662,
+        "max_drawdown": -0.3142,
+        "calmar_ratio": 0.6795,
+        "annualised_return": 0.2135,
+        "total_return": 1.6275,
+        "num_trades": 1,
+        "final_equity": 262746.99,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.3967,
+        "max_drawdown": -0.3142,
+        "calmar_ratio": 0.3671,
+        "annualised_return": 0.1154,
+        "total_return": 0.7246,
+        "num_trades": 17,
+        "final_equity": 172464.48,
+        "pct_days_invested": 0.4968203497615262
+      },
+      "contrarian_high": {
+        "sharpe_ratio": 0.3049,
+        "max_drawdown": -0.2978,
+        "calmar_ratio": 0.2604,
+        "annualised_return": 0.0775,
+        "total_return": 0.4519,
+        "num_trades": 17,
+        "final_equity": 145186.34,
+        "pct_days_invested": 0.5031796502384738
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.3787,
+        "max_drawdown": -0.2829,
+        "calmar_ratio": 0.376,
+        "annualised_return": 0.1063,
+        "total_return": 0.6561,
+        "num_trades": 53,
+        "final_equity": 165614.25,
+        "pct_days_invested": 0.5659777424483307
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": 0.2063,
+        "max_drawdown": -0.2464,
+        "calmar_ratio": 0.2559,
+        "annualised_return": 0.0631,
+        "total_return": 0.357,
+        "num_trades": 52,
+        "final_equity": 135699.9,
+        "pct_days_invested": 0.43402225755166934
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "NVDA": {
+      "buy_hold": {
+        "sharpe_ratio": 1.0318,
+        "max_drawdown": -0.6633,
+        "calmar_ratio": 0.7946,
+        "annualised_return": 0.5271,
+        "total_return": 7.2763,
+        "num_trades": 1,
+        "final_equity": 827630.34,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.8159,
+        "max_drawdown": -0.1845,
+        "calmar_ratio": 1.2572,
+        "annualised_return": 0.232,
+        "total_return": 1.8334,
+        "num_trades": 6,
+        "final_equity": 283340.25,
+        "pct_days_invested": 0.2766295707472178
+      },
+      "contrarian_high": {
+        "sharpe_ratio": 0.6149,
+        "max_drawdown": -0.6633,
+        "calmar_ratio": 0.3544,
+        "annualised_return": 0.235,
+        "total_return": 1.8688,
+        "num_trades": 7,
+        "final_equity": 286875.92,
+        "pct_days_invested": 0.7233704292527822
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 1.0006,
+        "max_drawdown": -0.6618,
+        "calmar_ratio": 0.7453,
+        "annualised_return": 0.4932,
+        "total_return": 6.4008,
+        "num_trades": 19,
+        "final_equity": 740078.46,
+        "pct_days_invested": 0.8251192368839427
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.1817,
+        "max_drawdown": -0.2994,
+        "calmar_ratio": 0.0409,
+        "annualised_return": 0.0123,
+        "total_return": 0.0627,
+        "num_trades": 18,
+        "final_equity": 106271.31,
+        "pct_days_invested": 0.17488076311605724
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "AMZN": {
+      "buy_hold": {
+        "sharpe_ratio": 0.3287,
+        "max_drawdown": -0.5614,
+        "calmar_ratio": 0.1755,
+        "annualised_return": 0.0985,
+        "total_return": 0.5986,
+        "num_trades": 1,
+        "final_equity": 159855.76,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": -0.7477,
+        "max_drawdown": -0.1354,
+        "calmar_ratio": -0.1008,
+        "annualised_return": -0.0136,
+        "total_return": -0.0663,
+        "num_trades": 4,
+        "final_equity": 93372.39,
+        "pct_days_invested": 0.026232114467408585
+      },
+      "contrarian_high": {
+        "sharpe_ratio": 0.3629,
+        "max_drawdown": -0.5383,
+        "calmar_ratio": 0.2063,
+        "annualised_return": 0.111,
+        "total_return": 0.6915,
+        "num_trades": 5,
+        "final_equity": 169148.72,
+        "pct_days_invested": 0.9737678855325914
+      },
+      "bearish_rising": {
+        "sharpe_ratio": -0.1622,
+        "max_drawdown": -0.6039,
+        "calmar_ratio": -0.0582,
+        "annualised_return": -0.0351,
+        "total_return": -0.1636,
+        "num_trades": 49,
+        "final_equity": 83644.5,
+        "pct_days_invested": 0.6391096979332274
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": 0.3953,
+        "max_drawdown": -0.3305,
+        "calmar_ratio": 0.3234,
+        "annualised_return": 0.1069,
+        "total_return": 0.6602,
+        "num_trades": 50,
+        "final_equity": 166015.27,
+        "pct_days_invested": 0.36089030206677264
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "MSFT": {
+      "buy_hold": {
+        "sharpe_ratio": 0.6178,
+        "max_drawdown": -0.3713,
+        "calmar_ratio": 0.5228,
+        "annualised_return": 0.1941,
+        "total_return": 1.4245,
+        "num_trades": 1,
+        "final_equity": 242447.9,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.4733,
+        "max_drawdown": -0.2949,
+        "calmar_ratio": 0.4695,
+        "annualised_return": 0.1384,
+        "total_return": 0.9103,
+        "num_trades": 27,
+        "final_equity": 191034.99,
+        "pct_days_invested": 0.5437201907790143
+      },
+      "contrarian_high": {
+        "sharpe_ratio": 0.0027,
+        "max_drawdown": -0.2721,
+        "calmar_ratio": 0.1201,
+        "annualised_return": 0.0327,
+        "total_return": 0.1741,
+        "num_trades": 28,
+        "final_equity": 117410.55,
+        "pct_days_invested": 0.4562798092209857
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.1031,
+        "max_drawdown": -0.3124,
+        "calmar_ratio": 0.1152,
+        "annualised_return": 0.036,
+        "total_return": 0.193,
+        "num_trades": 61,
+        "final_equity": 119304.35,
+        "pct_days_invested": 0.5572337042925278
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": 0.4909,
+        "max_drawdown": -0.191,
+        "calmar_ratio": 0.5819,
+        "annualised_return": 0.1111,
+        "total_return": 0.6923,
+        "num_trades": 63,
+        "final_equity": 169232.01,
+        "pct_days_invested": 0.44276629570747217
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "BAC": {
+      "buy_hold": {
+        "sharpe_ratio": 0.0776,
+        "max_drawdown": -0.4902,
+        "calmar_ratio": 0.0168,
+        "annualised_return": 0.0082,
+        "total_return": 0.0417,
+        "num_trades": 1,
+        "final_equity": 104169.29,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.368,
+        "max_drawdown": -0.3631,
+        "calmar_ratio": 0.2991,
+        "annualised_return": 0.1086,
+        "total_return": 0.6732,
+        "num_trades": 34,
+        "final_equity": 167320.05,
+        "pct_days_invested": 0.6192368839427663
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.7712,
+        "max_drawdown": -0.5226,
+        "calmar_ratio": -0.2219,
+        "annualised_return": -0.116,
+        "total_return": -0.4595,
+        "num_trades": 36,
+        "final_equity": 54046.58,
+        "pct_days_invested": 0.38076311605723373
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.2015,
+        "max_drawdown": -0.3352,
+        "calmar_ratio": 0.1842,
+        "annualised_return": 0.0617,
+        "total_return": 0.3486,
+        "num_trades": 64,
+        "final_equity": 134855.16,
+        "pct_days_invested": 0.49523052464228934
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.4409,
+        "max_drawdown": -0.4817,
+        "calmar_ratio": -0.1815,
+        "annualised_return": -0.0874,
+        "total_return": -0.3667,
+        "num_trades": 67,
+        "final_equity": 63330.12,
+        "pct_days_invested": 0.5047694753577107
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "C": {
+      "buy_hold": {
+        "sharpe_ratio": -0.0834,
+        "max_drawdown": -0.565,
+        "calmar_ratio": -0.1046,
+        "annualised_return": -0.0591,
+        "total_return": -0.2622,
+        "num_trades": 1,
+        "final_equity": 73775.44,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": 0.1938,
+        "max_drawdown": -0.2726,
+        "calmar_ratio": 0.2206,
+        "annualised_return": 0.0601,
+        "total_return": 0.3385,
+        "num_trades": 17,
+        "final_equity": 133847.75,
+        "pct_days_invested": 0.31558028616852146
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.6054,
+        "max_drawdown": -0.6,
+        "calmar_ratio": -0.2216,
+        "annualised_return": -0.133,
+        "total_return": -0.5094,
+        "num_trades": 18,
+        "final_equity": 49056.46,
+        "pct_days_invested": 0.6844197138314785
+      },
+      "bearish_rising": {
+        "sharpe_ratio": 0.0759,
+        "max_drawdown": -0.349,
+        "calmar_ratio": 0.0847,
+        "annualised_return": 0.0296,
+        "total_return": 0.1566,
+        "num_trades": 57,
+        "final_equity": 115658.07,
+        "pct_days_invested": 0.5127186009538951
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.5192,
+        "max_drawdown": -0.5668,
+        "calmar_ratio": -0.1959,
+        "annualised_return": -0.111,
+        "total_return": -0.4443,
+        "num_trades": 59,
+        "final_equity": 55572.28,
+        "pct_days_invested": 0.4872813990461049
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    },
+    "WFC": {
+      "buy_hold": {
+        "sharpe_ratio": 0.086,
+        "max_drawdown": -0.5933,
+        "calmar_ratio": 0.0059,
+        "annualised_return": 0.0035,
+        "total_return": 0.0176,
+        "num_trades": 1,
+        "final_equity": 101758.6,
+        "pct_days_invested": 1.0
+      },
+      "bearish_high": {
+        "sharpe_ratio": -0.1985,
+        "max_drawdown": -0.427,
+        "calmar_ratio": -0.0448,
+        "annualised_return": -0.0191,
+        "total_return": -0.0919,
+        "num_trades": 24,
+        "final_equity": 90810.73,
+        "pct_days_invested": 0.44594594594594594
+      },
+      "contrarian_high": {
+        "sharpe_ratio": -0.095,
+        "max_drawdown": -0.49,
+        "calmar_ratio": -0.0176,
+        "annualised_return": -0.0086,
+        "total_return": -0.0424,
+        "num_trades": 25,
+        "final_equity": 95760.04,
+        "pct_days_invested": 0.5540540540540541
+      },
+      "bearish_rising": {
+        "sharpe_ratio": -0.0508,
+        "max_drawdown": -0.4065,
+        "calmar_ratio": 0.0123,
+        "annualised_return": 0.005,
+        "total_return": 0.0252,
+        "num_trades": 56,
+        "final_equity": 102522.2,
+        "pct_days_invested": 0.4912559618441971
+      },
+      "contrarian_rising": {
+        "sharpe_ratio": -0.1934,
+        "max_drawdown": -0.4531,
+        "calmar_ratio": -0.0785,
+        "annualised_return": -0.0356,
+        "total_return": -0.1655,
+        "num_trades": 55,
+        "final_equity": 83454.94,
+        "pct_days_invested": 0.5087440381558028
+      },
+      "_meta": {
+        "price_range": [
+          "2019-01-02",
+          "2023-12-29"
+        ],
+        "price_n_days": 1258,
+        "si_readings": 145,
+        "si_range": [
+          "2017-12-29",
+          "2023-12-29"
+        ]
+      }
+    }
+  }
+}
