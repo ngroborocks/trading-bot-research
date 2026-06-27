@@ -673,6 +673,21 @@ In-sample standouts: **v6 vol-target (Calmar 0.46, best) and v2 diverse-assets (
 ### Finding 70 — Multiple-comparison correction (White's Reality Check)
 Stationary block bootstrap (2000 resamples, block 21) of every config's OOS mean-return differential vs equal-weight: **RC p = 0.924 → no config beats 1/N after correcting for the 10-config search** (best mean-return config v4 = only +1.31%/yr excess, not significant). v4 nominally beats both equal and combo1 on OOS Sharpe — but by a hair and it **fails the reality check**. **Per the pre-registered win criterion (beat equal AND combo1 on OOS Sharpe AND survive RC at p<0.05): NO variant wins.** The pre-registered prior is confirmed: across 7 portfolio variants — risk-parity, consensus-gating, regime-conditional, drawdown-overlay, vol-targeting, min-variance — **none robustly beats naive 1/N out-of-sample.** v8 narrative-aware un-backtestable (scaffold). DeMiguel (2009) holds at variant scale. `results/s13_reality_check.json`.
 
+### Findings 53–59 — Day-trading patterns 36–42, cost-sensitivity (AAPL/GE/SPY 1-min, 2020–2023)
+Each backtested at **0bps and 15bps**. Universal pattern: at 0bps a few show risk-adjusted promise but **none beats buy&hold on total return**; at 15bps **all collapse** (the F22 cost wall). Buy&hold refs: AAPL +158%/0.78, GE +80%/0.47, SPY +53%/0.42.
+
+| F | Pattern (module) | best 0bps (Sharpe) | 15bps range | trades | verdict |
+|---|---|---|---|---|---|
+| 53 | cup&handle (36) | GE +50%/0.46 (≈B&H) | −66 to −84% | 540–1500 | no edge; dies |
+| 54 | inside/outside bar (37) | GE +75%/0.47 | **−100%** | 8.6–9.9k | dies hardest (highest freq) |
+| 55 | HOD/LOD break (38) | AAPL +126%/**0.92** (>B&H Sharpe) | −70 to −90% | 1.2–1.7k | best 0bps total; dies |
+| 56 | liquidity sweep (39) | AAPL +11%/0.11 | −100% | 4.2–5.5k | weak; dies |
+| 57 | power hour (40) | all 3 Sharpe>B&H (GE +91%/1.10) | −38 to −69% | ~1.0k | **least-killed** (lowest freq) but still dies |
+| 58 | three-bar play (41) | negative even at 0bps | −85 to −95% | 1.2–2.2k | no edge pre-cost |
+| 59 | round-number (42) | negative at 0bps | −100% (Sharpe −26 to **−30**) | 4–5.6k | worst; no edge, dies hardest |
+
+Power-hour (40) is the standout *only at 0bps* (lowest frequency → least cost drag, Sharpe 0.80–1.10 > buy&hold) — but its ~1000 round-trips/4yr still drag it to −38/−69% at realistic costs. **Zero new tradable intraday edge after costs; frequency, not direction, decides — exactly F13b/F22.** Caveat: heuristic detectors; only AAPL/GE/SPY have minute data (TSLA/NVDA cached late, full S&P 500 intraday unavailable). `results/module_36-42.json`.
+
 ## Session 12 — Expansion (modules 11–35 + capital manager; Findings 26–52)
 
 New modules across alt-data (11–18), day-trading patterns (19–23), stat-arb (24–28), sentiment-exhaustion (29–31), concepts (32–35), and a capital-manager agent. **Honesty note:** social-media alt-data (Reddit/StockTwits/YouTube/IG/TikTok) and the sentiment-exhaustion modules that depend on it have **no free historical record** to backtest against (Pushshift dead; StockTwits paid; no historical scrape) — those are built as real-time-ready scaffolds with a documented blocker, **not** fabricated backtests. Adding ~25 configs sharply inflates multiple-comparison risk, so W7 re-runs White's Reality Check over the expanded set.

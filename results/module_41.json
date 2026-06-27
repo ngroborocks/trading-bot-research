@@ -1,0 +1,119 @@
+{
+  "AAPL": {
+    "cost_15bps": {
+      "total_return": -0.8519,
+      "annualised_return": -0.3805,
+      "sharpe_ratio": -8.0286,
+      "max_drawdown": -0.8519,
+      "calmar_ratio": -0.4466,
+      "win_rate": 0.3254,
+      "num_trades": 1212
+    },
+    "cost_0bps": {
+      "total_return": -0.0927,
+      "annualised_return": -0.0241,
+      "sharpe_ratio": -1.0821,
+      "max_drawdown": -0.1432,
+      "calmar_ratio": -0.1682,
+      "win_rate": 0.3993,
+      "num_trades": 1213
+    },
+    "num_trades": 1212,
+    "buyhold_15bps": {
+      "total_return": 1.5798,
+      "annualised_return": 0.2682,
+      "sharpe_ratio": 0.7767,
+      "max_drawdown": -0.3361,
+      "calmar_ratio": 0.798,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "buyhold_0bps": {
+      "total_return": 1.5812,
+      "annualised_return": 0.2684,
+      "sharpe_ratio": 0.7776,
+      "max_drawdown": -0.3356,
+      "calmar_ratio": 0.7996,
+      "win_rate": NaN,
+      "num_trades": 1
+    }
+  },
+  "GE": {
+    "cost_15bps": {
+      "total_return": -0.9491,
+      "annualised_return": -0.5276,
+      "sharpe_ratio": -9.3374,
+      "max_drawdown": -0.9493,
+      "calmar_ratio": -0.5557,
+      "win_rate": 0.325,
+      "num_trades": 2164
+    },
+    "cost_0bps": {
+      "total_return": 0.1411,
+      "annualised_return": 0.0338,
+      "sharpe_ratio": -0.0763,
+      "max_drawdown": -0.0787,
+      "calmar_ratio": 0.4292,
+      "win_rate": 0.4092,
+      "num_trades": 2166
+    },
+    "num_trades": 2164,
+    "buyhold_15bps": {
+      "total_return": 0.7967,
+      "annualised_return": 0.159,
+      "sharpe_ratio": 0.4652,
+      "max_drawdown": -0.5649,
+      "calmar_ratio": 0.2814,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "buyhold_0bps": {
+      "total_return": 0.7981,
+      "annualised_return": 0.1592,
+      "sharpe_ratio": 0.4657,
+      "max_drawdown": -0.5642,
+      "calmar_ratio": 0.2822,
+      "win_rate": NaN,
+      "num_trades": 1
+    }
+  },
+  "SPY": {
+    "cost_15bps": {
+      "total_return": -0.8607,
+      "annualised_return": -0.3899,
+      "sharpe_ratio": -14.7151,
+      "max_drawdown": -0.8607,
+      "calmar_ratio": -0.453,
+      "win_rate": 0.2445,
+      "num_trades": 1285
+    },
+    "cost_0bps": {
+      "total_return": -0.0574,
+      "annualised_return": -0.0147,
+      "sharpe_ratio": -2.2951,
+      "max_drawdown": -0.0758,
+      "calmar_ratio": -0.1939,
+      "win_rate": 0.3694,
+      "num_trades": 1284
+    },
+    "num_trades": 1285,
+    "buyhold_15bps": {
+      "total_return": 0.5326,
+      "annualised_return": 0.113,
+      "sharpe_ratio": 0.4216,
+      "max_drawdown": -0.3345,
+      "calmar_ratio": 0.3378,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "buyhold_0bps": {
+      "total_return": 0.534,
+      "annualised_return": 0.1133,
+      "sharpe_ratio": 0.423,
+      "max_drawdown": -0.3341,
+      "calmar_ratio": 0.3391,
+      "win_rate": NaN,
+      "num_trades": 1
+    }
+  }
+}
