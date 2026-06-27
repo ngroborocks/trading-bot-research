@@ -1,0 +1,128 @@
+{
+  "config": {
+    "z_window": 60,
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "cost_per_legchange": 0.0015,
+    "start": "2005-01-01",
+    "holdout_start": "2024-01-01"
+  },
+  "pairs": {
+    "KO/PEP": {
+      "total_return": -0.0752,
+      "annualised_return": -0.0041,
+      "sharpe_ratio": -0.8625,
+      "max_drawdown": -0.1872,
+      "calmar_ratio": -0.022,
+      "coint_pvalue": 0.1048,
+      "hedge_ratio_beta": 0.3318,
+      "num_round_trips": 79,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    },
+    "F/GM": {
+      "total_return": 0.0384,
+      "annualised_return": 0.0029,
+      "sharpe_ratio": -0.3959,
+      "max_drawdown": -0.2659,
+      "calmar_ratio": 0.0108,
+      "coint_pvalue": 0.3153,
+      "hedge_ratio_beta": 0.1441,
+      "num_round_trips": 50,
+      "n_days": 3300,
+      "start": "2010-11-18",
+      "end": "2023-12-29"
+    },
+    "WMT/TGT": {
+      "total_return": 0.0278,
+      "annualised_return": 0.0014,
+      "sharpe_ratio": -0.3461,
+      "max_drawdown": -0.2814,
+      "calmar_ratio": 0.0051,
+      "coint_pvalue": 0.6356,
+      "hedge_ratio_beta": 0.2354,
+      "num_round_trips": 83,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    },
+    "JPM/BAC": {
+      "total_return": -0.2587,
+      "annualised_return": -0.0157,
+      "sharpe_ratio": -0.4872,
+      "max_drawdown": -0.4505,
+      "calmar_ratio": -0.0347,
+      "coint_pvalue": 0.9899,
+      "hedge_ratio_beta": 2.1295,
+      "num_round_trips": 90,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    },
+    "XOM/CVX": {
+      "total_return": -0.0617,
+      "annualised_return": -0.0034,
+      "sharpe_ratio": -0.8399,
+      "max_drawdown": -0.2243,
+      "calmar_ratio": -0.0149,
+      "coint_pvalue": 0.5066,
+      "hedge_ratio_beta": 0.4847,
+      "num_round_trips": 88,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    },
+    "AAPL/MSFT": {
+      "total_return": 0.2674,
+      "annualised_return": 0.0126,
+      "sharpe_ratio": -0.2174,
+      "max_drawdown": -0.2829,
+      "calmar_ratio": 0.0444,
+      "coint_pvalue": 0.0085,
+      "hedge_ratio_beta": 0.5534,
+      "num_round_trips": 85,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    },
+    "UPS/FDX": {
+      "total_return": -0.1586,
+      "annualised_return": -0.0091,
+      "sharpe_ratio": -0.5642,
+      "max_drawdown": -0.3421,
+      "calmar_ratio": -0.0265,
+      "coint_pvalue": 0.3382,
+      "hedge_ratio_beta": 0.7364,
+      "num_round_trips": 79,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    },
+    "HD/LOW": {
+      "total_return": 0.3558,
+      "annualised_return": 0.0162,
+      "sharpe_ratio": -0.3631,
+      "max_drawdown": -0.1244,
+      "calmar_ratio": 0.13,
+      "coint_pvalue": 0.3066,
+      "hedge_ratio_beta": 1.5564,
+      "num_round_trips": 89,
+      "n_days": 4781,
+      "start": "2005-01-03",
+      "end": "2023-12-29"
+    }
+  },
+  "portfolio_equal_weight": {
+    "total_return": 0.0531,
+    "annualised_return": 0.0027,
+    "sharpe_ratio": -1.2913,
+    "max_drawdown": -0.0791,
+    "calmar_ratio": 0.0345,
+    "n_pairs": 8,
+    "n_days": 4781,
+    "start": "2005-01-03",
+    "end": "2023-12-29"
+  },
+  "errors": {}
+}

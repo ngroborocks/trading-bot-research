@@ -1,0 +1,45 @@
+{
+  "module": "module_26_sector_rotation",
+  "method": "Cross-sectional momentum: rank 11 SPDR sector ETFs by trailing 63-day return at each month-end; hold equal-weight top 3 next month; rebalance monthly. Long-only. Costs 0.0015 * monthly turnover. Weights shifted (no look-ahead).",
+  "universe": [
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLV",
+    "XLY",
+    "XLP",
+    "XLU",
+    "XLB",
+    "XLI",
+    "XLRE",
+    "XLC"
+  ],
+  "benchmark": "SPY",
+  "params": {
+    "lookback_days": 63,
+    "top_n": 3,
+    "cost_rate": 0.0015,
+    "start": "2000-01-01",
+    "end": "2023-12-31"
+  },
+  "n_days": 5933,
+  "date_range": [
+    "2000-06-01",
+    "2023-12-29"
+  ],
+  "n_rebalances": 201,
+  "rotation": {
+    "total_return": 4.7274,
+    "annualised_return": 0.0769,
+    "sharpe_ratio": 0.2762,
+    "max_drawdown": -0.5178,
+    "calmar_ratio": 0.1486
+  },
+  "spy_buy_hold": {
+    "total_return": 4.1428,
+    "annualised_return": 0.072,
+    "sharpe_ratio": 0.2493,
+    "max_drawdown": -0.5519,
+    "calmar_ratio": 0.1305
+  }
+}

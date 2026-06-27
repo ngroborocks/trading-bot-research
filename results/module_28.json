@@ -1,0 +1,630 @@
+{
+  "module": "module_28_lead_lag",
+  "description": "Lead-lag cross-correlation of daily returns; trading rule on best lag.",
+  "params": {
+    "start": "2010-01-01",
+    "end": "2023-12-31",
+    "lags_tested": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cost_per_turnover": 0.0015,
+    "tickers": [
+      "SPY",
+      "QQQ",
+      "SMH",
+      "AAPL",
+      "NVDA",
+      "XLK",
+      "FCX",
+      "^TNX"
+    ],
+    "n_candidate_pairs": 12,
+    "n_tests_total": 60
+  },
+  "data_span": {
+    "start": "2010-01-05",
+    "end": "2023-12-29",
+    "n_rows": 3522
+  },
+  "correlation_scan": [
+    {
+      "lead": "SMH",
+      "follow": "NVDA",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.086846,
+          "p_value": 0.0,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.017446,
+          "p_value": 0.3008,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": -0.012636,
+          "p_value": 0.4537,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.014053,
+          "p_value": 0.4047,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.02393,
+          "p_value": 0.1559,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.086846,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "SMH",
+      "follow": "AAPL",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.040555,
+          "p_value": 0.0161,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.029705,
+          "p_value": 0.078,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": 0.009238,
+          "p_value": 0.5838,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.002814,
+          "p_value": 0.8675,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.016982,
+          "p_value": 0.314,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.040555,
+      "best_p_value": 0.0161
+    },
+    {
+      "lead": "NVDA",
+      "follow": "SMH",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.057903,
+          "p_value": 0.0006,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.028084,
+          "p_value": 0.0957,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": -0.022055,
+          "p_value": 0.1908,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.019379,
+          "p_value": 0.2505,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.010734,
+          "p_value": 0.5245,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.057903,
+      "best_p_value": 0.0006
+    },
+    {
+      "lead": "SPY",
+      "follow": "QQQ",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.103649,
+          "p_value": 0.0,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.052228,
+          "p_value": 0.0019,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": -0.030204,
+          "p_value": 0.0732,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.031961,
+          "p_value": 0.058,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.0016,
+          "p_value": 0.9244,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.103649,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "SPY",
+      "follow": "AAPL",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.071248,
+          "p_value": 0.0,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.036407,
+          "p_value": 0.0307,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": 0.006851,
+          "p_value": 0.6846,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.013641,
+          "p_value": 0.4186,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.006022,
+          "p_value": 0.7211,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.071248,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "QQQ",
+      "follow": "SMH",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.119957,
+          "p_value": 0.0,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.029253,
+          "p_value": 0.0826,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": -0.033871,
+          "p_value": 0.0445,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.031464,
+          "p_value": 0.062,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.00931,
+          "p_value": 0.581,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.119957,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "XLK",
+      "follow": "SMH",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.133585,
+          "p_value": 0.0,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.027176,
+          "p_value": 0.1069,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": -0.032904,
+          "p_value": 0.0509,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.034324,
+          "p_value": 0.0417,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.014333,
+          "p_value": 0.3955,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.133585,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "XLK",
+      "follow": "NVDA",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.11185,
+          "p_value": 0.0,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.023458,
+          "p_value": 0.1641,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": -0.018002,
+          "p_value": 0.2857,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.013213,
+          "p_value": 0.4334,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": 0.015069,
+          "p_value": 0.3716,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.11185,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "FCX",
+      "follow": "SMH",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.043712,
+          "p_value": 0.0095,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.030377,
+          "p_value": 0.0715,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": 0.005171,
+          "p_value": 0.7591,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.013548,
+          "p_value": 0.4218,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": -0.019824,
+          "p_value": 0.2398,
+          "n": 3516
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.043712,
+      "best_p_value": 0.0095
+    },
+    {
+      "lead": "FCX",
+      "follow": "SPY",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.024726,
+          "p_value": 0.1424,
+          "n": 3520
+        },
+        {
+          "lag": 2,
+          "corr": 0.047461,
+          "p_value": 0.0048,
+          "n": 3519
+        },
+        {
+          "lag": 3,
+          "corr": 0.009659,
+          "p_value": 0.5668,
+          "n": 3518
+        },
+        {
+          "lag": 4,
+          "corr": -0.006499,
+          "p_value": 0.7,
+          "n": 3517
+        },
+        {
+          "lag": 5,
+          "corr": -0.026424,
+          "p_value": 0.1171,
+          "n": 3516
+        }
+      ],
+      "best_lag": 2,
+      "best_corr": 0.047461,
+      "best_p_value": 0.0048
+    },
+    {
+      "lead": "^TNX",
+      "follow": "XLK",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.090964,
+          "p_value": 0.0,
+          "n": 3518
+        },
+        {
+          "lag": 2,
+          "corr": -0.007653,
+          "p_value": 0.65,
+          "n": 3517
+        },
+        {
+          "lag": 3,
+          "corr": 0.00623,
+          "p_value": 0.7119,
+          "n": 3516
+        },
+        {
+          "lag": 4,
+          "corr": -0.041983,
+          "p_value": 0.0128,
+          "n": 3515
+        },
+        {
+          "lag": 5,
+          "corr": 0.029211,
+          "p_value": 0.0833,
+          "n": 3514
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.090964,
+      "best_p_value": 0.0
+    },
+    {
+      "lead": "^TNX",
+      "follow": "SPY",
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.089783,
+          "p_value": 0.0,
+          "n": 3518
+        },
+        {
+          "lag": 2,
+          "corr": -0.001278,
+          "p_value": 0.9396,
+          "n": 3517
+        },
+        {
+          "lag": 3,
+          "corr": -0.015879,
+          "p_value": 0.3465,
+          "n": 3516
+        },
+        {
+          "lag": 4,
+          "corr": -0.041596,
+          "p_value": 0.0136,
+          "n": 3515
+        },
+        {
+          "lag": 5,
+          "corr": 0.02885,
+          "p_value": 0.0872,
+          "n": 3514
+        }
+      ],
+      "best_lag": 1,
+      "best_corr": -0.089783,
+      "best_p_value": 0.0
+    }
+  ],
+  "trading_rules": [
+    {
+      "lead": "XLK",
+      "follow": "SMH",
+      "lag": 1,
+      "mode": "long_short",
+      "n_days": 3520,
+      "n_position_changes": 1779,
+      "best_corr": -0.133585,
+      "best_p_value": 0.0,
+      "net_metrics": {
+        "total_return": -0.9999,
+        "annualised_return": -0.4721,
+        "sharpe_ratio": -2.3249,
+        "max_drawdown": -0.9999,
+        "calmar_ratio": -0.4721
+      },
+      "gross_metrics": {
+        "total_return": -0.9744,
+        "annualised_return": -0.2309,
+        "sharpe_ratio": -0.9641,
+        "max_drawdown": -0.9774,
+        "calmar_ratio": -0.2362
+      },
+      "follower_buyhold_metrics": {
+        "total_return": 13.4698,
+        "annualised_return": 0.2108,
+        "sharpe_ratio": 0.6885,
+        "max_drawdown": -0.453,
+        "calmar_ratio": 0.4654
+      }
+    },
+    {
+      "lead": "XLK",
+      "follow": "SMH",
+      "lag": 1,
+      "mode": "long_flat",
+      "n_days": 3520,
+      "n_position_changes": 1757,
+      "best_corr": -0.133585,
+      "best_p_value": 0.0,
+      "net_metrics": {
+        "total_return": -0.9444,
+        "annualised_return": -0.1869,
+        "sharpe_ratio": -1.2142,
+        "max_drawdown": -0.949,
+        "calmar_ratio": -0.1969
+      },
+      "gross_metrics": {
+        "total_return": -0.2224,
+        "annualised_return": -0.0178,
+        "sharpe_ratio": -0.2137,
+        "max_drawdown": -0.6512,
+        "calmar_ratio": -0.0274
+      },
+      "follower_buyhold_metrics": {
+        "total_return": 13.4698,
+        "annualised_return": 0.2108,
+        "sharpe_ratio": 0.6885,
+        "max_drawdown": -0.453,
+        "calmar_ratio": 0.4654
+      }
+    },
+    {
+      "lead": "QQQ",
+      "follow": "SMH",
+      "lag": 1,
+      "mode": "long_short",
+      "n_days": 3520,
+      "n_position_changes": 1762,
+      "best_corr": -0.119957,
+      "best_p_value": 0.0,
+      "net_metrics": {
+        "total_return": -0.9999,
+        "annualised_return": -0.4727,
+        "sharpe_ratio": -2.3268,
+        "max_drawdown": -0.9999,
+        "calmar_ratio": -0.4727
+      },
+      "gross_metrics": {
+        "total_return": -0.9748,
+        "annualised_return": -0.2318,
+        "sharpe_ratio": -0.9677,
+        "max_drawdown": -0.9805,
+        "calmar_ratio": -0.2364
+      },
+      "follower_buyhold_metrics": {
+        "total_return": 13.4698,
+        "annualised_return": 0.2108,
+        "sharpe_ratio": 0.6885,
+        "max_drawdown": -0.453,
+        "calmar_ratio": 0.4654
+      }
+    },
+    {
+      "lead": "QQQ",
+      "follow": "SMH",
+      "lag": 1,
+      "mode": "long_flat",
+      "n_days": 3520,
+      "n_position_changes": 1746,
+      "best_corr": -0.119957,
+      "best_p_value": 0.0,
+      "net_metrics": {
+        "total_return": -0.9431,
+        "annualised_return": -0.1855,
+        "sharpe_ratio": -1.1847,
+        "max_drawdown": -0.9501,
+        "calmar_ratio": -0.1953
+      },
+      "gross_metrics": {
+        "total_return": -0.2172,
+        "annualised_return": -0.0174,
+        "sharpe_ratio": -0.2053,
+        "max_drawdown": -0.5987,
+        "calmar_ratio": -0.029
+      },
+      "follower_buyhold_metrics": {
+        "total_return": 13.4698,
+        "annualised_return": 0.2108,
+        "sharpe_ratio": 0.6885,
+        "max_drawdown": -0.453,
+        "calmar_ratio": 0.4654
+      }
+    }
+  ],
+  "caveats": "Lead-lag in liquid US equities is largely arbitraged away. 60 lag x pair combinations were tested, so the strongest result is exposed to data-snooping / multiple-comparison bias and no p-value adjustment was applied. Treat weak results as a likely null."
+}

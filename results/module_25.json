@@ -1,0 +1,48 @@
+{
+  "module": "module_25_etf_arb",
+  "description": "ETF (SPY) vs top-10-constituents basket convergence (dollar-neutral, z-score)",
+  "etf": "SPY",
+  "basket": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "GOOG",
+    "BRK-B",
+    "LLY",
+    "AVGO"
+  ],
+  "basket_weighting": "equal-weight (cap-proxy), daily rebalanced",
+  "window": {
+    "start": "2010-03-31",
+    "end": "2023-12-29",
+    "n_days": 3462
+  },
+  "params": {
+    "z_window": 60,
+    "entry_z": 2.0,
+    "exit_z": 0.5,
+    "cost_per_unit": 0.0015
+  },
+  "spread_metrics": {
+    "sharpe_ratio": -1.256,
+    "calmar_ratio": -0.0975,
+    "max_drawdown": -0.6001,
+    "total_return": -0.5632,
+    "annualised_return": -0.0585,
+    "round_trips": 50,
+    "days_in_position": 1782
+  },
+  "cointegration": {
+    "method": "Engle-Granger (statsmodels.tsa.stattools.coint) on log-price indices",
+    "t_stat": -2.8745,
+    "p_value": 0.14312
+  },
+  "caveats": [
+    "Basket uses CURRENT top-10 weights; historical constituents drift (survivorship/selection bias, esp. pre-2015).",
+    "Equal weight is a cap-proxy; no reliable historical weight series used.",
+    "Costs charged at 15 bps per unit of position change (both legs)."
+  ]
+}

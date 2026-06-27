@@ -1,0 +1,134 @@
+{
+  "energy": {
+    "tickers": [
+      "XOM",
+      "CVX",
+      "COP"
+    ],
+    "johansen": {
+      "trace_stat_r0": 16.5728,
+      "crit_95_r0": 29.7961,
+      "cointegrated_95": false,
+      "first_cointegrating_vector": {
+        "XOM": 4.0622,
+        "CVX": 6.5293,
+        "COP": -8.0638
+      }
+    },
+    "metrics_net": {
+      "total_return": -0.1526,
+      "annualised_return": -0.0118,
+      "sharpe_ratio": -0.774,
+      "max_drawdown": -0.2743,
+      "calmar_ratio": -0.0429
+    },
+    "metrics_gross_no_cost": {
+      "total_return": 0.0207,
+      "annualised_return": 0.0015,
+      "sharpe_ratio": -0.5684,
+      "max_drawdown": -0.2414,
+      "calmar_ratio": 0.0061
+    },
+    "diagnostics": {
+      "n_days": 3522,
+      "start": "2010-01-04",
+      "end": "2023-12-29",
+      "weights": {
+        "XOM": 0.1807,
+        "CVX": 0.3193,
+        "COP": -0.5
+      },
+      "avg_daily_turnover": 0.03521,
+      "pct_days_in_position": 0.4662,
+      "n_round_trips": 123
+    }
+  },
+  "banks": {
+    "tickers": [
+      "JPM",
+      "BAC",
+      "C"
+    ],
+    "johansen": {
+      "trace_stat_r0": 28.5932,
+      "crit_95_r0": 29.7961,
+      "cointegrated_95": false,
+      "first_cointegrating_vector": {
+        "JPM": 3.5046,
+        "BAC": -6.1197,
+        "C": 6.1921
+      }
+    },
+    "metrics_net": {
+      "total_return": -0.1279,
+      "annualised_return": -0.0097,
+      "sharpe_ratio": -0.911,
+      "max_drawdown": -0.2413,
+      "calmar_ratio": -0.0404
+    },
+    "metrics_gross_no_cost": {
+      "total_return": 0.0271,
+      "annualised_return": 0.0019,
+      "sharpe_ratio": -0.6925,
+      "max_drawdown": -0.1999,
+      "calmar_ratio": 0.0096
+    },
+    "diagnostics": {
+      "n_days": 3522,
+      "start": "2010-01-04",
+      "end": "2023-12-29",
+      "weights": {
+        "JPM": 0.1581,
+        "BAC": -0.5,
+        "C": 0.3419
+      },
+      "avg_daily_turnover": 0.03095,
+      "pct_days_in_position": 0.4231,
+      "n_round_trips": 109
+    }
+  },
+  "beverages": {
+    "tickers": [
+      "KO",
+      "PEP",
+      "MNST"
+    ],
+    "johansen": {
+      "trace_stat_r0": 23.6779,
+      "crit_95_r0": 29.7961,
+      "cointegrated_95": false,
+      "first_cointegrating_vector": {
+        "KO": 16.0039,
+        "PEP": -9.8127,
+        "MNST": -0.9899
+      }
+    },
+    "metrics_net": {
+      "total_return": -0.0746,
+      "annualised_return": -0.0055,
+      "sharpe_ratio": -0.9112,
+      "max_drawdown": -0.1803,
+      "calmar_ratio": -0.0307
+    },
+    "metrics_gross_no_cost": {
+      "total_return": 0.1115,
+      "annualised_return": 0.0076,
+      "sharpe_ratio": -0.6463,
+      "max_drawdown": -0.1327,
+      "calmar_ratio": 0.0572
+    },
+    "diagnostics": {
+      "n_days": 3522,
+      "start": "2010-01-04",
+      "end": "2023-12-29",
+      "weights": {
+        "KO": 0.5,
+        "PEP": -0.4046,
+        "MNST": -0.0954
+      },
+      "avg_daily_turnover": 0.03464,
+      "pct_days_in_position": 0.4759,
+      "n_round_trips": 120
+    }
+  }
+}

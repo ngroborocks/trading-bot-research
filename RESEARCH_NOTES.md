@@ -655,6 +655,39 @@ ORB (long on break above the 09:30–09:44 opening range; flat below OR low or E
 
 Loses outright on all three; ~1,300–2,000 trades put it firmly on the wrong side of the 0.15%/fill cost-frequency wall (Findings 13b/16/22). Win rates 28–36% — turnover, not direction, is the killer. Clean negative. `results/module_19.json`.
 
+### Finding 35 — VWAP Reclaim/Reject (module_20)
+Long when Close crosses above session-anchored VWAP, flat when it crosses back below. AAPL −99.88% / GE −99.96% / SPY −99.67% (4,100–5,900 trades) vs buy&hold +158%/+80%/+53%. A **zero-cost control** shows the raw signal has no edge either (AAPL −3.3%, SPY +7.5%, GE +66%, all below buy&hold) — so costs amplify a non-edge into a wipeout. Clean negative. `results/module_20.json`.
+
+### Finding 38 — Failed-Breakout Reversal (module_23)
+Failed-breakdown (bear-trap) reclaim → long; long/flat only. AAPL −99.88% / GE −99.96% / SPY −99.66% (4,077–5,531 trades), win rates 21–33%. Identical cost-wall failure to module_05. Caveat: long-only engine captures only the bullish half (failed-breakout short is uncapturable). Clean negative. `results/module_23.json`.
+
+### Finding 41 — Sector ETF Rotation (module_26) — mild positive
+Monthly: rank 11 SPDR sectors by trailing 63-day return, hold top-3 equal-weight; weights `.shift(1)`, costs on turnover. 2000–2023 (201 rebalances):
+
+| Metric | Rotation (net) | SPY buy&hold |
+|---|---|---|
+| Total return | 473% | 414% |
+| Sharpe | 0.276 | 0.249 |
+| Max DD | −51.8% | −55.2% |
+| Calmar | 0.149 | 0.131 |
+
+Beats SPY buy&hold on every metric after costs, but the edge is **modest** (~0.5pp/yr, Sharpe 0.28 vs 0.25); low turnover so robust to the cost assumption; did NOT avoid the 2000/2008 bear drawdowns (both Sharpes low). Caveat: XLRE (2015)/XLC (2018) only enter the ranking once they exist (early sample ranks 3-of-9, handled without look-ahead). Must face the W7 reality check before any "beats SPY" claim. `results/module_26.json`.
+
+### Finding 37 — Gap-and-Go / Gap-Fill (module_22)
+RTH-only gap (today's open vs prior RTH close), long/flat. gap-and-go: AAPL −20.8% / GE −18.2% / SPY +3.6% (26 trades, only positive but « +53% B&H); gap-fill: AAPL −32.2% / GE −51.4% / SPY −13.3%. None beats buy&hold; cost wall (104–550 trades, 11–15% win). Caveats: RTH-only gap is a proxy (no premarket); long-only can't test the gap-up fade short. Clean negative. `results/module_22.json`.
+
+### Finding 40 — ETF vs Constituents Arbitrage (module_25)
+SPY vs equal-weight top-10 holdings basket. **Not cointegrated** (Engle-Granger p=0.143). Spread −56.3% net (Sharpe −1.26); **gross is also negative** (Sharpe −1.11) — direction wrong, not just costs. Caveat: constituent drift (today's mega-caps back-projected to 2010, a survivorship bias that should have *flattered* it, yet it still failed). Clean negative. `results/module_25.json`.
+
+### Finding 42 — Cointegrated Basket (Johansen, module_27)
+Baskets {XOM,CVX,COP}, {JPM,BAC,C}, {KO,PEP,MNST}. **None cointegrated** at 95% (trace stats 16.6/28.6/23.7 < crit 29.80; banks closest). All spreads lose after costs (−7% to −15%, Sharpe −0.77 to −0.91); barely positive gross, so not a cost artifact — the spreads simply don't mean-revert. 3 baskets tried = snooping risk; nothing to select. Clean negative. `results/module_27.json`.
+
+### Finding 43 — Lead-Lag Detection (module_28)
+60 lag×pair tests on liquid US names. Only structure is a tiny **lag-1 reversal** (corr −0.10 to −0.13, e.g. XLK→SMH −0.134), consistent with microstructure/overnight noise; lags 2–5 insignificant. Sign-rule trading: −94% to −99.99% net (≈250 round-trips/yr → ~37.5%/yr cost drag); even the mirror reversal rule is +0.67 gross but −0.69 net. 60 tests, no correction. Null result — no tradable lead-lag edge. `results/module_28.json`.
+
+### Finding 39 — Pairs Trading (Cointegration, module_24)
+8 pairs, Engle-Granger + 60d z-score (2σ entry / 0.5σ exit, dollar-neutral, costs on turnover), 2005–2023. **Only 1/8 cointegrated** at 5% (AAPL/MSFT p=0.0085; others 0.10–0.99). 4/8 positive total return (HD/LOW +35.6%, AAPL/MSFT +26.7%, F/GM, WMT/TGT) but **every pair AND the 8-pair portfolio post negative Sharpe** (annualised 0.1–1.6% « 4% risk-free hurdle). Portfolio +5.3% over ~19yr (Sharpe −1.29) = diversification around a sub-risk-free mean. The single cointegration hit from 8 tests is textbook multiple-comparison — not a discovered edge. Null after costs. `results/module_24.json`.
+
 ---
 
 ## Finding 24 — Pre-Registered Credit-Event Universe (Session 11, W1.3; answers F20 review)
