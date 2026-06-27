@@ -52,6 +52,23 @@ Added 25 strategy families across alt-data, day-trading patterns, stat-arb, mark
 
 ---
 
+## Session 13 — Variants (pre-registered) + universe + social pipelines (DONE): Findings 53–70
+
+Four objectives; rigorous core delivered a clean pre-registered null. Supplement: `paper/supplements/session_13_findings.md`. Index: `RESEARCH_NOTES_INDEX.md`.
+
+- **WS4 capital-manager variants (the highlight):** `paper/preregistration_s13.md` committed BEFORE OOS (`a464a52`). 7 variants (`modules/agents/capital_manager_variants.py`) — diverse-assets/consensus/regime/drawdown-overlay/vol-target/min-variance/narrative-aware. In-sample F62–68; single OOS pass F69; **White's Reality Check F70: RC p=0.924 → NO variant beats 1/N OOS.** In-sample ranking did NOT predict OOS. `run_variants_insample.py`, `run_variants_oos.py`, `results/capital_manager_variants_*.json`, `results/s13_reality_check.json`.
+- **WS2 patterns 36–42 (F53–59):** cup&handle/inside-outside/HOD-LOD/liquidity-sweep/power-hour/three-bar/round-number, each 0bps vs 15bps. All die to the cost wall; power-hour least-killed. Only AAPL/GE/SPY (+TSLA/NVDA late) have minute data.
+- **WS3 social (F60–61):** `modules/live/` narrative pipeline (Claude reads the crowd) + modules 43/44. **Forward-only** — no historical social data; scaffolds raise rather than fabricate.
+- **WS1 universe:** `modules/universe_loader.py` (503 names, ⚠ survivorship), `fetch_bulk_ohlcv.py` (502/503 daily OHLCV cached), `fetch_bulk_filings.py` (resumable EDGAR/Form-4, ~23 EDGAR caches so far).
+
+### Open Blockers / deferred (Session 13)
+- **B13-social-creds:** Reddit needs REDDIT_CLIENT_ID/SECRET; YouTube search needs YOUTUBE_API_KEY; StockTwits keyless = Cloudflare 403; Twitter/snscrape broken. Modules 43/44 + S12 social are forward-only until creds + ≥3–6 months accumulation.
+- **B13-survivorship:** universe is *current* S&P 500 — point-in-time membership not free; universe-wide backtests are survivorship-biased (variants avoid this by using sleeves + ETFs).
+- **B13-bulk-filings:** full 500-ticker EDGAR/Form-4 fetch is a multi-session resumable job (SEC ~10/s); re-run `fetch_bulk_filings.py edgar` / `form4` anytime.
+- **W5.1 deferred:** moving `run_*.py`→`scripts/` breaks `from modules` imports + documented invocation; needs a sys.path-shim refactor, not done.
+
+---
+
 ## Open Blockers
 
 | # | Blocker | Affects | Status / Unblock |
