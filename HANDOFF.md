@@ -38,6 +38,20 @@ Build a modular backtesting system to compare multiple trading strategies and wr
 
 ---
 
+## Session 12 — Expansion (DONE): modules 11–35 + capital manager (Findings 26–52)
+
+Added 25 strategy families across alt-data, day-trading patterns, stat-arb, market-structure concepts, sentiment exhaustion, and a unified capital-manager agent. **Outcome: no new edge** — every honest backtest is null/negative; the capital manager does NOT beat 1/N out-of-sample (F52); social-sentiment ideas are unbacktestable for lack of free history. Full write-up: `paper/supplements/session_12_findings.md` (does NOT touch the main paper). Reality check: `results/s12_reality_check.json` (sector rotation not snooping-robust; sign-flips by window).
+
+- **Real backtests, all null/negative:** day-trading patterns 19–23 (cost wall), stat-arb 24–28 (only sector rotation 26 mild in-sample, not robust), alt-data 14/15/16/18, concepts 32–35.
+- **Capital manager** `modules/agents/capital_manager.py` (+ `run_capital_manager.py`, `run_capital_manager_oos.py`): F51 in-sample Sharpe 0.62 vs equal 0.58; **F52 OOS 0.92 < equal 0.99 < Combo 1 1.05** — overfit, does not generalize. Claude-reasoning mode built (bounded), demo not run at scale.
+
+### Open Blockers (Session 12)
+- **B12-social:** Reddit (Pushshift dead post-2023), StockTwits (paid history), YouTube/Instagram/TikTok (no free historical content API) → modules 11/12/13/17 + sentiment-exhaustion 29/30/31 are real-time-ready **scaffolds**. Unblock = collect forward into `data/news/<source>/{ticker}.parquet`.
+- **B12-pcr:** real CBOE put/call history returns HTTP 403; module_35 uses a VIX proxy + a real-PCR-ready scaffold (`load_pcr_series()` reads `data/put_call_ratio.{parquet,csv}`).
+- **Optional next steps:** complete the credit-event universe (energy/retail, S11 carryover); meme-name short interest (GME/AMC) for module_16's squeeze case; run the Claude capital-manager mode at scale; a formal full-config White's Reality Check including all S12 daily streams.
+
+---
+
 ## Open Blockers
 
 | # | Blocker | Affects | Status / Unblock |

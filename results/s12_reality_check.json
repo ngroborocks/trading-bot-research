@@ -1,0 +1,11 @@
+{
+  "strategy": "module_26 sector rotation vs SPY",
+  "sharpe_rotation": 0.2122,
+  "sharpe_spy": 0.2666,
+  "sharpe_diff": -0.0544,
+  "n_days": 6296,
+  "p_nominal_bootstrap": 0.9795,
+  "n_configs_searched": 49,
+  "p_bonferroni_adjusted": 1.0,
+  "snooping_robust": false
+}
