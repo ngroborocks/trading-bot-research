@@ -1,0 +1,287 @@
+{
+  "module": "module_18_crypto",
+  "description": "BTC->tech lead-lag: lagged correlations + sign-of-prior-BTC-return trading rule.",
+  "params": {
+    "start": "2015-01-01",
+    "end": "2023-12-31",
+    "lags_tested": [
+      1,
+      2,
+      3
+    ],
+    "cost_per_turnover": 0.0015,
+    "lead": "BTC-USD",
+    "tech_tickers": [
+      "QQQ",
+      "NVDA",
+      "AAPL"
+    ],
+    "benchmark": "QQQ",
+    "n_tests_total": 9
+  },
+  "data_span": {
+    "start": "2015-01-05",
+    "end": "2023-12-29",
+    "n_rows": 2263
+  },
+  "correlation_scan": [
+    {
+      "follow": "QQQ",
+      "contemporaneous_corr": 0.22748,
+      "contemporaneous_p_value": 0.0,
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.02671,
+          "p_value": 0.204,
+          "n": 2262
+        },
+        {
+          "lag": 2,
+          "corr": 0.054412,
+          "p_value": 0.0096,
+          "n": 2261
+        },
+        {
+          "lag": 3,
+          "corr": -0.008384,
+          "p_value": 0.6903,
+          "n": 2260
+        }
+      ],
+      "best_lag": 2,
+      "best_corr": 0.054412,
+      "best_p_value": 0.0096
+    },
+    {
+      "follow": "NVDA",
+      "contemporaneous_corr": 0.192079,
+      "contemporaneous_p_value": 0.0,
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.026876,
+          "p_value": 0.2012,
+          "n": 2262
+        },
+        {
+          "lag": 2,
+          "corr": 0.046744,
+          "p_value": 0.0261,
+          "n": 2261
+        },
+        {
+          "lag": 3,
+          "corr": 0.003913,
+          "p_value": 0.8525,
+          "n": 2260
+        }
+      ],
+      "best_lag": 2,
+      "best_corr": 0.046744,
+      "best_p_value": 0.0261
+    },
+    {
+      "follow": "AAPL",
+      "contemporaneous_corr": 0.175123,
+      "contemporaneous_p_value": 0.0,
+      "per_lag": [
+        {
+          "lag": 1,
+          "corr": -0.043624,
+          "p_value": 0.0379,
+          "n": 2262
+        },
+        {
+          "lag": 2,
+          "corr": 0.047266,
+          "p_value": 0.0245,
+          "n": 2261
+        },
+        {
+          "lag": 3,
+          "corr": 0.012522,
+          "p_value": 0.5518,
+          "n": 2260
+        }
+      ],
+      "best_lag": 2,
+      "best_corr": 0.047266,
+      "best_p_value": 0.0245
+    }
+  ],
+  "trading_rules": [
+    {
+      "follow": "QQQ",
+      "lag": 2,
+      "mode": "long_flat",
+      "n_days": 2261,
+      "n_position_changes": 1121,
+      "best_corr": 0.054412,
+      "best_p_value": 0.0096,
+      "net_metrics": {
+        "total_return": -0.2064,
+        "annualised_return": -0.0254,
+        "sharpe_ratio": -0.344,
+        "max_drawdown": -0.453,
+        "calmar_ratio": -0.0561
+      },
+      "gross_metrics": {
+        "total_return": 3.265,
+        "annualised_return": 0.1755,
+        "sharpe_ratio": 0.8598,
+        "max_drawdown": -0.2626,
+        "calmar_ratio": 0.6683
+      }
+    },
+    {
+      "follow": "QQQ",
+      "lag": 2,
+      "mode": "long_short",
+      "n_days": 2261,
+      "n_position_changes": 1121,
+      "best_corr": 0.054412,
+      "best_p_value": 0.0096,
+      "net_metrics": {
+        "total_return": -0.8859,
+        "annualised_return": -0.2149,
+        "sharpe_ratio": -1.155,
+        "max_drawdown": -0.8895,
+        "calmar_ratio": -0.2416
+      },
+      "gross_metrics": {
+        "total_return": 2.2859,
+        "annualised_return": 0.1418,
+        "sharpe_ratio": 0.5275,
+        "max_drawdown": -0.4875,
+        "calmar_ratio": 0.2908
+      }
+    },
+    {
+      "follow": "NVDA",
+      "lag": 2,
+      "mode": "long_flat",
+      "n_days": 2261,
+      "n_position_changes": 1121,
+      "best_corr": 0.046744,
+      "best_p_value": 0.0261,
+      "net_metrics": {
+        "total_return": 12.4156,
+        "annualised_return": 0.3356,
+        "sharpe_ratio": 0.8743,
+        "max_drawdown": -0.5659,
+        "calmar_ratio": 0.593
+      },
+      "gross_metrics": {
+        "total_return": 71.0918,
+        "annualised_return": 0.6109,
+        "sharpe_ratio": 1.4041,
+        "max_drawdown": -0.4587,
+        "calmar_ratio": 1.3317
+      }
+    },
+    {
+      "follow": "NVDA",
+      "lag": 2,
+      "mode": "long_short",
+      "n_days": 2261,
+      "n_position_changes": 1121,
+      "best_corr": 0.046744,
+      "best_p_value": 0.0261,
+      "net_metrics": {
+        "total_return": -0.3785,
+        "annualised_return": -0.0516,
+        "sharpe_ratio": 0.0449,
+        "max_drawdown": -0.8171,
+        "calmar_ratio": -0.0632
+      },
+      "gross_metrics": {
+        "total_return": 16.8927,
+        "annualised_return": 0.3792,
+        "sharpe_ratio": 0.821,
+        "max_drawdown": -0.6372,
+        "calmar_ratio": 0.5951
+      }
+    },
+    {
+      "follow": "AAPL",
+      "lag": 2,
+      "mode": "long_flat",
+      "n_days": 2261,
+      "n_position_changes": 1121,
+      "best_corr": 0.047266,
+      "best_p_value": 0.0245,
+      "net_metrics": {
+        "total_return": 0.0386,
+        "annualised_return": 0.0042,
+        "sharpe_ratio": -0.0757,
+        "max_drawdown": -0.4721,
+        "calmar_ratio": 0.009
+      },
+      "gross_metrics": {
+        "total_return": 4.5825,
+        "annualised_return": 0.2113,
+        "sharpe_ratio": 0.8505,
+        "max_drawdown": -0.2666,
+        "calmar_ratio": 0.7924
+      }
+    },
+    {
+      "follow": "AAPL",
+      "lag": 2,
+      "mode": "long_short",
+      "n_days": 2261,
+      "n_position_changes": 1121,
+      "best_corr": 0.047266,
+      "best_p_value": 0.0245,
+      "net_metrics": {
+        "total_return": -0.9102,
+        "annualised_return": -0.2356,
+        "sharpe_ratio": -0.914,
+        "max_drawdown": -0.9291,
+        "calmar_ratio": -0.2536
+      },
+      "gross_metrics": {
+        "total_return": 1.589,
+        "annualised_return": 0.1118,
+        "sharpe_ratio": 0.3718,
+        "max_drawdown": -0.6155,
+        "calmar_ratio": 0.1817
+      }
+    }
+  ],
+  "best_rule_by_net_sharpe": {
+    "follow": "NVDA",
+    "lag": 2,
+    "mode": "long_flat",
+    "n_days": 2261,
+    "n_position_changes": 1121,
+    "best_corr": 0.046744,
+    "best_p_value": 0.0261,
+    "net_metrics": {
+      "total_return": 12.4156,
+      "annualised_return": 0.3356,
+      "sharpe_ratio": 0.8743,
+      "max_drawdown": -0.5659,
+      "calmar_ratio": 0.593
+    },
+    "gross_metrics": {
+      "total_return": 71.0918,
+      "annualised_return": 0.6109,
+      "sharpe_ratio": 1.4041,
+      "max_drawdown": -0.4587,
+      "calmar_ratio": 1.3317
+    }
+  },
+  "benchmark_buyhold": {
+    "ticker": "QQQ",
+    "metrics": {
+      "total_return": 3.2733,
+      "annualised_return": 0.1755,
+      "sharpe_ratio": 0.6598,
+      "max_drawdown": -0.3512,
+      "calmar_ratio": 0.4999
+    }
+  },
+  "caveats": "BTC-tech correlation rose post-2020 but is mostly CONTEMPORANEOUS; genuine daily BTC->tech lead-lag is weak and largely arbitraged. 9 lag x ticker combinations were tested with no p-value adjustment, so the strongest result is exposed to data-snooping / multiple-comparison bias. Treat weak results as a likely null."
+}

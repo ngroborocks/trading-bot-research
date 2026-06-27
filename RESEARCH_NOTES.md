@@ -694,6 +694,9 @@ Gate SPY exposure (and 02a-SPY) by VIX.shift(1) at thresholds 20/25/30. SPY buy&
 ### Finding 49 — Cross-Asset Signals (module_34)
 Prior-day ^TNX/dollar/gold returns predicting next-day SPY (2005–2023). Lagged correlations tiny: yields −0.081 (p≈0), gold −0.029 (p=0.04), dollar +0.016 (n.s.). Best rules net −78.6% to −89.7% (Sharpe −0.67/−1.09) — flip ~daily (~2000+ changes), cost-killed; even gross (Sharpe 0.27–0.33) < SPY's 0.36. 5 rules, no correction. Weak/null — macro relationships priced in. `results/module_34.json`.
 
+### Finding 33 — Crypto-Stock Correlation (module_18)
+Does BTC lead tech? Contemporaneous BTC-tech correlation ~0.18–0.23, but **lagged correlations are ~0.05 (noise)** — not predictive. Best post-hoc rule (NVDA, lag 2) nets +1,242%/Sharpe 0.87 and nominally beats QQQ buy&hold, but that's an NVDA-strategy-vs-QQQ-benchmark artifact: **NVDA buy&hold returned +10,047% (Sharpe 1.23), so the rule loses to just holding the underlying.** ~1,121 flips, cost-killed on QQQ. 9 lag×ticker tests, no correction. Null. `results/module_18.json`.
+
 ---
 
 ## Finding 24 — Pre-Registered Credit-Event Universe (Session 11, W1.3; answers F20 review)
