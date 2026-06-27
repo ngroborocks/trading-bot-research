@@ -1,0 +1,103 @@
+{
+  "module": "module_33_vol_regime",
+  "method": "VIX volatility-regime ON/OFF overlay (LONG/FLAT). (a) SPY buy&hold but FLAT when VIX[t-1] > threshold; (b) module_02a 12-1 momentum on SPY ANDed with the same VIX filter. Thresholds 20/25/30 all reported (trying several and keeping the best = data-snooping). Benchmarks: plain SPY buy&hold and plain module_02a. Same BacktestEngine(100000, 0.001, 0.0005), warmup 252. VIX gate uses VIX.shift(1); momentum target already shift(1)'d (no look-ahead).",
+  "params": {
+    "initial_capital": 100000.0,
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "warmup": 252,
+    "thresholds": [
+      20,
+      25,
+      30
+    ],
+    "capital_fraction": 0.95
+  },
+  "spy_date_range": [
+    "1993-01-29",
+    "2023-12-29"
+  ],
+  "spy_n_days": 7786,
+  "vix_date_range": [
+    "1990-01-02",
+    "2023-12-29"
+  ],
+  "results": {
+    "spy_buy_hold": {
+      "sharpe_ratio": 0.3717,
+      "max_drawdown": -0.5519,
+      "calmar_ratio": 0.1746,
+      "annualised_return": 0.0963,
+      "total_return": 16.1479,
+      "num_trades": 1,
+      "final_equity": 1714793.5
+    },
+    "momentum_02a": {
+      "sharpe_ratio": 0.3797,
+      "max_drawdown": -0.3371,
+      "calmar_ratio": 0.2558,
+      "annualised_return": 0.0863,
+      "total_return": 11.8864,
+      "num_trades": 115,
+      "final_equity": 1288641.68
+    },
+    "vix_gated_buy_hold": {
+      "20": {
+        "sharpe_ratio": -0.2172,
+        "max_drawdown": -0.3848,
+        "calmar_ratio": 0.0448,
+        "annualised_return": 0.0172,
+        "total_return": 0.6961,
+        "num_trades": 403,
+        "final_equity": 169613.54
+      },
+      "25": {
+        "sharpe_ratio": 0.0456,
+        "max_drawdown": -0.6212,
+        "calmar_ratio": 0.0625,
+        "annualised_return": 0.0388,
+        "total_return": 2.2418,
+        "num_trades": 301,
+        "final_equity": 324179.63
+      },
+      "30": {
+        "sharpe_ratio": 0.2223,
+        "max_drawdown": -0.5645,
+        "calmar_ratio": 0.1124,
+        "annualised_return": 0.0635,
+        "total_return": 5.6909,
+        "num_trades": 165,
+        "final_equity": 669090.07
+      }
+    },
+    "momentum_02a_vix": {
+      "20": {
+        "sharpe_ratio": -0.1961,
+        "max_drawdown": -0.2567,
+        "calmar_ratio": 0.0785,
+        "annualised_return": 0.0202,
+        "total_return": 0.8523,
+        "num_trades": 377,
+        "final_equity": 185225.19
+      },
+      "25": {
+        "sharpe_ratio": 0.1044,
+        "max_drawdown": -0.3979,
+        "calmar_ratio": 0.1168,
+        "annualised_return": 0.0465,
+        "total_return": 3.0683,
+        "num_trades": 282,
+        "final_equity": 406830.75
+      },
+      "30": {
+        "sharpe_ratio": 0.2815,
+        "max_drawdown": -0.2635,
+        "calmar_ratio": 0.2633,
+        "annualised_return": 0.0694,
+        "total_return": 6.9464,
+        "num_trades": 193,
+        "final_equity": 794639.21
+      }
+    }
+  }
+}

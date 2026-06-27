@@ -1,0 +1,164 @@
+{
+  "module": "module_34_cross_asset",
+  "description": "Do prior-day bond yield / dollar / gold returns predict next-day SPY? Lagged correlations + simple risk-on LONG/FLAT rules vs SPY buy-and-hold.",
+  "params": {
+    "start": "2005-01-01",
+    "end": "2023-12-31",
+    "cost_per_turnover": 0.0015,
+    "target": "SPY",
+    "signals": [
+      "^TNX",
+      "DX-Y.NYB",
+      "GLD"
+    ],
+    "n_rules_tested": 5
+  },
+  "dropped_tickers": [],
+  "data_span": {
+    "start": "2005-01-04",
+    "end": "2023-12-29",
+    "n_rows": 4787
+  },
+  "lagged_correlations": [
+    {
+      "signal": "^TNX",
+      "label": "yield_10y",
+      "lagged_corr_with_next_day_SPY": -0.081159,
+      "p_value": 0.0,
+      "n": 4768
+    },
+    {
+      "signal": "DX-Y.NYB",
+      "label": "dollar_dxy",
+      "lagged_corr_with_next_day_SPY": 0.015903,
+      "p_value": 0.2717,
+      "n": 4777
+    },
+    {
+      "signal": "GLD",
+      "label": "gold",
+      "lagged_corr_with_next_day_SPY": -0.029206,
+      "p_value": 0.0436,
+      "n": 4773
+    }
+  ],
+  "trading_rules": [
+    {
+      "name": "dollar_fell",
+      "description": "Long SPY when prior-day dollar (DXY) fell, else flat",
+      "n_days": 4780,
+      "n_position_changes": 2452,
+      "pct_days_long": 0.491841,
+      "net_metrics": {
+        "total_return": -0.9556,
+        "annualised_return": -0.1514,
+        "sharpe_ratio": -1.4608,
+        "max_drawdown": -0.9578,
+        "calmar_ratio": -0.1581
+      },
+      "gross_metrics": {
+        "total_return": 0.761,
+        "annualised_return": 0.0303,
+        "sharpe_ratio": -0.0096,
+        "max_drawdown": -0.6106,
+        "calmar_ratio": 0.0496
+      }
+    },
+    {
+      "name": "yields_fell",
+      "description": "Long SPY when prior-day 10y yield fell, else flat",
+      "n_days": 4780,
+      "n_position_changes": 2470,
+      "pct_days_long": 0.500418,
+      "net_metrics": {
+        "total_return": -0.9221,
+        "annualised_return": -0.1259,
+        "sharpe_ratio": -1.2194,
+        "max_drawdown": -0.9275,
+        "calmar_ratio": -0.1357
+      },
+      "gross_metrics": {
+        "total_return": 2.1728,
+        "annualised_return": 0.0628,
+        "sharpe_ratio": 0.2223,
+        "max_drawdown": -0.3948,
+        "calmar_ratio": 0.159
+      }
+    },
+    {
+      "name": "gold_fell",
+      "description": "Long SPY when prior-day gold fell, else flat",
+      "n_days": 4780,
+      "n_position_changes": 2471,
+      "pct_days_long": 0.468201,
+      "net_metrics": {
+        "total_return": -0.8974,
+        "annualised_return": -0.1131,
+        "sharpe_ratio": -1.0852,
+        "max_drawdown": -0.9014,
+        "calmar_ratio": -0.1255
+      },
+      "gross_metrics": {
+        "total_return": 3.1807,
+        "annualised_return": 0.0783,
+        "sharpe_ratio": 0.325,
+        "max_drawdown": -0.2617,
+        "calmar_ratio": 0.2993
+      }
+    },
+    {
+      "name": "dollar_and_yields_fell",
+      "description": "Long SPY when prior-day dollar AND 10y yield both fell, else flat",
+      "n_days": 4780,
+      "n_position_changes": 1914,
+      "pct_days_long": 0.269038,
+      "net_metrics": {
+        "total_return": -0.9157,
+        "annualised_return": -0.1223,
+        "sharpe_ratio": -1.669,
+        "max_drawdown": -0.9164,
+        "calmar_ratio": -0.1334
+      },
+      "gross_metrics": {
+        "total_return": 0.4906,
+        "annualised_return": 0.0213,
+        "sharpe_ratio": -0.1428,
+        "max_drawdown": -0.3851,
+        "calmar_ratio": 0.0552
+      }
+    },
+    {
+      "name": "dollar_or_yields_fell",
+      "description": "Long SPY when prior-day dollar OR 10y yield fell, else flat",
+      "n_days": 4780,
+      "n_position_changes": 1908,
+      "pct_days_long": 0.723222,
+      "net_metrics": {
+        "total_return": -0.7862,
+        "annualised_return": -0.0781,
+        "sharpe_ratio": -0.6651,
+        "max_drawdown": -0.8146,
+        "calmar_ratio": -0.0959
+      },
+      "gross_metrics": {
+        "total_return": 2.7483,
+        "annualised_return": 0.0721,
+        "sharpe_ratio": 0.2646,
+        "max_drawdown": -0.6301,
+        "calmar_ratio": 0.1145
+      }
+    }
+  ],
+  "best_rules": [
+    "dollar_or_yields_fell",
+    "gold_fell"
+  ],
+  "spy_buyhold_metrics": {
+    "total_return": 4.6839,
+    "annualised_return": 0.0959,
+    "sharpe_ratio": 0.364,
+    "max_drawdown": -0.5519,
+    "calmar_ratio": 0.1738
+  },
+  "caveats": "Cross-asset macro relationships among liquid, heavily-watched assets are largely priced in. 5 rules were tested and the best reported, so the strongest result is exposed to data-snooping / multiple-comparison bias and no p-value adjustment was applied. Treat weak results as a likely null."
+}

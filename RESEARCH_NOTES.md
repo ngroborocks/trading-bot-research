@@ -688,6 +688,12 @@ Baskets {XOM,CVX,COP}, {JPM,BAC,C}, {KO,PEP,MNST}. **None cointegrated** at 95% 
 ### Finding 39 — Pairs Trading (Cointegration, module_24)
 8 pairs, Engle-Granger + 60d z-score (2σ entry / 0.5σ exit, dollar-neutral, costs on turnover), 2005–2023. **Only 1/8 cointegrated** at 5% (AAPL/MSFT p=0.0085; others 0.10–0.99). 4/8 positive total return (HD/LOW +35.6%, AAPL/MSFT +26.7%, F/GM, WMT/TGT) but **every pair AND the 8-pair portfolio post negative Sharpe** (annualised 0.1–1.6% « 4% risk-free hurdle). Portfolio +5.3% over ~19yr (Sharpe −1.29) = diversification around a sub-risk-free mean. The single cointegration hit from 8 tests is textbook multiple-comparison — not a discovered edge. Null after costs. `results/module_24.json`.
 
+### Finding 48 — VIX Volatility-Regime Filter (module_33)
+Gate SPY exposure (and 02a-SPY) by VIX.shift(1) at thresholds 20/25/30. SPY buy&hold Sharpe 0.372 → gated 0.222 (best, thr30); 02a Sharpe 0.380 → 02a+VIX 0.281 (best). **The filter hurts risk-adjusted returns at every threshold** — it sells into high-VIX panics and misses rebounds, cutting more return than risk. Only 02a+VIX@30 ties on Calmar (0.263 vs 0.256) — coin-flip-sized across 3 thresholds tried (snooping). Negative. `results/module_33.json`.
+
+### Finding 49 — Cross-Asset Signals (module_34)
+Prior-day ^TNX/dollar/gold returns predicting next-day SPY (2005–2023). Lagged correlations tiny: yields −0.081 (p≈0), gold −0.029 (p=0.04), dollar +0.016 (n.s.). Best rules net −78.6% to −89.7% (Sharpe −0.67/−1.09) — flip ~daily (~2000+ changes), cost-killed; even gross (Sharpe 0.27–0.33) < SPY's 0.36. 5 rules, no correction. Weak/null — macro relationships priced in. `results/module_34.json`.
+
 ---
 
 ## Finding 24 — Pre-Registered Credit-Event Universe (Session 11, W1.3; answers F20 review)
