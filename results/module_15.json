@@ -1,0 +1,62 @@
+{
+  "module": "module_15_insider",
+  "description": "SEC Form 4 insider open-market BUY clusters as a bullish signal.",
+  "params": {
+    "fetch_start": "2015-01-01",
+    "fetch_end": "2023-12-31",
+    "cluster_window_days": 30,
+    "min_insiders": 2,
+    "hold_days": 30,
+    "engine": {
+      "initial_capital": 100000.0,
+      "commission": 0.001,
+      "slippage": 0.0005,
+      "warmup": 30
+    }
+  },
+  "tickers": {
+    "AAPL": {
+      "n_transactions": 910,
+      "n_open_market_purchases": 5,
+      "n_distinct_purchasing_insiders": 1,
+      "n_purchases_in_clusters": 0,
+      "status": "purchases_but_no_clusters",
+      "note": "5 purchases exist but none form a cluster (>= 2 distinct insiders within 30d). No tradable signal."
+    },
+    "GE": {
+      "n_transactions": 341,
+      "n_open_market_purchases": 24,
+      "n_distinct_purchasing_insiders": 10,
+      "n_purchases_in_clusters": 15,
+      "status": "backtested",
+      "n_cluster_windows": 9,
+      "n_long_trading_days": 76,
+      "data_span": {
+        "start": "2015-01-02",
+        "end": "2023-12-29",
+        "n_rows": 2264
+      },
+      "strategy": {
+        "total_return": -0.0787,
+        "annualised_return": -0.0091,
+        "sharpe_ratio": -1.4079,
+        "max_drawdown": -0.1068,
+        "calmar_ratio": -0.0851,
+        "win_rate": 0.2,
+        "num_trades": 6,
+        "final_equity": 92127.78
+      },
+      "buyhold": {
+        "total_return": -0.0238,
+        "annualised_return": -0.0027,
+        "sharpe_ratio": 0.0278,
+        "max_drawdown": -0.785,
+        "calmar_ratio": -0.0034,
+        "win_rate": null,
+        "num_trades": 1,
+        "final_equity": 97624.52
+      }
+    }
+  },
+  "caveats": "Insiders at mega-cap, well-covered firms (AAPL, GE) almost never make OPEN-MARKET PURCHASES (code P): their acquisitions are option exercises (M) and grants (A), and their open-market activity is overwhelmingly SELLING (S). The P-purchase signal for large caps is therefore expected to be very sparse or empty, making cluster backtests impossible/meaningless. Insider-BUY clusters are a documented edge mainly for small/mid-cap and distressed names, not mega-caps. No signal was fabricated where purchases were absent."
+}
