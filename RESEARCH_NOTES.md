@@ -644,6 +644,31 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 New modules across alt-data (11–18), day-trading patterns (19–23), stat-arb (24–28), sentiment-exhaustion (29–31), concepts (32–35), and a capital-manager agent. **Honesty note:** social-media alt-data (Reddit/StockTwits/YouTube/IG/TikTok) and the sentiment-exhaustion modules that depend on it have **no free historical record** to backtest against (Pushshift dead; StockTwits paid; no historical scrape) — those are built as real-time-ready scaffolds with a documented blocker, **not** fabricated backtests. Adding ~25 configs sharply inflates multiple-comparison risk, so W7 re-runs White's Reality Check over the expanded set.
 
+### Finding 51 — Capital Manager Agent, in-sample (module: capital_manager, W6)
+Meta-allocator (confidence × recent-accuracy × diversity, monthly, `.shift(1)`, concentration cap 40% + portfolio drawdown de-risk overlay) over the 8 daily strategies that produce usable return streams (01a/02a/04/03/09). Intraday (cost-killed) and alt-data/social (blocked/null) modules carry no usable historical signal and are excluded as inputs. In-sample 1993–2023:
+
+| Allocator | Total ret | Sharpe | Max DD | Calmar |
+|---|---|---|---|---|
+| **capital_manager (mech)** | 9,706% | **0.62** | −49.4% | **0.32** |
+| equal weight | 7,977% | 0.58 | −56.5% | 0.27 |
+| Kelly | 9,243% | 0.59 | −61.0% | 0.26 |
+| risk parity | 2,198% | 0.45 | −43.6% | 0.24 |
+| 01a-GE (best single) | 21,541% | 0.33 | −57.1% | 0.16 |
+| Combo 1 (02a+01a) | 1,110% | 0.36 | −28.5% | 0.29 |
+
+The capital manager has the highest Sharpe (0.62) and Calmar (0.32) of all allocators — but **honest caveats**: (1) the edge over naive equal-weight is small (0.62 vs 0.58 Sharpe); (2) it carries a **far worse drawdown (−49.4%)** than the simpler 2-instrument Combo 1 (−28.5%), because its 8 sleeves are mostly correlated AAPL/GE/SPY strategies while Combo 1 diversifies across instruments — the drawdown-overlay only partially helped; (3) this is in-sample and selected among allocators, so per S11 it must clear the **W7 multiple-comparison correction** before any "beats 1/N" claim (expected: it won't robustly). Consistent with DeMiguel (2009) — 1/N is hard to beat. `results/capital_manager.json`. Claude-reasoning mode built (`capital_manager.py`, mode="claude", logged CoT) — demo run separately.
+
+### Findings 26/27/28/32 & 44/45/46 — Social alt-data + sentiment-exhaustion (modules 11/12/13/17, 29/30/31): BLOCKED, scaffolds built
+No free historical (2020–2023) record exists for these social sources, so all are real-time-ready **scaffolds** (read `data/news/<source>/{ticker}.parquet` if present, else raise a documented blocker) — **no fabricated backtests**:
+- **F26 module_11 YouTube** — Data API gives a relevance-ranked survivorship snapshot, not a time-faithful archive.
+- **F27 module_12 Reddit** — Pushshift dead post-2023; official API only returns recent items.
+- **F28 module_13 StockTwits** — public API exposes ~30 latest msgs; historical bull/bear is paid.
+- **F32 module_17 IG/TikTok** — no free historical content-search API; captions inside video.
+- **F44 module_29 crowd-capitulation** (contrarian, fade synchronized Reddit+StockTwits+Trends peaks) — 2/3 inputs have no free history.
+- **F45 module_30 influencer-pump** (contrarian, fade influencer mention spikes) — same IG/TikTok block.
+- **F46 module_31 sentiment-divergence** (trade with institutions vs retail) — retail leg no history; institutional leg coarse/paid (13F quarterly+lagged, OI paid).
+Unblock path for all: collect the sentiment forward in real time into the caches; the signal logic (mostly 01a-style spike+sentiment composites, contrarian for WS4) then runs through the engine. Logged in HANDOFF Open Blockers.
+
 ### Finding 34 — Opening Range Breakout (module_19)
 ORB (long on break above the 09:30–09:44 opening range; flat below OR low or EOD; long/flat, `.shift(1)`) on 2020–2023 RTH 1-min bars vs intraday buy & hold:
 
@@ -696,6 +721,9 @@ Prior-day ^TNX/dollar/gold returns predicting next-day SPY (2005–2023). Lagged
 
 ### Finding 33 — Crypto-Stock Correlation (module_18)
 Does BTC lead tech? Contemporaneous BTC-tech correlation ~0.18–0.23, but **lagged correlations are ~0.05 (noise)** — not predictive. Best post-hoc rule (NVDA, lag 2) nets +1,242%/Sharpe 0.87 and nominally beats QQQ buy&hold, but that's an NVDA-strategy-vs-QQQ-benchmark artifact: **NVDA buy&hold returned +10,047% (Sharpe 1.23), so the rule loses to just holding the underlying.** ~1,121 flips, cost-killed on QQQ. 9 lag×ticker tests, no correction. Null. `results/module_18.json`.
+
+### Finding 31 — Short Interest (module_16)
+**Real data obtained** (not blocked): the **FINRA Query API** (`api.finra.org/.../consolidatedShortInterest`) returns real bi-monthly short interest (96 readings/ticker, 2020–2023, 0% missing) — yfinance/FINRA-CDN are useless but the Query API works. 14 single names, signal = days-to-cover vs own expanding median, 4 long/flat variants (no-look-ahead: usable only settlementDate+12d, then shift(1)). Mean Sharpe across 14: buy&hold +0.287; bearish-avoid +0.155/+0.178; contrarian-squeeze **−0.176/−0.185 (harmful)**. **No variant beats buy&hold.** Caveats: bi-monthly = slow (~24 obs/yr); long/flat conflates "bearish" with cash; **no meme names (GME/AMC) cached → weakest squeeze test**; 14×4 comparisons. Null. `results/module_16.json`.
 
 ### Finding 29 — Google Trends Search Interest (module_14)
 **Real data obtained** (not blocked): weekly Trends 2018–2023 for AAPL/GE/TSLA/NVDA (313 pts each; stitched two <5yr chunks since Trends degrades to monthly over 5yr — small seam-scaling caveat). Signal = latest weekly interest vs trailing-8wk mean, both directions, no-look-ahead. **No strategy beats buy&hold on total return for any ticker.** Contrarian (fade rising interest) beat momentum in 3/4 (NVDA contrarian Sharpe 0.81 > buyhold 0.72) — but 1 of 8 cells = snooping/noise; GE inverts the pattern. Null. `results/module_14.json`, `data/news/trends/`.

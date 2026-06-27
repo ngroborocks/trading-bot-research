@@ -1,0 +1,47 @@
+{
+  "capital_manager_mech": {
+    "total_return": 97.0611,
+    "annualised_return": 0.16,
+    "sharpe_ratio": 0.6167,
+    "max_drawdown": -0.494,
+    "calmar_ratio": 0.3239,
+    "avg_exposure": 0.7926406370408425,
+    "window": "1993-01-29..2023-12-29",
+    "n_days": 7786
+  },
+  "equal": {
+    "total_return": 79.7685,
+    "annualised_return": 0.1527,
+    "sharpe_ratio": 0.5781,
+    "max_drawdown": -0.5649,
+    "calmar_ratio": 0.2704
+  },
+  "risk_parity": {
+    "total_return": 21.9799,
+    "annualised_return": 0.1068,
+    "sharpe_ratio": 0.4513,
+    "max_drawdown": -0.4359,
+    "calmar_ratio": 0.245
+  },
+  "kelly": {
+    "total_return": 92.4307,
+    "annualised_return": 0.1582,
+    "sharpe_ratio": 0.5873,
+    "max_drawdown": -0.6097,
+    "calmar_ratio": 0.2594
+  },
+  "01a_GE_solo": {
+    "total_return": 215.4106,
+    "annualised_return": 0.0907,
+    "sharpe_ratio": 0.3289,
+    "max_drawdown": -0.5713,
+    "calmar_ratio": 0.1588
+  },
+  "combo1": {
+    "total_return": 11.0971,
+    "annualised_return": 0.084,
+    "sharpe_ratio": 0.3613,
+    "max_drawdown": -0.285,
+    "calmar_ratio": 0.2948
+  }
+}
