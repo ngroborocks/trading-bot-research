@@ -640,6 +640,23 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Session 13 — Pre-registered capital-manager variants + universe + social pipelines (Findings 53–70)
+
+Designs pre-registered in `paper/preregistration_s13.md` (committed before any OOS). Variants attack F52's overfit modes (performance-chasing, false diversification, selection bias). **In-sample (pre-2024) results below; OOS is a single pre-registered pass (F69/F70).** Sleeve universes: STRAT8 (8 daily strategy sleeves) and ASSET6 (SPY/IWM/TLT/GLD/VNQ/EFA). Baselines in-sample: equal-weight Sharpe 0.58/Calmar 0.27, v1 capital manager 0.62/0.32, Combo 1 0.36/0.29.
+
+### Findings 62–68 — Capital-manager variants, IN-SAMPLE (1993–2023)
+| Variant | Sharpe | Calmar | MaxDD | design |
+|---|---|---|---|---|
+| F62 v2 diverse_assets | 0.40 | 0.31 | **−27.1%** | inverse-vol over 6 asset-class ETFs |
+| F63 v3 consensus_gating | 0.58 | 0.33 | −44.0% | trade instrument only on majority specialist agreement |
+| F64 v4 regime_conditional | 0.52 | 0.24 | −55.3% | SPY-200MA+VIX regime → momentum/defensive weight maps |
+| F65 v5 drawdown_overlay | 0.40–0.57 | 0.22–0.37 | −38 to −51% | cut sleeve in DD>X, X∈{5,10,15,20}%; best X=20% |
+| F66 v6 vol_target | **0.60** | **0.46** | −27.5% | scale equal-weight base to 15% vol (de-risk only) |
+| F67 v7 min_variance | 0.42 | 0.26 | −33.9% | long-only Markowitz GMV, 252d Ledoit-Wolf cov |
+| F68 v8 narrative_aware | — | — | — | **SCAFFOLD: no historical social data → not backtestable** |
+
+In-sample standouts: **v6 vol-target (Calmar 0.46, best) and v2 diverse-assets (lowest DD −27.1%)** materially beat equal-weight on risk-adjusted metrics — but both are drawdown-control mechanisms, and the pre-registered prior expects the no-crisis 2024+ hold-out cannot reward them. v6/v2 must still clear the single OOS pass + White's Reality Check (F69/F70) before any claim. `results/capital_manager_variants_insample.json`.
+
 ## Session 12 — Expansion (modules 11–35 + capital manager; Findings 26–52)
 
 New modules across alt-data (11–18), day-trading patterns (19–23), stat-arb (24–28), sentiment-exhaustion (29–31), concepts (32–35), and a capital-manager agent. **Honesty note:** social-media alt-data (Reddit/StockTwits/YouTube/IG/TikTok) and the sentiment-exhaustion modules that depend on it have **no free historical record** to backtest against (Pushshift dead; StockTwits paid; no historical scrape) — those are built as real-time-ready scaffolds with a documented blocker, **not** fabricated backtests. Adding ~25 configs sharply inflates multiple-comparison risk, so W7 re-runs White's Reality Check over the expanded set.

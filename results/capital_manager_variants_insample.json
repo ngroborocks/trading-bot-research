@@ -1,0 +1,113 @@
+{
+  "v2_diverse_assets": {
+    "total_return": 3.7511,
+    "annualised_return": 0.0851,
+    "sharpe_ratio": 0.4043,
+    "max_drawdown": -0.2708,
+    "calmar_ratio": 0.3141,
+    "n_days": 4811,
+    "start": "2004-11-18",
+    "end": "2023-12-29"
+  },
+  "v3_consensus_gating": {
+    "total_return": 65.3356,
+    "annualised_return": 0.1454,
+    "sharpe_ratio": 0.582,
+    "max_drawdown": -0.4396,
+    "calmar_ratio": 0.3308,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v4_regime_conditional": {
+    "total_return": 46.035,
+    "annualised_return": 0.1327,
+    "sharpe_ratio": 0.5152,
+    "max_drawdown": -0.5528,
+    "calmar_ratio": 0.2401,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v5_drawdown_overlay_05": {
+    "total_return": 20.8113,
+    "annualised_return": 0.1049,
+    "sharpe_ratio": 0.3967,
+    "max_drawdown": -0.4495,
+    "calmar_ratio": 0.2334,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v5_drawdown_overlay_10": {
+    "total_return": 26.1307,
+    "annualised_return": 0.1127,
+    "sharpe_ratio": 0.4295,
+    "max_drawdown": -0.5094,
+    "calmar_ratio": 0.2213,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v5_drawdown_overlay_15": {
+    "total_return": 44.9477,
+    "annualised_return": 0.1319,
+    "sharpe_ratio": 0.5251,
+    "max_drawdown": -0.5217,
+    "calmar_ratio": 0.2528,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v5_drawdown_overlay_20": {
+    "total_return": 54.1525,
+    "annualised_return": 0.1386,
+    "sharpe_ratio": 0.5653,
+    "max_drawdown": -0.3785,
+    "calmar_ratio": 0.3661,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v6_vol_target": {
+    "total_return": 38.0543,
+    "annualised_return": 0.1259,
+    "sharpe_ratio": 0.6029,
+    "max_drawdown": -0.2746,
+    "calmar_ratio": 0.4586,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "v7_min_variance": {
+    "total_return": 13.2714,
+    "annualised_return": 0.0898,
+    "sharpe_ratio": 0.4212,
+    "max_drawdown": -0.3394,
+    "calmar_ratio": 0.2648,
+    "n_days": 7786,
+    "start": "1993-01-29",
+    "end": "2023-12-29"
+  },
+  "equal_weight": {
+    "total_return": 79.7685,
+    "annualised_return": 0.1527,
+    "sharpe_ratio": 0.5781,
+    "max_drawdown": -0.5649,
+    "calmar_ratio": 0.2704
+  },
+  "v1_capital_manager": {
+    "total_return": 97.0611,
+    "annualised_return": 0.16,
+    "sharpe_ratio": 0.6167,
+    "max_drawdown": -0.494,
+    "calmar_ratio": 0.3239
+  },
+  "combo1": {
+    "total_return": 11.0971,
+    "annualised_return": 0.084,
+    "sharpe_ratio": 0.3613,
+    "max_drawdown": -0.285,
+    "calmar_ratio": 0.2948
+  }
+}
