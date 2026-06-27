@@ -1,0 +1,255 @@
+{
+  "module": "module_32_calendar",
+  "method": "Calendar/seasonality effects on SPY daily close-to-close returns (1993-2023, hold-out stripped). Each effect: in-group vs out-group mean return with a Welch two-sample t-test (scipy.stats.ttest_ind, equal_var=False). Effects: day-of-week, month-of-year (+ January effect + sell-in-May), turn-of-month (last trading day + first 3 of next), and scheduled-FOMC announcement & pre-FOMC drift (2000-2023). A long/flat turn-of-month strategy is then backtested via BacktestEngine(100000, 0.001, 0.0005), warmup 30, vs SPY buy&hold on the same engine/window.",
+  "params": {
+    "initial_capital": 100000.0,
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "warmup": 30,
+    "capital_fraction": 0.95,
+    "tom_lead_days": 3,
+    "ttest": "scipy.stats.ttest_ind (Welch, equal_var=False), two-sided"
+  },
+  "data_span": {
+    "start": "1993-01-29",
+    "end": "2023-12-29",
+    "n_trading_days": 7786,
+    "n_return_days": 7785
+  },
+  "effects": {
+    "day_of_week": {
+      "Monday": {
+        "n_in": 1462,
+        "n_out": 6323,
+        "mean_in": 0.0004656645880174868,
+        "mean_out": 0.0004453414711248868,
+        "mean_diff": 2.0323116892600026e-05,
+        "t_stat": 0.0546969558519944,
+        "p_value": 0.9563853138327214
+      },
+      "Tuesday": {
+        "n_in": 1597,
+        "n_out": 6188,
+        "mean_in": 0.0007492320715574008,
+        "mean_out": 0.0003717149533495566,
+        "mean_diff": 0.0003775171182078442,
+        "t_stat": 1.1331082098740837,
+        "p_value": 0.25727874091886455
+      },
+      "Wednesday": {
+        "n_in": 1598,
+        "n_out": 6187,
+        "mean_in": 0.0005031406879107589,
+        "mean_out": 0.0004352152788625881,
+        "mean_diff": 6.792540904817075e-05,
+        "t_stat": 0.2121805054026864,
+        "p_value": 0.831982800011148
+      },
+      "Thursday": {
+        "n_in": 1569,
+        "n_out": 6216,
+        "mean_in": 0.0001938515469292906,
+        "mean_out": 0.0005136008160347761,
+        "mean_diff": -0.00031974926910548554,
+        "t_stat": -0.9584661910485901,
+        "p_value": 0.33792328998421434
+      },
+      "Friday": {
+        "n_in": 1559,
+        "n_out": 6226,
+        "mean_in": 0.00032790160823094333,
+        "mean_out": 0.00047952090304725095,
+        "mean_diff": -0.00015161929481630762,
+        "t_stat": -0.47478781351860305,
+        "p_value": 0.6349788524490659
+      }
+    },
+    "month_of_year": {
+      "per_month": {
+        "January": {
+          "n_in": 611,
+          "n_out": 7174,
+          "mean_in": 0.0003311116784026256,
+          "mean_out": 0.00045921194788126854,
+          "mean_diff": -0.00012810026947864293,
+          "t_stat": -0.27282022355167596,
+          "p_value": 0.7850680511188299
+        },
+        "February": {
+          "n_in": 594,
+          "n_out": 7191,
+          "mean_in": -4.126643769501637e-05,
+          "mean_out": 0.0004896687544979926,
+          "mean_diff": -0.000530935192193009,
+          "t_stat": -1.1685437569078314,
+          "p_value": 0.24297179487894593
+        },
+        "March": {
+          "n_in": 682,
+          "n_out": 7103,
+          "mean_in": 0.0006501845185347536,
+          "mean_out": 0.0004298563857473635,
+          "mean_diff": 0.00022032813278739007,
+          "t_stat": 0.37063310616736733,
+          "p_value": 0.7110143632350528
+        },
+        "April": {
+          "n_in": 638,
+          "n_out": 7147,
+          "mean_in": 0.0009873641887318105,
+          "mean_out": 0.00040111338984095843,
+          "mean_diff": 0.0005862507988908521,
+          "t_stat": 1.2590595289316873,
+          "p_value": 0.20839024287991226
+        },
+        "May": {
+          "n_in": 655,
+          "n_out": 7130,
+          "mean_in": 0.0003913125698222639,
+          "mean_out": 0.00045447209205759357,
+          "mean_diff": -6.315952223532966e-05,
+          "t_stat": -0.14920376179544736,
+          "p_value": 0.8814291767921475
+        },
+        "June": {
+          "n_in": 663,
+          "n_out": 7122,
+          "mean_in": 0.00012631423815730492,
+          "mean_out": 0.0004792122170325656,
+          "mean_diff": -0.0003528979788752607,
+          "t_stat": -0.8437531286246127,
+          "p_value": 0.39904647593556525
+        },
+        "July": {
+          "n_in": 653,
+          "n_out": 7132,
+          "mean_in": 0.0006923815597862448,
+          "mean_out": 0.0004268887536544878,
+          "mean_diff": 0.0002654928061317569,
+          "t_stat": 0.6416884908346124,
+          "p_value": 0.5212513528184703
+        },
+        "August": {
+          "n_in": 688,
+          "n_out": 7097,
+          "mean_in": -5.1009406505012905e-05,
+          "mean_out": 0.0004976455151866526,
+          "mean_diff": -0.0005486549216916655,
+          "t_stat": -1.2164549751268923,
+          "p_value": 0.2241521550398048
+        },
+        "September": {
+          "n_in": 630,
+          "n_out": 7155,
+          "mean_in": -0.0003261190392897748,
+          "mean_out": 0.0005174214876808922,
+          "mean_diff": -0.000843540526970667,
+          "t_stat": -1.6824898765999747,
+          "p_value": 0.09289658482857431
+        },
+        "October": {
+          "n_in": 682,
+          "n_out": 7103,
+          "mean_in": 0.0008411493902779296,
+          "mean_out": 0.00041152074692871703,
+          "mean_diff": 0.00042962864334921254,
+          "t_stat": 0.7046944373338953,
+          "p_value": 0.4812182402641793
+        },
+        "November": {
+          "n_in": 635,
+          "n_out": 7150,
+          "mean_in": 0.0011972718209074462,
+          "mean_out": 0.00038271722284307643,
+          "mean_diff": 0.0008145545980643697,
+          "t_stat": 1.6126321075914887,
+          "p_value": 0.10724946018912576
+        },
+        "December": {
+          "n_in": 654,
+          "n_out": 7131,
+          "mean_in": 0.0005504148751519885,
+          "mean_out": 0.0004398716058413722,
+          "mean_diff": 0.00011054326931061629,
+          "t_stat": 0.25383337642167003,
+          "p_value": 0.7996883251695585
+        }
+      },
+      "january_effect": {
+        "n_in": 611,
+        "n_out": 7174,
+        "mean_in": 0.0003311116784026256,
+        "mean_out": 0.00045921194788126854,
+        "mean_diff": -0.00012810026947864293,
+        "t_stat": -0.27282022355167596,
+        "p_value": 0.7850680511188299
+      },
+      "sell_in_may": {
+        "n_in": 3971,
+        "n_out": 3814,
+        "mean_in": 0.00028337840579547587,
+        "mean_out": 0.0006217619560016755,
+        "mean_diff": -0.0003383835502061996,
+        "t_stat": -1.2618060892622345,
+        "p_value": 0.20705652322919027,
+        "note": "IN = May-Oct (weak half), OUT = Nov-Apr (strong half); a NEGATIVE mean_diff is consistent with the 'sell in May' saying."
+      }
+    },
+    "turn_of_month": {
+      "n_in": 1484,
+      "n_out": 6301,
+      "mean_in": 0.0008087051246844469,
+      "mean_out": 0.00036447823275234187,
+      "mean_diff": 0.000444226891932105,
+      "t_stat": 1.3303977412749461,
+      "p_value": 0.18351961510614187
+    },
+    "fomc": {
+      "n_fomc_dates_total": 191,
+      "n_fomc_dates_matched": 191,
+      "span_start": "2000-01-03",
+      "span_end": "2023-12-29",
+      "announcement_day": {
+        "n_in": 191,
+        "n_out": 5846,
+        "mean_in": 0.002733883228405964,
+        "mean_out": 0.0002654199795586712,
+        "mean_diff": 0.002468463248847293,
+        "t_stat": 2.747426961355418,
+        "p_value": 0.006547229610532251
+      },
+      "pre_fomc_day": {
+        "n_in": 191,
+        "n_out": 5846,
+        "mean_in": 0.0010073733232701218,
+        "mean_out": 0.00032182835996937014,
+        "mean_diff": 0.0006855449633007516,
+        "t_stat": 0.6689246580412822,
+        "p_value": 0.5043159821314764
+      }
+    }
+  },
+  "strategy_vs_buyhold": {
+    "turn_of_month": {
+      "total_return": 0.4421,
+      "annualised_return": 0.0119,
+      "sharpe_ratio": -0.2997,
+      "max_drawdown": -0.3315,
+      "calmar_ratio": 0.036,
+      "win_rate": 0.4959,
+      "num_trades": 741,
+      "final_equity": 144205.13
+    },
+    "spy_buy_hold": {
+      "total_return": 17.1937,
+      "annualised_return": 0.0984,
+      "sharpe_ratio": 0.3825,
+      "max_drawdown": -0.5495,
+      "calmar_ratio": 0.1792,
+      "win_rate": null,
+      "num_trades": 1,
+      "final_equity": 1819372.22
+    }
+  },
+  "caveats": "Calendar anomalies are among the most data-mined results in finance. Many were discovered in-sample and decayed or vanished out-of-sample after publication (Sullivan-Timmermann-White 2001; McLean-Pontiff 2016). P-values here are UNADJUSTED for the many effects examined (5 weekdays + 12 months + composites + 2 FOMC windows + TOM), so the smallest p-values overstate significance. In-sample significance is a weak prior, not evidence of a tradeable edge; the turn-of-month strategy is also flat ~80% of the time, so it carries far less market risk than buy&hold and should be judged on Sharpe/Calmar, not total return."
+}

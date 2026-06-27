@@ -1,0 +1,209 @@
+{
+  "module": "module_14_trends",
+  "description": "Google Trends search-interest signal (momentum vs contrarian).",
+  "params": {
+    "tickers": {
+      "AAPL": "Apple stock",
+      "GE": "GE stock",
+      "TSLA": "Tesla stock",
+      "NVDA": "Nvidia stock"
+    },
+    "start": "2018-01-01",
+    "end": "2023-12-31",
+    "trends_chunks": {
+      "A": [
+        "2018-01-01",
+        "2021-06-30"
+      ],
+      "B": [
+        "2021-01-01",
+        "2023-12-31"
+      ],
+      "overlap": [
+        "2021-01-01",
+        "2021-06-30"
+      ]
+    },
+    "geo": "US",
+    "roll_weeks": 8,
+    "warmup_days": 30,
+    "engine": {
+      "capital": 100000.0,
+      "commission": 0.001,
+      "slippage": 0.0005
+    }
+  },
+  "trends_data_obtained": true,
+  "fetch_errors": {},
+  "results": [
+    {
+      "ticker": "AAPL",
+      "search_term": "Apple stock",
+      "n_price_days": 1509,
+      "n_trends_weeks": 313,
+      "trends_span": [
+        "2018-01-07",
+        "2023-12-31"
+      ],
+      "buy_hold": {
+        "total_return": 1.7174,
+        "annualised_return": 0.1817,
+        "sharpe_ratio": 0.7599,
+        "max_drawdown": -0.3383,
+        "calmar_ratio": 0.537,
+        "win_rate": 0.4986,
+        "num_trades": 1439,
+        "final_equity": 271736.73
+      },
+      "directions": {
+        "momentum": {
+          "total_return": 0.4658,
+          "annualised_return": 0.0659,
+          "sharpe_ratio": 0.2193,
+          "max_drawdown": -0.3531,
+          "calmar_ratio": 0.1868,
+          "win_rate": 0.5019,
+          "num_trades": 521,
+          "final_equity": 146576.9
+        },
+        "contrarian": {
+          "total_return": 0.8852,
+          "annualised_return": 0.1117,
+          "sharpe_ratio": 0.5119,
+          "max_drawdown": -0.2336,
+          "calmar_ratio": 0.4782,
+          "win_rate": 0.4793,
+          "num_trades": 869,
+          "final_equity": 188515.79
+        }
+      }
+    },
+    {
+      "ticker": "GE",
+      "search_term": "GE stock",
+      "n_price_days": 1509,
+      "n_trends_weeks": 313,
+      "trends_span": [
+        "2018-01-07",
+        "2023-12-31"
+      ],
+      "buy_hold": {
+        "total_return": 0.2101,
+        "annualised_return": 0.0324,
+        "sharpe_ratio": 0.1847,
+        "max_drawdown": -0.6877,
+        "calmar_ratio": 0.047,
+        "win_rate": 0.5137,
+        "num_trades": 184,
+        "final_equity": 121005.45
+      },
+      "directions": {
+        "momentum": {
+          "total_return": 0.8111,
+          "annualised_return": 0.1043,
+          "sharpe_ratio": 0.3881,
+          "max_drawdown": -0.298,
+          "calmar_ratio": 0.3499,
+          "win_rate": 0.4936,
+          "num_trades": 546,
+          "final_equity": 181113.29
+        },
+        "contrarian": {
+          "total_return": -0.4276,
+          "annualised_return": -0.089,
+          "sharpe_ratio": -0.2903,
+          "max_drawdown": -0.6798,
+          "calmar_ratio": -0.1309,
+          "win_rate": 0.4059,
+          "num_trades": 102,
+          "final_equity": 57240.64
+        }
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "search_term": "Tesla stock",
+      "n_price_days": 1509,
+      "n_trends_weeks": 313,
+      "trends_span": [
+        "2018-01-07",
+        "2023-12-31"
+      ],
+      "buy_hold": {
+        "total_return": 3.336,
+        "annualised_return": 0.2776,
+        "sharpe_ratio": 0.7608,
+        "max_drawdown": -0.4798,
+        "calmar_ratio": 0.5786,
+        "win_rate": 0.4958,
+        "num_trades": 1318,
+        "final_equity": 433602.76
+      },
+      "directions": {
+        "momentum": {
+          "total_return": 1.0868,
+          "annualised_return": 0.1307,
+          "sharpe_ratio": 0.4191,
+          "max_drawdown": -0.4384,
+          "calmar_ratio": 0.2982,
+          "win_rate": 0.4788,
+          "num_trades": 519,
+          "final_equity": 208676.27
+        },
+        "contrarian": {
+          "total_return": 1.806,
+          "annualised_return": 0.188,
+          "sharpe_ratio": 0.6101,
+          "max_drawdown": -0.38,
+          "calmar_ratio": 0.4949,
+          "win_rate": 0.4947,
+          "num_trades": 753,
+          "final_equity": 280599.01
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "search_term": "Nvidia stock",
+      "n_price_days": 1509,
+      "n_trends_weeks": 313,
+      "trends_span": [
+        "2018-01-07",
+        "2023-12-31"
+      ],
+      "buy_hold": {
+        "total_return": 2.7345,
+        "annualised_return": 0.2461,
+        "sharpe_ratio": 0.7249,
+        "max_drawdown": -0.5118,
+        "calmar_ratio": 0.4809,
+        "win_rate": 0.4942,
+        "num_trades": 1294,
+        "final_equity": 373453.63
+      },
+      "directions": {
+        "momentum": {
+          "total_return": -0.0683,
+          "annualised_return": -0.0118,
+          "sharpe_ratio": 0.0184,
+          "max_drawdown": -0.5721,
+          "calmar_ratio": -0.0205,
+          "win_rate": 0.4541,
+          "num_trades": 230,
+          "final_equity": 93166.09
+        },
+        "contrarian": {
+          "total_return": 2.2198,
+          "annualised_return": 0.2156,
+          "sharpe_ratio": 0.8068,
+          "max_drawdown": -0.231,
+          "calmar_ratio": 0.9334,
+          "win_rate": 0.4736,
+          "num_trades": 911,
+          "final_equity": 321975.33
+        }
+      }
+    }
+  ],
+  "caveats": "pytrends is an unofficial, rate-limited (HTTP 429) scrape of Google Trends; the 0-100 index is relative, and weekly chunks are stitched via overlap-rescaling (small seam error). Weekly Trends is lagged one full week past week-close before being forward-filled onto daily prices, so the signal uses only fully-observed weeks (no look-ahead). Small multiple-comparison surface (tickers x 2 directions); treat positive results cautiously. Trends history starts 2018; 2024+ hold-out untouched."
+}
