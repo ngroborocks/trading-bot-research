@@ -1,0 +1,89 @@
+{
+  "AAPL": {
+    "buyhold": {
+      "total_return": 1.5798,
+      "annualised_return": 0.2682,
+      "sharpe_ratio": 0.7767,
+      "max_drawdown": -0.3361,
+      "calmar_ratio": 0.798,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "gap_go": {
+      "total_return": -0.2079,
+      "annualised_return": -0.0568,
+      "sharpe_ratio": -2.1842,
+      "max_drawdown": -0.2431,
+      "calmar_ratio": -0.2335,
+      "win_rate": 0.16,
+      "num_trades": 176
+    },
+    "gap_fill": {
+      "total_return": -0.3223,
+      "annualised_return": -0.0929,
+      "sharpe_ratio": -3.1102,
+      "max_drawdown": -0.3262,
+      "calmar_ratio": -0.2849,
+      "win_rate": 0.1347,
+      "num_trades": 350
+    }
+  },
+  "GE": {
+    "buyhold": {
+      "total_return": 0.7967,
+      "annualised_return": 0.159,
+      "sharpe_ratio": 0.4652,
+      "max_drawdown": -0.5649,
+      "calmar_ratio": 0.2814,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "gap_go": {
+      "total_return": -0.1816,
+      "annualised_return": -0.0492,
+      "sharpe_ratio": -1.4244,
+      "max_drawdown": -0.2667,
+      "calmar_ratio": -0.1846,
+      "win_rate": 0.1915,
+      "num_trades": 236
+    },
+    "gap_fill": {
+      "total_return": -0.5145,
+      "annualised_return": -0.1664,
+      "sharpe_ratio": -3.3503,
+      "max_drawdown": -0.5215,
+      "calmar_ratio": -0.319,
+      "win_rate": 0.153,
+      "num_trades": 550
+    }
+  },
+  "SPY": {
+    "buyhold": {
+      "total_return": 0.5326,
+      "annualised_return": 0.113,
+      "sharpe_ratio": 0.4216,
+      "max_drawdown": -0.3345,
+      "calmar_ratio": 0.3378,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "gap_go": {
+      "total_return": 0.0362,
+      "annualised_return": 0.009,
+      "sharpe_ratio": -1.2784,
+      "max_drawdown": -0.0467,
+      "calmar_ratio": 0.1917,
+      "win_rate": 0.4,
+      "num_trades": 26
+    },
+    "gap_fill": {
+      "total_return": -0.1327,
+      "annualised_return": -0.0351,
+      "sharpe_ratio": -3.3631,
+      "max_drawdown": -0.1439,
+      "calmar_ratio": -0.2435,
+      "win_rate": 0.1068,
+      "num_trades": 104
+    }
+  }
+}
