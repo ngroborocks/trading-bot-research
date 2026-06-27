@@ -1,0 +1,55 @@
+# Research Notes Index — Findings F01–F70
+
+Table of contents for `RESEARCH_NOTES.md`. The recurring thesis across all of it:
+**marketed sources of edge do not beat simple baselines; transaction costs dominate
+high-frequency signals; naive 1/N diversification is hard to beat.**
+
+## Core signal modules (Phase 1, daily)
+- **F01** — EDGAR keyword signal nearly dead on AAPL
+- **F02** — FinBERT + ML train/test idea
+- **F03** — EDGAR signal validates on GE, cuts max drawdown ~28% (the one real edge)
+- **F04** — news data coverage complete
+- **F07** — module_01b FinBERT architecture
+- **F08** — FinBERT underperforms keywords on EDGAR
+- **F09** (+update) — trained transformers don't beat keywords; **freq-spike detector is the real signal**; 01c-iii Claude reasoning
+- **F10** — module_02: time-series momentum (02a) beats buy&hold on SPY; mean-reversion/ADX disappoint
+- **F11/F11b** — multi-source news ≈ buy&hold (AAPL, GE); more sources don't help
+- **F12/F12b** — TF-IDF+LogReg best classifier (macro-F1 0.35) yet trades like keywords (leaked identity tokens)
+
+## Intraday (Phase 2) — the transaction-cost wall
+- **F13/F13b** — intraday unblocked; **transaction-cost frequency wall**
+- **F16** — true intraday news: better timestamps make it worse
+- **F34–F38** — ORB, VWAP-reclaim, gap, bull-flag, failed-breakout (S12): all die to costs
+- **F53–F59** — cup&handle, inside/outside bar, HOD/LOD, liquidity sweep, power hour, three-bar, round-number (S13): cost-sensitivity 0bps vs 15bps
+
+## Portfolio + agents (Phase 3)
+- **F17** (+update) — Claude agent layer: built; agents add no alpha
+- **F18** — instrument-routed diversification (Combo 1) beats every standalone in-sample
+- **F19/F19b** — **out-of-sample (2024-26): signals generalize but a bull regime rewards buy&hold** (paper headline); bear sub-periods
+- **F51/F52** — capital manager: in-sample beats 1/N, **fails out-of-sample**
+- **F62–F68** — 7 pre-registered variants (diverse-assets, consensus, regime, drawdown-overlay, vol-target, min-variance, narrative-aware) in-sample
+- **F69/F70** — variants OOS + White's Reality Check: **no variant beats 1/N OOS** (RC p=0.92)
+
+## Rigor / robustness (Sessions 10–11)
+- **F20** — external adversarial review (41 issues)
+- **F21** — 01a frequency-vs-sentiment ablation (frequency carries the edge)
+- **F22** — cost-sensitivity (rankings stable 0–20bps)
+- **F23/F23b** — White's Reality Check: no config beats B&H on mean return; Combo 1 not snooping-robust
+- **F24** — pre-registered credit-event universe: drawdown reduction generalizes 7/8 names
+- **F25** — random-signal Monte-Carlo control: 01a timing non-random
+
+## Alternative data (Session 12)
+- **F29** Google Trends · **F30** Form-4 insider · **F31** short interest · **F33** crypto correlation — all null (real data)
+- **F26/F27/F28/F32** YouTube/Reddit/StockTwits/IG-TikTok — BLOCKED (no free history), scaffolds
+- **F39–F43** stat-arb: pairs, ETF-arb, sector-rotation, Johansen basket, lead-lag — null (sector rotation window-fragile)
+- **F44/F45/F46** sentiment-exhaustion — BLOCKED, scaffolds
+- **F47–F50** calendar, VIX-regime, cross-asset, put/call — null/negative
+
+## Qualitative social media (Session 13, forward-only)
+- **F60** module_43 narrative-aware signal — Claude reads crowd thesis; scaffold (forward accumulation)
+- **F61** module_44 sentiment-exhaustion v2 — cross-platform euphoria fade; scaffold
+
+## Infrastructure notes
+- **F05** Windows console encoding (Unicode→ASCII) · **F06** multi-stock universe requirements · **F14** press releases: no free separable source · **F15** 4-source news confirms "more sources don't help"
+
+See `paper/full_paper.md` (main manuscript), `paper/supplements/` (per-session), `paper/preregistration_s13.md`.
