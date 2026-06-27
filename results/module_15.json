@@ -24,27 +24,27 @@
       "note": "5 purchases exist but none form a cluster (>= 2 distinct insiders within 30d). No tradable signal."
     },
     "GE": {
-      "n_transactions": 341,
-      "n_open_market_purchases": 24,
-      "n_distinct_purchasing_insiders": 10,
-      "n_purchases_in_clusters": 15,
+      "n_transactions": 663,
+      "n_open_market_purchases": 71,
+      "n_distinct_purchasing_insiders": 22,
+      "n_purchases_in_clusters": 47,
       "status": "backtested",
-      "n_cluster_windows": 9,
-      "n_long_trading_days": 76,
+      "n_cluster_windows": 25,
+      "n_long_trading_days": 256,
       "data_span": {
         "start": "2015-01-02",
         "end": "2023-12-29",
         "n_rows": 2264
       },
       "strategy": {
-        "total_return": -0.0787,
-        "annualised_return": -0.0091,
-        "sharpe_ratio": -1.4079,
-        "max_drawdown": -0.1068,
-        "calmar_ratio": -0.0851,
-        "win_rate": 0.2,
-        "num_trades": 6,
-        "final_equity": 92127.78
+        "total_return": -0.137,
+        "annualised_return": -0.0163,
+        "sharpe_ratio": -0.9227,
+        "max_drawdown": -0.2038,
+        "calmar_ratio": -0.0798,
+        "win_rate": 0.4211,
+        "num_trades": 20,
+        "final_equity": 86299.99
       },
       "buyhold": {
         "total_return": -0.0238,
@@ -55,6 +55,40 @@
         "win_rate": null,
         "num_trades": 1,
         "final_equity": 97624.52
+      }
+    },
+    "F": {
+      "n_transactions": 913,
+      "n_open_market_purchases": 26,
+      "n_distinct_purchasing_insiders": 6,
+      "n_purchases_in_clusters": 3,
+      "status": "backtested",
+      "n_cluster_windows": 3,
+      "n_long_trading_days": 60,
+      "data_span": {
+        "start": "2015-01-02",
+        "end": "2023-12-29",
+        "n_rows": 2264
+      },
+      "strategy": {
+        "total_return": 0.0014,
+        "annualised_return": 0.0002,
+        "sharpe_ratio": -0.6038,
+        "max_drawdown": -0.1918,
+        "calmar_ratio": 0.0008,
+        "win_rate": 0.6,
+        "num_trades": 6,
+        "final_equity": 100144.34
+      },
+      "buyhold": {
+        "total_return": 0.1721,
+        "annualised_return": 0.0178,
+        "sharpe_ratio": 0.1156,
+        "max_drawdown": -0.6726,
+        "calmar_ratio": 0.0265,
+        "win_rate": 0.0,
+        "num_trades": 2,
+        "final_equity": 117209.52
       }
     }
   },

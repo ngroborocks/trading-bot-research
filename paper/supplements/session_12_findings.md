@@ -41,7 +41,7 @@ All backtests use the locked `BacktestEngine` (100k, 0.1% commission, 0.05% slip
 | 27 | Cointegrated basket (Johansen) | ⚪ null | none cointegrated; −7 to −15% |
 | 28 | Lead-lag | ⚪ null | tiny lag-1 reversal noise; −94%+ after costs |
 | 14 | Google Trends | ⚪ null | no strategy beats B&H; NVDA-contrarian = 1/8 noise |
-| 15 | Form-4 insider | ⚪ null | AAPL 0 clusters; GE −7.9% « B&H |
+| 15 | Form-4 insider | ⚪ null | AAPL 0 clusters; GE −13.7% & Ford +0.1% « B&H |
 | 16 | Short interest | ⚪ null | no variant beats B&H; contrarian harmful |
 | 18 | Crypto correlation | ⚪ null | BTC lead ≈ 0.05 (noise); loses to holding NVDA |
 | 32 | Calendar effects | ⚪ null | only FOMC-day sig (unadjusted); TOM « B&H |
