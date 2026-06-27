@@ -1,0 +1,62 @@
+{
+  "AAPL": {
+    "buyhold": {
+      "total_return": 1.5798,
+      "annualised_return": 0.2682,
+      "sharpe_ratio": 0.7767,
+      "max_drawdown": -0.3361,
+      "calmar_ratio": 0.798,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "19": {
+      "total_return": -0.7579,
+      "annualised_return": -0.2992,
+      "sharpe_ratio": -1.7445,
+      "max_drawdown": -0.7976,
+      "calmar_ratio": -0.3752,
+      "win_rate": 0.3553,
+      "num_trades": 1490
+    }
+  },
+  "GE": {
+    "buyhold": {
+      "total_return": 0.7967,
+      "annualised_return": 0.159,
+      "sharpe_ratio": 0.4652,
+      "max_drawdown": -0.5649,
+      "calmar_ratio": 0.2814,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "19": {
+      "total_return": -0.6902,
+      "annualised_return": -0.2556,
+      "sharpe_ratio": -1.4356,
+      "max_drawdown": -0.7868,
+      "calmar_ratio": -0.3248,
+      "win_rate": 0.3565,
+      "num_trades": 1308
+    }
+  },
+  "SPY": {
+    "buyhold": {
+      "total_return": 0.5326,
+      "annualised_return": 0.113,
+      "sharpe_ratio": 0.4216,
+      "max_drawdown": -0.3345,
+      "calmar_ratio": 0.3378,
+      "win_rate": NaN,
+      "num_trades": 1
+    },
+    "19": {
+      "total_return": -0.9378,
+      "annualised_return": -0.5016,
+      "sharpe_ratio": -4.5931,
+      "max_drawdown": -0.9379,
+      "calmar_ratio": -0.5349,
+      "win_rate": 0.2826,
+      "num_trades": 2011
+    }
+  }
+}

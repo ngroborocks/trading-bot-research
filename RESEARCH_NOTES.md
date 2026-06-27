@@ -640,6 +640,23 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Session 12 — Expansion (modules 11–35 + capital manager; Findings 26–52)
+
+New modules across alt-data (11–18), day-trading patterns (19–23), stat-arb (24–28), sentiment-exhaustion (29–31), concepts (32–35), and a capital-manager agent. **Honesty note:** social-media alt-data (Reddit/StockTwits/YouTube/IG/TikTok) and the sentiment-exhaustion modules that depend on it have **no free historical record** to backtest against (Pushshift dead; StockTwits paid; no historical scrape) — those are built as real-time-ready scaffolds with a documented blocker, **not** fabricated backtests. Adding ~25 configs sharply inflates multiple-comparison risk, so W7 re-runs White's Reality Check over the expanded set.
+
+### Finding 34 — Opening Range Breakout (module_19)
+ORB (long on break above the 09:30–09:44 opening range; flat below OR low or EOD; long/flat, `.shift(1)`) on 2020–2023 RTH 1-min bars vs intraday buy & hold:
+
+| Ticker | ORB ret / Sharpe / Calmar / trades | buy&hold ret / Sharpe |
+|---|---|---|
+| AAPL | −75.8% / −1.74 / −0.38 / 1490 | +158.0% / 0.78 |
+| GE | −69.0% / −1.44 / −0.32 / 1308 | +79.7% / 0.47 |
+| SPY | −93.8% / −4.59 / −0.53 / 2011 | +53.3% / 0.42 |
+
+Loses outright on all three; ~1,300–2,000 trades put it firmly on the wrong side of the 0.15%/fill cost-frequency wall (Findings 13b/16/22). Win rates 28–36% — turnover, not direction, is the killer. Clean negative. `results/module_19.json`.
+
+---
+
 ## Finding 24 — Pre-Registered Credit-Event Universe (Session 11, W1.3; answers F20 review)
 
 Was GE's −85.5%→−57.1% drawdown reduction cherry-picked? `modules/universe_builder.py` pre-registers a 22-ticker universe by **sector membership** in credit-event-prone sectors (financials/industrials/energy/transportation/retail) — outcome-blind, deliberately mixing names that blew up (GE, AIG, AAL, CCL) with names that didn't (JPM, CAT, SLB). Ran module_01a + buy & hold on the 8 with EDGAR+price cached (C, BAC, WFC, GE, F, AAL, DAL, CCL; 14 skipped — fetches incomplete, energy/retail unsampled). `results/credit_event_universe.json`.
