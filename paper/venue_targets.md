@@ -8,6 +8,11 @@ a **methodological contribution** (one-engine fair comparison; a transaction-cos
 "frequency wall"; 1/N equal-weight robustness that generalizes out-of-sample) and a
 process contribution (an **LLM-adversarial-review** loop).
 
+> **Update (Session 16):** the project has since grown to 80 findings with added rigor
+> (pre-registration before OOS, multiple-comparison correction) and a live Alpaca *paper*
+> deployment of the champion stack — all reinforcing the negative result. The venue assessment
+> below is unchanged; these extensions (in `paper/supplements/`) only strengthen the pitch.
+
 This document assesses realistic venues honestly. Verification status is marked per
 fact: **[verified-web]** = confirmed via a 2026 web lookup during compilation;
 **[approximate]** = typical timing/requirement from prior cycles, not confirmed for

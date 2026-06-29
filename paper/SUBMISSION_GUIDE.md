@@ -4,6 +4,13 @@ The compiled artifacts live in `paper/latex/` (`arxiv_submission.zip` bundles th
 sources + figures). Full venue analysis with verified deadlines: `paper/venue_targets.md`.
 Cover letter: `paper/arxiv_cover_letter.md`.
 
+> **Status update (Session 16).** The venue analysis below still holds. Since the manuscript was
+> drafted, the project grew to **80 findings (F01–F80)** with stronger rigor — *pre-registration*
+> (designs committed before OOS), multiple-comparison correction, and a **live Alpaca paper**
+> deployment of the champion stack — all reinforcing the same negative result. These strengthen the
+> submission (rigor + a working artifact); they live in `paper/supplements/` and do not change the
+> manuscript's conclusions. Submit the manuscript as-is and cite the supplements for the extensions.
+
 ## Recommended sequence (from `venue_targets.md`)
 
 1. **SSRN preprint — do this first.** Free, no endorser, no affiliation gate, indifferent
