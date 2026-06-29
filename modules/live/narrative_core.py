@@ -101,7 +101,8 @@ def _cache_path(ticker: str, date: str) -> Path:
 
 
 def analyze_narrative(ticker: str, texts: list[str], date: str | None = None,
-                      refresh: bool = False) -> dict:
+                      refresh: bool = False, model: str = MODEL,
+                      bulk_prescore: bool = False) -> dict:
     """Score the crowd narrative for one ticker on one date.
 
     Parameters
@@ -112,6 +113,10 @@ def analyze_narrative(ticker: str, texts: list[str], date: str | None = None,
     date   : str        "YYYY-MM-DD"; defaults to today (UTC). Used only for caching
                         and provenance, not sent as a fact to the model.
     refresh: bool       re-score and overwrite the cache even if it exists.
+    model  : str        reasoning model for the synthesis (default claude-sonnet-4-6).
+    bulk_prescore: bool tiered first pass (W3) — score each text cheaply on the LOCAL
+                        model and feed those scores to Claude as a prior. Claude still
+                        does the final synthesis. Default False = unchanged behavior.
 
     Returns a dict matching _SCHEMA plus provenance fields:
         {dominant_narrative, sentiment, conviction, euphoria_flag,
@@ -141,16 +146,31 @@ def analyze_narrative(ticker: str, texts: list[str], date: str | None = None,
 
     # Number the texts so notable_claims can reference them; cap to keep the
     # request bounded. We do not trim individual texts beyond a generous cap.
-    numbered = "\n\n".join(f"[{i}] {t.strip()}" for i, t in enumerate(texts) if t and t.strip())
+    valid_texts = [t.strip() for t in texts if t and t.strip()]
+    numbered = "\n\n".join(f"[{i}] {t}" for i, t in enumerate(valid_texts))
+
+    prescore_block = ""
+    if bulk_prescore:
+        # Tiered first pass: cheap LOCAL per-text sentiment, fed to Claude as a prior (W3).
+        from modules.llm.tiered import bulk_score
+        import statistics
+        vals = [round(float(s["sentiment"]), 2) for s in bulk_score(valid_texts, ticker=ticker, kind="Crowd text")]
+        mean = round(statistics.fmean(vals), 3) if vals else 0.0
+        prescore_block = (
+            f"\n\n=== BULK LOCAL PRE-SCORES (cheap first pass; per-text sentiment -1..1) ===\n"
+            f"per-text: {vals}\nmean: {mean}\n"
+            f"(These are a fast local prior. Use them as a sanity check; your own read overrides.)"
+        )
+
     user = (
         f"Ticker: {ticker}\n"
-        f"Below are {sum(1 for t in texts if t and t.strip())} crowd texts collected about "
+        f"Below are {len(valid_texts)} crowd texts collected about "
         f"this ticker. Read them and report the prevailing narrative as JSON.\n\n"
-        f"=== CROWD TEXTS ===\n{numbered}"
+        f"=== CROWD TEXTS ===\n{numbered}{prescore_block}"
     )
 
     response = client.messages.create(
-        model=MODEL,
+        model=model,
         max_tokens=4096,
         system=_SYSTEM,
         thinking={"type": "adaptive"},
@@ -164,8 +184,9 @@ def analyze_narrative(ticker: str, texts: list[str], date: str | None = None,
     result.update({
         "_ticker": ticker,
         "_date": date,
-        "_n_texts": sum(1 for t in texts if t and t.strip()),
-        "_model": MODEL,
+        "_n_texts": len(valid_texts),
+        "_model": model,
+        "_bulk_prescore": bulk_prescore,
     })
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)

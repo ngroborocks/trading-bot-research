@@ -1,0 +1,69 @@
+{
+  "local:llama3.1:8b": {
+    "directional_accuracy": 0.4798,
+    "valid_json_rate": 1.0,
+    "neutral_rate": 0.2727,
+    "median_tokens_per_s": 80.5,
+    "median_latency_s": 0.655,
+    "avg_input_tokens": 200.6,
+    "avg_output_tokens": 34.2,
+    "cost_usd_per_1000_docs": 0.0,
+    "elapsed_s": 140.2
+  },
+  "local:qwen3:8b": {
+    "directional_accuracy": 0.5101,
+    "valid_json_rate": 1.0,
+    "neutral_rate": 0.7374,
+    "median_tokens_per_s": 78.0,
+    "median_latency_s": 27.087,
+    "avg_input_tokens": 567.1,
+    "avg_output_tokens": 36.3,
+    "cost_usd_per_1000_docs": 0.0,
+    "elapsed_s": 3633.0
+  },
+  "local:hermes3:8b": {
+    "directional_accuracy": 0.4798,
+    "valid_json_rate": 1.0,
+    "neutral_rate": 0.2677,
+    "median_tokens_per_s": 81.7,
+    "median_latency_s": 0.903,
+    "avg_input_tokens": 199.6,
+    "avg_output_tokens": 56.0,
+    "cost_usd_per_1000_docs": 0.0,
+    "elapsed_s": 199.6
+  },
+  "local:gemma2:9b": {
+    "directional_accuracy": 0.4646,
+    "valid_json_rate": 1.0,
+    "neutral_rate": 0.5758,
+    "median_tokens_per_s": 57.9,
+    "median_latency_s": 1.037,
+    "avg_input_tokens": 208.3,
+    "avg_output_tokens": 43.2,
+    "cost_usd_per_1000_docs": 0.0,
+    "elapsed_s": 242.4
+  },
+  "claude:claude-sonnet-4-6": {
+    "directional_accuracy": 0.4596,
+    "valid_json_rate": 1.0,
+    "neutral_rate": 0.5758,
+    "median_tokens_per_s": 39.5,
+    "median_latency_s": 2.458,
+    "avg_input_tokens": 969.1,
+    "avg_output_tokens": 96.6,
+    "cost_usd_per_1000_docs": 4.3562,
+    "elapsed_s": 107.7
+  },
+  "gemini-flash (PRICING ONLY, not run)": {
+    "directional_accuracy": null,
+    "valid_json_rate": null,
+    "cost_usd_per_1000_docs": 0.1017,
+    "note": "GOOGLE_API_KEY absent from .env; projected from Claude token counts at list price."
+  },
+  "_agreement_with_claude": {
+    "local:llama3.1:8b": 0.4646,
+    "local:qwen3:8b": 0.7727,
+    "local:hermes3:8b": 0.5152,
+    "local:gemma2:9b": 0.7374
+  }
+}
