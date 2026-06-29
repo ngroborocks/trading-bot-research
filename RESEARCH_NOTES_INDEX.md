@@ -1,4 +1,4 @@
-# Research Notes Index — Findings F01–F70
+# Research Notes Index — Findings F01–F72
 
 Table of contents for `RESEARCH_NOTES.md`. The recurring thesis across all of it:
 **marketed sources of edge do not beat simple baselines; transaction costs dominate
@@ -44,6 +44,10 @@ high-frequency signals; naive 1/N diversification is hard to beat.**
 - **F39–F43** stat-arb: pairs, ETF-arb, sector-rotation, Johansen basket, lead-lag — null (sector rotation window-fragile)
 - **F44/F45/F46** sentiment-exhaustion — BLOCKED, scaffolds
 - **F47–F50** calendar, VIX-regime, cross-asset, put/call — null/negative
+
+## Best-of-category + champion stack + live deployment (Session 14)
+- **F71** — best-of-category audit (160 rows, 0 validated-edge): champion = buy-and-hold for all 9 categories; 01a/02a retained only as defensive sleeves
+- **F72** — champion stack v9 OOS (pre-registered single pass): lowest drawdown (−18.3%) but does NOT beat 1/N (White's RC p=0.973); NO WIN. Live deployment on Alpaca paper validated. See `paper/supplements/session_14_findings.md`, `paper/preregistration_s14.md`.
 
 ## Qualitative social media (Session 13, forward-only)
 - **F60** module_43 narrative-aware signal — Claude reads crowd thesis; scaffold (forward accumulation)

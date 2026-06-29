@@ -11,6 +11,38 @@
 
 ---
 
+## Session 14 — Best-of-category + champion stack + LIVE deployment (DONE): Findings 71–72
+
+Audited all 160 recorded strategy rows, selected champions, built + pre-registered + OOS-tested a "champion stack" capital manager, and shipped a **live daily trader on Alpaca paper**. **Outcome: confirms the 13-session thesis — no marketed edge beats simple baselines OOS after correction; the champion stack's only OOS win is the lowest drawdown.** Supplement: `paper/supplements/session_14_findings.md`.
+
+- **W1 (F71):** `results/full_strategy_audit.json` (160 rows; 0 validated-edge) + `paper/strategy_audit.md` + `results/champions.json`. **Champion = buy-and-hold for all 9 categories.** 01a (EDGAR) + 02a (momentum) retained only as validated *defensive* sleeves.
+- **W4 (F72):** champion stack v9 = equal-weight {02a_SPY, 01a_GE, 01a_AAPL, buyhold_SPY} + 15% DD overlay + 15% vol target. Pre-registered (`paper/preregistration_s14.md`, ff747fa) BEFORE the single OOS pass. **OOS Sharpe 0.76 < 1/N 0.99 < Combo1 1.05 (NO WIN; White's RC p=0.973) but LOWEST MaxDD −18.3%** of every config. `modules/agents/capital_manager_champions.py`, `run_champion_stack.py`, `run_champion_stack_oos.py`, `results/champion_stack_{insample,oos}.json`, `results/s14_reality_check.json`.
+- **W5 (live):** generalized the live system to the champion stack. `modules/live/daily_runner.py` (+`alpaca_executor.py`, `notifier.py`, `daily_runner_task.xml`). **Validated live 2026-06-29:** champion book → SELL 9 SPY (marketable limit 730.52) → Alpaca paper order `75e8330a` ACCEPTED/queued.
+
+### Live Deployment — daily runner (Session 14, supersedes the S10 Combo-1 live_runner)
+
+Trades the **champion stack v9** (default) or **Combo 1** on the Alpaca **paper** account. **PAPER ONLY — never real money.**
+
+- **Run once per market day:**
+  `venv\Scripts\python.exe -m modules.live.daily_runner` (champion stack; add `--book combo1` for the best-OOS-return book, `--dry-run` to compute targets without submitting, `--order-type market` to skip the marketable-limit routing).
+- **Schedule (weekdays 16:05 local≈ET, after the close):**
+  `schtasks /create /tn "TradingBotDailyRunner" /xml "C:\Users\NEILG\Documents\trading-bot-research\modules\live\daily_runner_task.xml"`
+  (or `/sc weekly /d MON,TUE,WED,THU,FRI /st 16:05 /tr "...python.exe -m modules.live.daily_runner --book champion"`). The XML uses `IgnoreNew` (no concurrent runs) + `StartWhenAvailable=false` (a missed run is skipped, not fired late on a stale signal).
+- **Crash recovery:** any failure is caught, logged to `logs/live/daily_<date>.json` with `status:"error"`, and the run aborts. Reconciliation is **idempotent toward the target** (delta = target − held each run), so a partial fill or crashed run is simply trued-up next run — **never double-trades.**
+- **Pause / stop:** `schtasks /end /tn "TradingBotDailyRunner"` then `schtasks /delete /tn "TradingBotDailyRunner" /f`; flatten in the Alpaca paper dashboard.
+- **Honesty caveat (F72):** champion stack had the LOWEST OOS drawdown (−18.3%) but the LOWEST OOS return/Sharpe (0.76 < Combo1 1.05). Default is capital-preservation; `--book combo1` for return. Signals are as-of the latest *cached* daily bar — refresh caches before the run for freshest signals.
+
+### Open Blockers (Session 14) — W2 / W3 blocked on credentials (NOT in `.env`)
+
+W2 (historical social recovery) and W3 (Google API integration) were **not executed** — the required keys were never added to `.env` (only `ANTHROPIC_API_KEY` + `ALPACA_KEY`/`SECRET` are present). No untested scaffolds were built (the repo already has many forward-only social scaffolds from S12/S13). **Unblock recipes:**
+
+- **B14-google (W3):** add `GOOGLE_API_KEY`, `GOOGLE_CLOUD_PROJECT`, `YOUTUBE_API_KEY` to `.env`; `venv\Scripts\pip install google-cloud-aiplatform google-api-python-client praw yt-dlp pyarrow`. Then: W3.1 Gemini Flash wrapper for cheap bulk sentiment (5× cheaper than Claude Sonnet); W3.2 GDELT via the free BigQuery public dataset (refactor `news_loader` with a local-cache fallback); W3.4 YouTube Data API at scale.
+- **B14-reddit (W2.1):** add `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (create at reddit.com/prefs/apps). Pushshift is dead post-2023; use ArcticShift / Academic-Torrents archives for r/WSB/stocks/investing 2020-2023, filter ticker mentions, score via Gemini Flash, cache to `data/social/reddit_historical/{ticker}.parquet`, then backtest module_12 (→ F-next). Document the research-archive provenance/legality honestly.
+- **B14-youtube (W2.2):** YouTube Data API v3 with `publishedBefore`; pull top finance videos 2020-2023 (views >100K) metadata + top comments as the "content"; score via Gemini Flash; cache to `data/social/youtube_historical/`. **Survivorship-bias caveat must be loud** (only still-popular old videos are returnable).
+- **W2.4 (permanently blocked):** Twitter/snscrape (X 2023 lockdown), TikTok, Instagram — no free historical content API. Documented blocked.
+
+---
+
 ## Goal
 
 Build a modular backtesting system to compare multiple trading strategies and write a research paper showing which combinations perform best.

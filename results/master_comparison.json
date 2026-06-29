@@ -274,5 +274,53 @@
     "calmar": 0.1578,
     "win_rate": 0.513,
     "trades": 231
+  },
+  {
+    "category": "portfolio",
+    "module": "champion_stack_v9",
+    "desc": "S14 champion stack (eq + 15%DD + 15%vol), in-sample",
+    "ticker": "portfolio",
+    "total_return": 12.7271,
+    "sharpe": 0.4166,
+    "max_dd": -0.3319,
+    "calmar": 0.2666,
+    "win_rate": NaN,
+    "trades": NaN
+  },
+  {
+    "category": "portfolio",
+    "module": "equal_weight_1N_8sleeve",
+    "desc": "S14 baseline: equal-weight 8 sleeves (1/N), in-sample",
+    "ticker": "portfolio",
+    "total_return": 79.7685,
+    "sharpe": 0.5781,
+    "max_dd": -0.5649,
+    "calmar": 0.2704,
+    "win_rate": NaN,
+    "trades": NaN
+  },
+  {
+    "category": "portfolio",
+    "module": "combo1_s14",
+    "desc": "S14 baseline: Combo1 (02a-SPY+01a-GE), in-sample",
+    "ticker": "portfolio",
+    "total_return": 11.0971,
+    "sharpe": 0.3613,
+    "max_dd": -0.285,
+    "calmar": 0.2948,
+    "win_rate": NaN,
+    "trades": NaN
+  },
+  {
+    "category": "portfolio",
+    "module": "capital_manager_v1",
+    "desc": "S14 baseline: capital manager v1, in-sample",
+    "ticker": "portfolio",
+    "total_return": 97.0611,
+    "sharpe": 0.6167,
+    "max_dd": -0.494,
+    "calmar": 0.3239,
+    "win_rate": NaN,
+    "trades": NaN
   }
 ]
