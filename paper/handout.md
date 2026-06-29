@@ -17,6 +17,9 @@ A 1-minute technical strategy returns **−99.9% over 4,914 trades** — pure co
 **3. Naive equal-weight diversification is the best — and most robust — result.**
 Equal-weighting momentum (SPY) + EDGAR (GE) gave **Calmar 0.29 in-sample → 1.33 out-of-sample**, beating risk-parity (0.17) and Kelly (0.21). Diversification amplifies edge but can't create it: the same method on the (edge-less) agents lost money.
 
+**4. More rigor + breadth (Sessions 11–16) sharpened the same answer — and it's live.**
+Added ~25 more strategy families, 7 *pre-registered* capital-manager variants, and a best-of-category "champion stack," under White's Reality Check + pre-registration. **None beats naive 1/N out-of-sample** (RC p ≈ 0.92–0.97); pre-registration dissolved a tempting in-sample winner. The champion stack now runs on a live Alpaca **paper** account (lowest OOS drawdown −18.3%, but lowest return too). A free local LLM scores bulk sentiment at $0 (vs ~$44/10k docs on Claude) — cost win, no edge change.
+
 ---
 
 ## Master Scoreboard (best risk-adjusted per category)
@@ -38,4 +41,4 @@ The 2024–2026 hold-out was a bull market. Replaying historical crashes isolate
 
 **Bottom line:** the marketed edges didn't beat simple baselines. The quiet winners were a document-frequency counter, index momentum, and equal-weight diversification — drawdown reducers, not money-printers.
 
-*Full detail: `paper/full_paper.md` (~13,000 words); 19+ findings in `RESEARCH_NOTES.md`; all numbers reproducible from `results/*.json`.*
+*Full detail: `paper/full_paper.md` (~13,000 words); 80 findings (F01–F80) in `RESEARCH_NOTES.md` + `RESEARCH_NOTES_INDEX.md`; Sessions 12–16 in `paper/supplements/`; all numbers reproducible from `results/*.json`.*
