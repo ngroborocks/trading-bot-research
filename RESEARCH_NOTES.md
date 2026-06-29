@@ -640,6 +640,28 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Session 16 — Tiered LLM sentiment: local-model benchmark + bulk default (Finding 80)
+
+### Finding 80 — Local open-weight sentiment benchmark; bulk default = qwen3:8b (reliability/speed, NOT accuracy)
+Benchmarked 4 local open-weight models (Ollama on the cuda:1 4070 Ti, $0) + Claude on 198 labeled docs (balanced up/down by forward-5d return), to wire a tiered router (`modules/llm/tiered.py`): a free local **bulk** tier for per-doc grunt scoring + Claude as the **reasoning** tier.
+
+| model | dir. acc | valid JSON | tok/s | agree w/ Claude | $/1k docs |
+|---|---|---|---|---|---|
+| local llama3.1:8b | 0.480 | 1.00 | 80.5 | 0.46 | $0 |
+| local qwen3:8b | 0.510 | 1.00 | 78.0 | **0.77** | $0 |
+| local hermes3:8b | 0.480 | 1.00 | 81.7 | 0.52 | $0 |
+| local gemma2:9b | 0.465 | 1.00 | 57.9 | 0.74 | $0 |
+| claude-sonnet-4-6 | 0.460 | 1.00 | 39.5 | — | $4.36 |
+| gemini-flash (projected, not run) | — | — | — | — | $0.10 |
+
+**Chosen bulk default = qwen3:8b** (wired in `tiered.py`), by the PRE-STATED rule: highest valid_json_rate (all tie at 1.00) → highest agreement-with-Claude (qwen3 0.77). **This is a COST/RELIABILITY decision, NOT a predictive-edge one:** every scorer incl. Claude sits at ~chance (0.46–0.51) on the weak forward-return label, so directional accuracy is not a valid selector — consistent with the project thesis that text sentiment carries ~no edge. Agreement-with-Claude is the reliability proxy (does the cheap tier track the reasoning tier?).
+
+**HONEST SPEED CAVEAT:** qwen3:8b is a *reasoning* model — it emitted enough thinking tokens to take **3633s (≈60 min) for 198 docs (~18 s/doc)** vs hermes3/gemma2 at ~1–1.2 s/doc. So qwen3 wins the reliability/agreement rule but is ~15–18× slower in wall-clock for bulk work; the rule's tok/s tiebreaker (never reached) doesn't penalize total-tokens-emitted. If bulk throughput matters more than Claude-agreement, override to **hermes3:8b** or **gemma2:9b** via the `LOCAL_SENTIMENT_MODEL` env var or the one-line `DEFAULT_LOCAL_MODEL` constant (code supports both).
+
+**Cost savings (W3.3), 10k docs:** local **$0** vs Claude **$43.56** vs Gemini-flash projected **$1.02** (projection from Claude token counts at list price; no GOOGLE_API_KEY, not run). The tiered design reserves Claude for low-volume reasoning/synthesis and routes high-volume per-doc scoring to the free local tier.
+
+**State note:** runs were completed + persisted in a prior chunk (`results/llm_sentiment_benchmark.json` has all 4 local + Claude + gemini projection + `_agreement_with_claude`). Not re-run this session: qwen3's 60-min run exceeds a safe foreground chunk, and re-running the no-arg finalize with the transient `results/llm_bench_preds.json` absent would recompute agreement from empty and wipe it — so the complete persisted results were preserved (a documented choice, no fabrication). `results/llm_sentiment_benchmark.json`, `modules/llm/tiered.py`.
+
 ## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
 
 ### Finding 71 — Best-of-category audit: NO category has a robust champion; champions = buy-and-hold (W1)

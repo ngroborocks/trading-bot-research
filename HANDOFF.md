@@ -11,6 +11,12 @@
 
 ---
 
+## Session 16 — Tiered LLM sentiment benchmark (DONE): Finding 80
+
+Local open-weight **bulk** sentiment tier wired. `modules/llm/tiered.py` `DEFAULT_LOCAL_MODEL = qwen3:8b` (benchmark winner by valid-JSON → Claude-agreement 0.77; all scorers ~chance on the weak label, so this is cost/reliability, NOT edge). Free local tier ($0) for high-volume per-doc scoring + Claude as the reasoning tier — saves ~$43 / 10k docs vs Claude. `narrative_core.analyze_narrative(..., bulk_prescore=True)` consumes it. **Caveat:** qwen3 is a reasoning model (~18 s/doc) — override to `hermes3:8b` / `gemma2:9b` via `LOCAL_SENTIMENT_MODEL` if throughput matters. Runs were already persisted; not re-run (qwen3 60-min run exceeds a foreground chunk; preserving the complete `results/llm_sentiment_benchmark.json`). Supplement: `paper/supplements/session_16_findings.md`.
+
+---
+
 ## Session 14 — Best-of-category + champion stack + LIVE deployment (DONE): Findings 71–72
 
 Audited all 160 recorded strategy rows, selected champions, built + pre-registered + OOS-tested a "champion stack" capital manager, and shipped a **live daily trader on Alpaca paper**. **Outcome: confirms the 13-session thesis — no marketed edge beats simple baselines OOS after correction; the champion stack's only OOS win is the lowest drawdown.** Supplement: `paper/supplements/session_14_findings.md`.
