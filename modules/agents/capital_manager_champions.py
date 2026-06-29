@@ -35,17 +35,32 @@ def build_champion_sleeves(allow_holdout=False):
     }
 
 
-def champion_stack(allow_holdout=False, dd_x=DD_X, vol_target=VOL_TARGET, vol_window=VOL_WINDOW):
-    """Daily return stream of the champion stack (v9). No look-ahead (overlays .shift(1))."""
-    R = pd.DataFrame(build_champion_sleeves(allow_holdout)).dropna(how="any")
-    # 1) equal-weight base + 2) per-sleeve drawdown overlay at X (S13 v5 mechanic)
+def _stack_weights_series(R, dd_x, vol_target, vol_window):
+    """Shared mechanic: per-sleeve DD-overlay weights W (rows sum to 1) and the
+    portfolio vol-target exposure scalar series. No look-ahead (everything .shift(1))."""
     eq = (1 + R).cumprod()
     dd = eq / eq.cummax() - 1.0
     active = (dd.shift(1) > -dd_x).astype(float)                    # in DD>X -> drop (use t-1)
     W = active.div(active.sum(axis=1).replace(0, np.nan), axis=0).fillna(1.0 / R.shape[1])
     turn = W.diff().abs().sum(axis=1).fillna(0.0)
     base = (W * R).sum(axis=1) - COST * turn
-    # 3) portfolio vol target (S13 v6 mechanic): de-risk only, cap leverage 1.0
     rvol = base.rolling(vol_window).std().shift(1) * np.sqrt(252)
-    expo = (vol_target / rvol).clip(upper=1.0).fillna(1.0)
+    expo = (vol_target / rvol).clip(upper=1.0).fillna(1.0)          # de-risk only, cap 1.0
+    return W, expo, base, turn
+
+
+def champion_stack(allow_holdout=False, dd_x=DD_X, vol_target=VOL_TARGET, vol_window=VOL_WINDOW):
+    """Daily return stream of the champion stack (v9). No look-ahead (overlays .shift(1))."""
+    R = pd.DataFrame(build_champion_sleeves(allow_holdout)).dropna(how="any")
+    W, expo, base, _ = _stack_weights_series(R, dd_x, vol_target, vol_window)
     return (base * expo).rename("ret")
+
+
+def champion_stack_weights(allow_holdout=True, dd_x=DD_X, vol_target=VOL_TARGET, vol_window=VOL_WINDOW):
+    """Today's allocation for LIVE trading: (per-sleeve DD-overlay weight Series over the 4
+    sleeves, vol-target exposure scalar, as-of date). The live runner multiplies these by
+    each sleeve's current LONG/FLAT signal to get instrument target weights — same mechanic
+    the backtest uses, read at the last cached bar."""
+    R = pd.DataFrame(build_champion_sleeves(allow_holdout)).dropna(how="any")
+    W, expo, _, _ = _stack_weights_series(R, dd_x, vol_target, vol_window)
+    return W.iloc[-1], float(expo.iloc[-1]), R.index[-1]

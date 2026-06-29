@@ -1,0 +1,102 @@
+{
+  "run_at": "2026-06-29T05:31:01.207386+00:00",
+  "book": "champion",
+  "dry_run": false,
+  "order_type": "marketable_limit",
+  "clock_open": false,
+  "target_weights": {
+    "SPY": 0.4299,
+    "GE": 0.0,
+    "AAPL": 0.0
+  },
+  "detail": {
+    "asof": "2026-05-14",
+    "vol_target_exposure": 0.8598,
+    "sleeve_weights": {
+      "02a_SPY": 0.25,
+      "01a_GE": 0.25,
+      "01a_AAPL": 0.25,
+      "buyhold_SPY": 0.25
+    },
+    "sleeve_signals": {
+      "02a_SPY": {
+        "ticker": "SPY",
+        "strategy": "02a",
+        "signal_date": "2026-05-14",
+        "exposure": 1.0,
+        "action": "LONG",
+        "reasoning": "12-1 momentum = +20.8% -> LONG"
+      },
+      "01a_GE": {
+        "ticker": "GE",
+        "strategy": "01a",
+        "signal_date": "2026-05-15",
+        "exposure": 0.0,
+        "action": "FLAT",
+        "reasoning": "EDGAR: 2 8-K filings in trailing 90d; RISK-OFF (bearish composite/spike)"
+      },
+      "01a_AAPL": {
+        "ticker": "AAPL",
+        "strategy": "01a",
+        "signal_date": "2026-05-14",
+        "exposure": 0.0,
+        "action": "FLAT",
+        "reasoning": "EDGAR: 3 8-K filings in trailing 90d; RISK-OFF (bearish composite/spike)"
+      }
+    },
+    "params": {
+      "dd_x": 0.15,
+      "vol_target": 0.15
+    }
+  },
+  "account": {
+    "equity": 100403.23,
+    "cash": 50409.63,
+    "buying_power": 341620.6,
+    "positions": {
+      "SPY": {
+        "qty": 68.0,
+        "avg_entry": 729.27,
+        "mkt_value": 49993.6,
+        "unrealized_pl": 403.24
+      }
+    }
+  },
+  "plan": [
+    {
+      "ticker": "AAPL",
+      "target_weight": 0.0,
+      "price": 282.12,
+      "target_shares": 0,
+      "held_shares": 0,
+      "delta": 0
+    },
+    {
+      "ticker": "GE",
+      "target_weight": 0.0,
+      "price": 367.31,
+      "target_shares": 0,
+      "held_shares": 0,
+      "delta": 0
+    },
+    {
+      "ticker": "SPY",
+      "target_weight": 0.4299,
+      "price": 730.66,
+      "target_shares": 59,
+      "held_shares": 68,
+      "delta": -9
+    }
+  ],
+  "orders_submitted": [
+    {
+      "ticker": "SPY",
+      "side": "sell",
+      "qty": 9,
+      "type": "marketable_limit",
+      "order_id": "75e8330a-22b1-4663-aeb8-da8852519a28",
+      "status": "OrderStatus.ACCEPTED"
+    }
+  ],
+  "status": "ok"
+}
