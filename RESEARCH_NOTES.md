@@ -653,6 +653,25 @@ Compiled every recorded strategy metric in the repo into a faithful machine-read
 
 Two strategies are **retained as validated DEFENSIVE sleeves** (01a EDGAR, 02a momentum) for the W4 champion stack — value = drawdown control, which the no-crisis 2024+ OOS window cannot reward (F19). This confirms the 13-session thesis: **no marketed edge beats simple baselines OOS after correction.** `results/full_strategy_audit.json`, `paper/strategy_audit.md`, `results/champions.json`.
 
+### Finding 72 — Champion stack (v9) OUT-OF-SAMPLE: lowest drawdown, but does NOT beat 1/N (single pre-registered pass, W4.3)
+Single OOS pass (2024+ bull regime, 594 days) of the champion stack — equal-weight
+{02a_SPY, 01a_GE, 01a_AAPL, buyhold_SPY} + 15% per-sleeve drawdown overlay + 15% portfolio
+vol target — design LOCKED in `paper/preregistration_s14.md` (committed ff747fa before this pass).
+
+| config | IS Sharpe | OOS Sharpe | OOS Calmar | OOS MaxDD |
+|---|---|---|---|---|
+| buyhold_GE | 0.29 | 1.40 | 2.56 | −21.4% |
+| buyhold_SPY | 0.39 | 1.11 | 1.21 | −18.8% |
+| combo1 | 0.36 | 1.05 | 1.33 | −19.0% |
+| equal_weight_1N (8-sleeve) | 0.58 | 0.99 | 1.04 | −24.3% |
+| capital_manager_v1 | 0.62 | 0.92 | 1.06 | −21.1% |
+| best_single_01a_GE | 0.33 | 0.91 | 1.33 | −21.4% |
+| **champion_stack_v9** | 0.42 | **0.76** | **0.81** | **−18.3%** |
+
+**White's Reality Check (champion stack vs 1/N, single pre-registered config): RC p = 0.973, excess −9.82%/yr → does NOT beat 1/N.** Per the pre-registered win criterion (beat 1/N AND Combo1 on OOS Sharpe AND survive RC at p<0.05): **NO WIN.**
+
+**The pre-registered prior is confirmed exactly.** The champion stack posts the **lowest max-drawdown of every config (−18.3%)** — the vol target + drawdown overlay delivered their registered value proposition (drawdown control). But it **underperforms on return/Sharpe** because the 2024+ window is a no-crisis melt-up where de-risking only costs upside (F19). A defensive portfolio cannot win a hold-out with no crash; this is a confirmation, not a disappointment. The 13-session thesis holds: **nothing robustly beats naive baselines OOS.** `results/champion_stack_oos.json`, `results/s14_reality_check.json`.
+
 ## Session 13 — Pre-registered capital-manager variants + universe + social pipelines (Findings 53–70)
 
 Designs pre-registered in `paper/preregistration_s13.md` (committed before any OOS). Variants attack F52's overfit modes (performance-chasing, false diversification, selection bias). **In-sample (pre-2024) results below; OOS is a single pre-registered pass (F69/F70).** Sleeve universes: STRAT8 (8 daily strategy sleeves) and ASSET6 (SPY/IWM/TLT/GLD/VNQ/EFA). Baselines in-sample: equal-weight Sharpe 0.58/Calmar 0.27, v1 capital manager 0.62/0.32, Combo 1 0.36/0.29.

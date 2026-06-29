@@ -1,0 +1,12 @@
+{
+  "rc_statistic": -0.009501600195846583,
+  "rc_pvalue": 0.9725,
+  "champion_stack_excess_meanret_annual": -0.09824355532288717,
+  "champion_stack_oos_sharpe": 0.7558,
+  "equal_weight_1N_oos_sharpe": 0.9862,
+  "combo1_oos_sharpe": 1.0533,
+  "win_criterion_met": false,
+  "oos_days": 594,
+  "n_configs": 1,
+  "note": "Single pre-registered config (champion stack v9) vs 1/N benchmark; design locked in preregistration_s14.md before this pass."
+}
