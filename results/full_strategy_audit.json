@@ -1,0 +1,3482 @@
+[
+  {
+    "category": "reference",
+    "module": "buyhold",
+    "desc": "buy & hold (daily)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1738.0169,
+      "sharpe": 0.5261,
+      "max_dd": -0.818,
+      "calmar": 0.2312,
+      "win_rate": null,
+      "trades": 1
+    },
+    "oos": null,
+    "verdict": "reference",
+    "source_files": [
+      "results/master_comparison.json",
+      "results/module_01c.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "reference",
+    "module": "buyhold",
+    "desc": "buy & hold (daily)",
+    "ticker": "GE",
+    "period": "both",
+    "in_sample": {
+      "total_return": 153.6683,
+      "sharpe": 0.2881,
+      "max_dd": -0.8552,
+      "calmar": 0.0992,
+      "win_rate": null,
+      "trades": 1
+    },
+    "oos": {
+      "total_return": 1.8014,
+      "sharpe": 1.3973,
+      "max_dd": -0.2136,
+      "calmar": 2.5606,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "reference",
+    "source_files": [
+      "results/master_comparison.json",
+      "results/phase_e.json",
+      "RESEARCH_NOTES.md#F19"
+    ]
+  },
+  {
+    "category": "reference",
+    "module": "buyhold",
+    "desc": "buy & hold (daily)",
+    "ticker": "SPY",
+    "period": "both",
+    "in_sample": {
+      "total_return": 17.2167,
+      "sharpe": 0.3839,
+      "max_dd": -0.5466,
+      "calmar": 0.1802,
+      "win_rate": null,
+      "trades": 1
+    },
+    "oos": {
+      "total_return": 0.616,
+      "sharpe": 1.1055,
+      "max_dd": -0.1872,
+      "calmar": 1.2061,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "reference",
+    "source_files": [
+      "results/master_comparison.json",
+      "results/phase_e.json",
+      "RESEARCH_NOTES.md#F19"
+    ]
+  },
+  {
+    "category": "reference",
+    "module": "buyhold-intraday",
+    "desc": "buy & hold (intraday RTH 2020-2023)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1.5798,
+      "sharpe": 0.7767,
+      "max_dd": -0.3361,
+      "calmar": 0.798,
+      "win_rate": null,
+      "trades": 1
+    },
+    "oos": null,
+    "verdict": "reference",
+    "source_files": [
+      "results/module_05.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "reference",
+    "module": "buyhold-intraday",
+    "desc": "buy & hold (intraday RTH 2020-2023)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.7967,
+      "sharpe": 0.4652,
+      "max_dd": -0.5649,
+      "calmar": 0.2814,
+      "win_rate": null,
+      "trades": 1
+    },
+    "oos": null,
+    "verdict": "reference",
+    "source_files": [
+      "results/module_05.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "reference",
+    "module": "buyhold-intraday",
+    "desc": "buy & hold (intraday RTH 2020-2023)",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.5326,
+      "sharpe": 0.4216,
+      "max_dd": -0.3345,
+      "calmar": 0.3378,
+      "win_rate": null,
+      "trades": 1
+    },
+    "oos": null,
+    "verdict": "reference",
+    "source_files": [
+      "results/module_05.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a",
+    "desc": "keyword EDGAR 8-K (freq-spike + keyword sentiment)",
+    "ticker": "AAPL",
+    "period": "both",
+    "in_sample": {
+      "total_return": 357.8564,
+      "sharpe": 0.4463,
+      "max_dd": -0.8008,
+      "calmar": 0.1828,
+      "win_rate": 0.5153,
+      "trades": 197
+    },
+    "oos": {
+      "total_return": 0.4649,
+      "sharpe": 0.6029,
+      "max_dd": -0.3077,
+      "calmar": 0.5715,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/master_comparison.json",
+      "results/phase_e.json",
+      "RESEARCH_NOTES.md#F01",
+      "RESEARCH_NOTES.md#F19"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a",
+    "desc": "keyword EDGAR 8-K (freq-spike + keyword sentiment)",
+    "ticker": "GE",
+    "period": "both",
+    "in_sample": {
+      "total_return": 215.4106,
+      "sharpe": 0.3289,
+      "max_dd": -0.5713,
+      "calmar": 0.1588,
+      "win_rate": 0.5238,
+      "trades": 232
+    },
+    "oos": {
+      "total_return": 0.8061,
+      "sharpe": 0.9061,
+      "max_dd": -0.2136,
+      "calmar": 1.3318,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/master_comparison.json",
+      "results/phase_e.json",
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F03",
+      "RESEARCH_NOTES.md#F23b",
+      "RESEARCH_NOTES.md#F24",
+      "RESEARCH_NOTES.md#F25"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01b",
+    "desc": "FinBERT zero-shot EDGAR sentiment",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 341.18,
+      "sharpe": 0.44,
+      "max_dd": -0.8,
+      "calmar": 0.18,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "RESEARCH_NOTES.md#F08"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01b",
+    "desc": "FinBERT zero-shot EDGAR sentiment",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 209.7,
+      "sharpe": 0.33,
+      "max_dd": -0.57,
+      "calmar": 0.16,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "RESEARCH_NOTES.md#F08"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01c-i",
+    "desc": "FinBERT fine-tuned EDGAR",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 340.405,
+      "sharpe": 0.4434,
+      "max_dd": -0.8014,
+      "calmar": 0.181,
+      "win_rate": 0.5158,
+      "trades": 191
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_01c.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01c-i",
+    "desc": "FinBERT fine-tuned EDGAR",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 208.8636,
+      "sharpe": 0.3263,
+      "max_dd": -0.5713,
+      "calmar": 0.1578,
+      "win_rate": 0.513,
+      "trades": 231
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_01c.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01c-ii",
+    "desc": "DistilBERT EDGAR (collapses to majority class)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 341.1808,
+      "sharpe": 0.4435,
+      "max_dd": -0.8008,
+      "calmar": 0.1812,
+      "win_rate": 0.5078,
+      "trades": 194
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_01c.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01c-ii",
+    "desc": "DistilBERT EDGAR (collapses to majority class)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 209.7008,
+      "sharpe": 0.3267,
+      "max_dd": -0.5713,
+      "calmar": 0.158,
+      "win_rate": 0.513,
+      "trades": 231
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_01c.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01c-iii",
+    "desc": "Claude (sonnet-4-6) per-filing reasoning EDGAR",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 233.8719,
+      "sharpe": 0.4218,
+      "max_dd": -0.8008,
+      "calmar": 0.1688,
+      "win_rate": 0.5052,
+      "trades": 193
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_01c.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01c-iii",
+    "desc": "Claude (sonnet-4-6) per-filing reasoning EDGAR",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 190.5656,
+      "sharpe": 0.3193,
+      "max_dd": -0.5713,
+      "calmar": 0.155,
+      "win_rate": 0.5132,
+      "trades": 229
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_01c.json",
+      "RESEARCH_NOTES.md#F09"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "04",
+    "desc": "TF-IDF + LogReg EDGAR classifier",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 316.6522,
+      "sharpe": 0.4392,
+      "max_dd": -0.8014,
+      "calmar": 0.1786,
+      "win_rate": 0.5104,
+      "trades": 193
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_04.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F12"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "04",
+    "desc": "TF-IDF + LogReg EDGAR classifier",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 208.8636,
+      "sharpe": 0.3263,
+      "max_dd": -0.5713,
+      "calmar": 0.1578,
+      "win_rate": 0.513,
+      "trades": 231
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_04.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F12"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-ablation:freq_only",
+    "desc": "01a frequency-spike detector only (GE)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 209.7008,
+      "sharpe": 0.3267,
+      "max_dd": -0.5713,
+      "calmar": 0.158,
+      "win_rate": 0.513,
+      "trades": 231
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/ablation_01a_GE.json",
+      "RESEARCH_NOTES.md#F21"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-ablation:sentiment_only",
+    "desc": "01a keyword sentiment only (GE)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 262.3509,
+      "sharpe": 0.3367,
+      "max_dd": -0.6304,
+      "calmar": 0.1494,
+      "win_rate": 0.5741,
+      "trades": 109
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/ablation_01a_GE.json",
+      "RESEARCH_NOTES.md#F21"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "C",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 9.9208,
+      "sharpe": 0.1627,
+      "max_dd": -0.6806,
+      "calmar": 0.0766,
+      "win_rate": 0.5016,
+      "trades": 312
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "BAC",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 23.7729,
+      "sharpe": 0.2207,
+      "max_dd": -0.8059,
+      "calmar": 0.0808,
+      "win_rate": 0.5051,
+      "trades": 298
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "WFC",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 61.2739,
+      "sharpe": 0.2884,
+      "max_dd": -0.6419,
+      "calmar": 0.1298,
+      "win_rate": 0.496,
+      "trades": 249
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "F",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1.8823,
+      "sharpe": 0.1055,
+      "max_dd": -0.8214,
+      "calmar": 0.0385,
+      "win_rate": 0.5,
+      "trades": 321
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "AAL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9186,
+      "sharpe": -0.1063,
+      "max_dd": -0.9759,
+      "calmar": -0.1317,
+      "win_rate": 0.4663,
+      "trades": 164
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "DAL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.3526,
+      "sharpe": 0.0643,
+      "max_dd": -0.5647,
+      "calmar": 0.0324,
+      "win_rate": 0.4127,
+      "trades": 127
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "edgar",
+    "module": "01a-universe",
+    "desc": "01a keyword EDGAR (pre-registered credit-event universe)",
+    "ticker": "CCL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 3.2688,
+      "sharpe": 0.1854,
+      "max_dd": -0.8786,
+      "calmar": 0.0497,
+      "win_rate": 0.5028,
+      "trades": 180
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/credit_event_universe.json",
+      "RESEARCH_NOTES.md#F24"
+    ]
+  },
+  {
+    "category": "keyword",
+    "module": "12b-edgar-expanded",
+    "desc": "Expanded 6-ticker EDGAR labels (classifier; no backtest, learns issuer identity)",
+    "ticker": "universe",
+    "period": "in-sample",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/edgar_expanded.json",
+      "RESEARCH_NOTES.md#F12b"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02a",
+    "desc": "12-1 time-series momentum",
+    "ticker": "AAPL",
+    "period": "both",
+    "in_sample": {
+      "total_return": 119.8876,
+      "sharpe": 0.3856,
+      "max_dd": -0.8364,
+      "calmar": 0.1408,
+      "win_rate": 0.4298,
+      "trades": 229
+    },
+    "oos": {
+      "total_return": 0.1499,
+      "sharpe": 0.2028,
+      "max_dd": -0.3336,
+      "calmar": 0.183,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "results/phase_e.json",
+      "RESEARCH_NOTES.md#F10",
+      "RESEARCH_NOTES.md#F19"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02a",
+    "desc": "12-1 time-series momentum",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 36.8522,
+      "sharpe": 0.1934,
+      "max_dd": -0.5688,
+      "calmar": 0.1062,
+      "win_rate": 0.4615,
+      "trades": 378
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02a",
+    "desc": "12-1 time-series momentum",
+    "ticker": "SPY",
+    "period": "both",
+    "in_sample": {
+      "total_return": 11.8864,
+      "sharpe": 0.3797,
+      "max_dd": -0.3371,
+      "calmar": 0.2558,
+      "win_rate": 0.4474,
+      "trades": 115
+    },
+    "oos": {
+      "total_return": 0.5575,
+      "sharpe": 1.0132,
+      "max_dd": -0.1875,
+      "calmar": 1.1028,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "results/phase_e.json",
+      "RESEARCH_NOTES.md#F10",
+      "RESEARCH_NOTES.md#F19"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02b",
+    "desc": "z-score mean reversion",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.3467,
+      "sharpe": 0.0633,
+      "max_dd": -0.8767,
+      "calmar": 0.0079,
+      "win_rate": 0.6162,
+      "trades": 457
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02b",
+    "desc": "z-score mean reversion",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 2.6182,
+      "sharpe": 0.0121,
+      "max_dd": -0.8036,
+      "calmar": 0.0261,
+      "win_rate": 0.6291,
+      "trades": 710
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02b",
+    "desc": "z-score mean reversion",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1.4299,
+      "sharpe": -0.0001,
+      "max_dd": -0.4562,
+      "calmar": 0.0639,
+      "win_rate": 0.6429,
+      "trades": 351
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02c",
+    "desc": "ADX(14) trend filter",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 31.9697,
+      "sharpe": 0.3004,
+      "max_dd": -0.5861,
+      "calmar": 0.1443,
+      "win_rate": 0.395,
+      "trades": 401
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02c",
+    "desc": "ADX(14) trend filter",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.1898,
+      "sharpe": -0.33,
+      "max_dd": -0.7269,
+      "calmar": -0.0047,
+      "win_rate": 0.3327,
+      "trades": 539
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "technical",
+    "module": "02c",
+    "desc": "ADX(14) trend filter",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0057,
+      "sharpe": -0.6983,
+      "max_dd": -0.2906,
+      "calmar": -0.0006,
+      "win_rate": 0.3153,
+      "trades": 223
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_02.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F10"
+    ]
+  },
+  {
+    "category": "news",
+    "module": "03-edgar",
+    "desc": "FinBERT EDGAR-only news",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1669.9197,
+      "sharpe": 0.5241,
+      "max_dd": -0.8197,
+      "calmar": 0.2294,
+      "win_rate": 0.3333,
+      "trades": 4
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_03.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F11"
+    ]
+  },
+  {
+    "category": "news",
+    "module": "03-news",
+    "desc": "FinBERT GDELT+NYT news",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1438.2296,
+      "sharpe": 0.5172,
+      "max_dd": -0.8198,
+      "calmar": 0.2244,
+      "win_rate": 0.5,
+      "trades": 83
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_03.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F11"
+    ]
+  },
+  {
+    "category": "news",
+    "module": "03-all",
+    "desc": "FinBERT EDGAR+GDELT+NYT (3 sources)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1320.1319,
+      "sharpe": 0.5124,
+      "max_dd": -0.8198,
+      "calmar": 0.2215,
+      "win_rate": 0.4625,
+      "trades": 81
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_03.json",
+      "results/master_comparison.json",
+      "RESEARCH_NOTES.md#F11"
+    ]
+  },
+  {
+    "category": "news",
+    "module": "09",
+    "desc": "FinBERT 4 sources (+Benzinga)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1037.3408,
+      "sharpe": 0.5004,
+      "max_dd": -0.8198,
+      "calmar": 0.2135,
+      "win_rate": 0.475,
+      "trades": 121
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_09.json",
+      "RESEARCH_NOTES.md#F15"
+    ]
+  },
+  {
+    "category": "news",
+    "module": "09",
+    "desc": "FinBERT multi-source (EDGAR+Benzinga)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 108.4123,
+      "sharpe": 0.2676,
+      "max_dd": -0.8552,
+      "calmar": 0.0921,
+      "win_rate": null,
+      "trades": 45
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_09_GE.json",
+      "RESEARCH_NOTES.md#F11b"
+    ]
+  },
+  {
+    "category": "intraday-tech",
+    "module": "05",
+    "desc": "intraday technicals VWAP/RSI/MACD/EMA",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.999,
+      "sharpe": -17.4993,
+      "max_dd": -0.999,
+      "calmar": -0.8224,
+      "win_rate": 0.1944,
+      "trades": 4914
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_05.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "intraday-tech",
+    "module": "05",
+    "desc": "intraday technicals VWAP/RSI/MACD/EMA",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9996,
+      "sharpe": -13.9429,
+      "max_dd": -0.9996,
+      "calmar": -0.8638,
+      "win_rate": 0.2589,
+      "trades": 5690
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_05.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "intraday-tech",
+    "module": "05",
+    "desc": "intraday technicals VWAP/RSI/MACD/EMA",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.997,
+      "sharpe": -17.2346,
+      "max_dd": -0.997,
+      "calmar": -0.7697,
+      "win_rate": 0.1423,
+      "trades": 4337
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_05.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "intraday-news",
+    "module": "06",
+    "desc": "daily-resolution news overlay (46 trades, viable but < B&H)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1.0664,
+      "sharpe": 0.6035,
+      "max_dd": -0.3639,
+      "calmar": 0.5485,
+      "win_rate": 0.4222,
+      "trades": 46
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_06.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "intraday-news",
+    "module": "10",
+    "desc": "intraday-precise Benzinga news (2098 trades, cost-killed)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9215,
+      "sharpe": -2.5507,
+      "max_dd": -0.9381,
+      "calmar": -0.5027,
+      "win_rate": 0.4187,
+      "trades": 2098
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_10.json",
+      "RESEARCH_NOTES.md#F16"
+    ]
+  },
+  {
+    "category": "intraday-tech",
+    "module": "07",
+    "desc": "technicals AND news combined",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9989,
+      "sharpe": -17.3526,
+      "max_dd": -0.9989,
+      "calmar": -0.8211,
+      "win_rate": 0.2005,
+      "trades": 4933
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_07.json",
+      "RESEARCH_NOTES.md#F13b"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "19",
+    "desc": "opening-range breakout",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.7579,
+      "sharpe": -1.7445,
+      "max_dd": -0.7976,
+      "calmar": -0.3752,
+      "win_rate": 0.3553,
+      "trades": 1490
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_19.json",
+      "RESEARCH_NOTES.md#F34"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "19",
+    "desc": "opening-range breakout",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.6902,
+      "sharpe": -1.4356,
+      "max_dd": -0.7868,
+      "calmar": -0.3248,
+      "win_rate": 0.3565,
+      "trades": 1308
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_19.json",
+      "RESEARCH_NOTES.md#F34"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "19",
+    "desc": "opening-range breakout",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9378,
+      "sharpe": -4.5931,
+      "max_dd": -0.9379,
+      "calmar": -0.5349,
+      "win_rate": 0.2826,
+      "trades": 2011
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_19.json",
+      "RESEARCH_NOTES.md#F34"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "20",
+    "desc": "VWAP reclaim/reject",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9988,
+      "sharpe": -9.6155,
+      "max_dd": -0.9988,
+      "calmar": -0.8158,
+      "win_rate": 0.1359,
+      "trades": 5011
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_20.json",
+      "RESEARCH_NOTES.md#F35"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "20",
+    "desc": "VWAP reclaim/reject",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9996,
+      "sharpe": -7.5423,
+      "max_dd": -0.9996,
+      "calmar": -0.8638,
+      "win_rate": 0.1768,
+      "trades": 5918
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_20.json",
+      "RESEARCH_NOTES.md#F35"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "20",
+    "desc": "VWAP reclaim/reject",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9967,
+      "sharpe": -11.2651,
+      "max_dd": -0.9967,
+      "calmar": -0.7634,
+      "win_rate": 0.0985,
+      "trades": 4145
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_20.json",
+      "RESEARCH_NOTES.md#F35"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "21",
+    "desc": "bull-flag continuation",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.2289,
+      "sharpe": -4.7379,
+      "max_dd": -0.2387,
+      "calmar": -0.2643,
+      "win_rate": 0.396,
+      "trades": 150
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_21.json",
+      "RESEARCH_NOTES.md#F36"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "21",
+    "desc": "bull-flag continuation",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.2301,
+      "sharpe": -4.0497,
+      "max_dd": -0.2354,
+      "calmar": -0.2708,
+      "win_rate": 0.4061,
+      "trades": 166
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_21.json",
+      "RESEARCH_NOTES.md#F36"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "21",
+    "desc": "bull-flag continuation",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0329,
+      "sharpe": -3.2485,
+      "max_dd": -0.054,
+      "calmar": -0.1546,
+      "win_rate": 0.4615,
+      "trades": 40
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_21.json",
+      "RESEARCH_NOTES.md#F36"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "22-gap_and_go",
+    "desc": "gap-and-go",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.2079,
+      "sharpe": -2.1842,
+      "max_dd": -0.2431,
+      "calmar": -0.2335,
+      "win_rate": 0.16,
+      "trades": 176
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_22.json",
+      "RESEARCH_NOTES.md#F37"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "22-gap_and_go",
+    "desc": "gap-and-go",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.1816,
+      "sharpe": -1.4244,
+      "max_dd": -0.2667,
+      "calmar": -0.1846,
+      "win_rate": 0.1915,
+      "trades": 236
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_22.json",
+      "RESEARCH_NOTES.md#F37"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "22-gap_and_go",
+    "desc": "gap-and-go",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0362,
+      "sharpe": -1.2784,
+      "max_dd": -0.0467,
+      "calmar": 0.1917,
+      "win_rate": 0.4,
+      "trades": 26
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_22.json",
+      "RESEARCH_NOTES.md#F37"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "22-gap_fill",
+    "desc": "gap-fill",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.3223,
+      "sharpe": -3.1102,
+      "max_dd": -0.3262,
+      "calmar": -0.2849,
+      "win_rate": 0.1347,
+      "trades": 350
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_22.json",
+      "RESEARCH_NOTES.md#F37"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "22-gap_fill",
+    "desc": "gap-fill",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.5145,
+      "sharpe": -3.3503,
+      "max_dd": -0.5215,
+      "calmar": -0.319,
+      "win_rate": 0.153,
+      "trades": 550
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_22.json",
+      "RESEARCH_NOTES.md#F37"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "22-gap_fill",
+    "desc": "gap-fill",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.1327,
+      "sharpe": -3.3631,
+      "max_dd": -0.1439,
+      "calmar": -0.2435,
+      "win_rate": 0.1068,
+      "trades": 104
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_22.json",
+      "RESEARCH_NOTES.md#F37"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "23",
+    "desc": "failed-breakout reversal",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9988,
+      "sharpe": -9.5518,
+      "max_dd": -0.9988,
+      "calmar": -0.8161,
+      "win_rate": 0.2701,
+      "trades": 4632
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_23.json",
+      "RESEARCH_NOTES.md#F38"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "23",
+    "desc": "failed-breakout reversal",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9996,
+      "sharpe": -8.806,
+      "max_dd": -0.9996,
+      "calmar": -0.8638,
+      "win_rate": 0.3278,
+      "trades": 5531
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_23.json",
+      "RESEARCH_NOTES.md#F38"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "23",
+    "desc": "failed-breakout reversal",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9966,
+      "sharpe": -11.0495,
+      "max_dd": -0.9966,
+      "calmar": -0.7621,
+      "win_rate": 0.2076,
+      "trades": 4077
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_23.json",
+      "RESEARCH_NOTES.md#F38"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "36",
+    "desc": "cup & handle (F53) [0bps Sharpe=0.0249]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.8365,
+      "sharpe": -2.9765,
+      "max_dd": -0.839,
+      "calmar": -0.435,
+      "win_rate": 0.3211,
+      "trades": 1284
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_36.json",
+      "RESEARCH_NOTES.md#F53"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "36",
+    "desc": "cup & handle (F53) [0bps Sharpe=0.4573]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.7979,
+      "sharpe": -1.9533,
+      "max_dd": -0.8111,
+      "calmar": -0.4087,
+      "win_rate": 0.327,
+      "trades": 1530
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_36.json",
+      "RESEARCH_NOTES.md#F53"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "36",
+    "desc": "cup & handle (F53) [0bps Sharpe=-1.1035]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.664,
+      "sharpe": -3.0305,
+      "max_dd": -0.6653,
+      "calmar": -0.3596,
+      "win_rate": 0.2815,
+      "trades": 541
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_36.json",
+      "RESEARCH_NOTES.md#F53"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "37",
+    "desc": "inside/outside bar (F54) [0bps Sharpe=0.3872]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9988,
+      "sharpe": -7.0041,
+      "max_dd": -0.9988,
+      "calmar": -0.815,
+      "win_rate": 0.2182,
+      "trades": 5065
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_37.json",
+      "RESEARCH_NOTES.md#F54"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "37",
+    "desc": "inside/outside bar (F54) [0bps Sharpe=0.4661]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9996,
+      "sharpe": -5.1268,
+      "max_dd": -0.9996,
+      "calmar": -0.8625,
+      "win_rate": 0.2408,
+      "trades": 5706
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_37.json",
+      "RESEARCH_NOTES.md#F54"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "37",
+    "desc": "inside/outside bar (F54) [0bps Sharpe=0.0582]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9966,
+      "sharpe": -8.6168,
+      "max_dd": -0.9966,
+      "calmar": -0.7621,
+      "win_rate": 0.1883,
+      "trades": 4314
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_37.json",
+      "RESEARCH_NOTES.md#F54"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "38",
+    "desc": "HOD/LOD break (F55) [0bps Sharpe=0.9151]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.7144,
+      "sharpe": -1.5389,
+      "max_dd": -0.7609,
+      "calmar": -0.3544,
+      "win_rate": 0.3632,
+      "trades": 1386
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_38.json",
+      "RESEARCH_NOTES.md#F55"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "38",
+    "desc": "HOD/LOD break (F55) [0bps Sharpe=0.4682]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.6965,
+      "sharpe": -1.3743,
+      "max_dd": -0.7666,
+      "calmar": -0.3384,
+      "win_rate": 0.3647,
+      "trades": 1235
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_38.json",
+      "RESEARCH_NOTES.md#F55"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "38",
+    "desc": "HOD/LOD break (F55) [0bps Sharpe=0.3118]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.8982,
+      "sharpe": -3.8004,
+      "max_dd": -0.8983,
+      "calmar": -0.4855,
+      "win_rate": 0.3192,
+      "trades": 1718
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_38.json",
+      "RESEARCH_NOTES.md#F55"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "39",
+    "desc": "liquidity sweep (F56) [0bps Sharpe=0.1073]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9989,
+      "sharpe": -8.4601,
+      "max_dd": -0.9989,
+      "calmar": -0.8192,
+      "win_rate": 0.2061,
+      "trades": 4936
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_39.json",
+      "RESEARCH_NOTES.md#F56"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "39",
+    "desc": "liquidity sweep (F56) [0bps Sharpe=0.1392]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9996,
+      "sharpe": -6.0201,
+      "max_dd": -0.9997,
+      "calmar": -0.864,
+      "win_rate": 0.2482,
+      "trades": 5473
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_39.json",
+      "RESEARCH_NOTES.md#F56"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "39",
+    "desc": "liquidity sweep (F56) [0bps Sharpe=-0.1131]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.997,
+      "sharpe": -9.8273,
+      "max_dd": -0.997,
+      "calmar": -0.7701,
+      "win_rate": 0.1557,
+      "trades": 4176
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_39.json",
+      "RESEARCH_NOTES.md#F56"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "40",
+    "desc": "power hour (F57) [0bps Sharpe=0.9628]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.5791,
+      "sharpe": -1.6638,
+      "max_dd": -0.6934,
+      "calmar": -0.2813,
+      "win_rate": 0.3928,
+      "trades": 1055
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_40.json",
+      "RESEARCH_NOTES.md#F57"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "40",
+    "desc": "power hour (F57) [0bps Sharpe=1.1037]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.3786,
+      "sharpe": -1.0256,
+      "max_dd": -0.6023,
+      "calmar": -0.1875,
+      "win_rate": 0.4018,
+      "trades": 994
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_40.json",
+      "RESEARCH_NOTES.md#F57"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "40",
+    "desc": "power hour (F57) [0bps Sharpe=0.8009]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.6941,
+      "sharpe": -3.3503,
+      "max_dd": -0.6948,
+      "calmar": -0.3699,
+      "win_rate": 0.3628,
+      "trades": 1120
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_40.json",
+      "RESEARCH_NOTES.md#F57"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "41",
+    "desc": "three-bar play (F58) [0bps Sharpe=-1.0821]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.8519,
+      "sharpe": -8.0286,
+      "max_dd": -0.8519,
+      "calmar": -0.4466,
+      "win_rate": 0.3254,
+      "trades": 1212
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_41.json",
+      "RESEARCH_NOTES.md#F58"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "41",
+    "desc": "three-bar play (F58) [0bps Sharpe=-0.0763]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9491,
+      "sharpe": -9.3374,
+      "max_dd": -0.9493,
+      "calmar": -0.5557,
+      "win_rate": 0.325,
+      "trades": 2164
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_41.json",
+      "RESEARCH_NOTES.md#F58"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "41",
+    "desc": "three-bar play (F58) [0bps Sharpe=-2.2951]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.8607,
+      "sharpe": -14.7151,
+      "max_dd": -0.8607,
+      "calmar": -0.453,
+      "win_rate": 0.2445,
+      "trades": 1285
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_41.json",
+      "RESEARCH_NOTES.md#F58"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "42",
+    "desc": "round-number (F59) [0bps Sharpe=-1.3633]",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9992,
+      "sharpe": -28.6064,
+      "max_dd": -0.9992,
+      "calmar": -0.8355,
+      "win_rate": 0.1859,
+      "trades": 5096
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_42.json",
+      "RESEARCH_NOTES.md#F59"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "42",
+    "desc": "round-number (F59) [0bps Sharpe=-0.9539]",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9997,
+      "sharpe": -25.9467,
+      "max_dd": -0.9997,
+      "calmar": -0.8659,
+      "win_rate": 0.2402,
+      "trades": 5638
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_42.json",
+      "RESEARCH_NOTES.md#F59"
+    ]
+  },
+  {
+    "category": "intraday-pattern",
+    "module": "42",
+    "desc": "round-number (F59) [0bps Sharpe=-1.5725]",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9968,
+      "sharpe": -29.9117,
+      "max_dd": -0.9968,
+      "calmar": -0.7649,
+      "win_rate": 0.1121,
+      "trades": 4166
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_42.json",
+      "RESEARCH_NOTES.md#F59"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-momentum",
+    "desc": "Google Trends search interest (momentum)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.4658,
+      "sharpe": 0.2193,
+      "max_dd": -0.3531,
+      "calmar": 0.1868,
+      "win_rate": 0.5019,
+      "trades": 521
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-contrarian",
+    "desc": "Google Trends search interest (contrarian)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.8852,
+      "sharpe": 0.5119,
+      "max_dd": -0.2336,
+      "calmar": 0.4782,
+      "win_rate": 0.4793,
+      "trades": 869
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-momentum",
+    "desc": "Google Trends search interest (momentum)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.8111,
+      "sharpe": 0.3881,
+      "max_dd": -0.298,
+      "calmar": 0.3499,
+      "win_rate": 0.4936,
+      "trades": 546
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-contrarian",
+    "desc": "Google Trends search interest (contrarian)",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.4276,
+      "sharpe": -0.2903,
+      "max_dd": -0.6798,
+      "calmar": -0.1309,
+      "win_rate": 0.4059,
+      "trades": 102
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-momentum",
+    "desc": "Google Trends search interest (momentum)",
+    "ticker": "TSLA",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1.0868,
+      "sharpe": 0.4191,
+      "max_dd": -0.4384,
+      "calmar": 0.2982,
+      "win_rate": 0.4788,
+      "trades": 519
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-contrarian",
+    "desc": "Google Trends search interest (contrarian)",
+    "ticker": "TSLA",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 1.806,
+      "sharpe": 0.6101,
+      "max_dd": -0.38,
+      "calmar": 0.4949,
+      "win_rate": 0.4947,
+      "trades": 753
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-momentum",
+    "desc": "Google Trends search interest (momentum)",
+    "ticker": "NVDA",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0683,
+      "sharpe": 0.0184,
+      "max_dd": -0.5721,
+      "calmar": -0.0205,
+      "win_rate": 0.4541,
+      "trades": 230
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "14-contrarian",
+    "desc": "Google Trends search interest (contrarian)",
+    "ticker": "NVDA",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 2.2198,
+      "sharpe": 0.8068,
+      "max_dd": -0.231,
+      "calmar": 0.9334,
+      "win_rate": 0.4736,
+      "trades": 911
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_14.json",
+      "RESEARCH_NOTES.md#F29"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "15",
+    "desc": "SEC Form-4 insider BUY clusters",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.137,
+      "sharpe": -0.9227,
+      "max_dd": -0.2038,
+      "calmar": -0.0798,
+      "win_rate": 0.4211,
+      "trades": 20
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_15.json",
+      "RESEARCH_NOTES.md#F30"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "15",
+    "desc": "SEC Form-4 insider BUY clusters",
+    "ticker": "F",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0014,
+      "sharpe": -0.6038,
+      "max_dd": -0.1918,
+      "calmar": 0.0008,
+      "win_rate": 0.6,
+      "trades": 6
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_15.json",
+      "RESEARCH_NOTES.md#F30"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "15",
+    "desc": "SEC Form-4 insider BUY clusters (AAPL: 0 clusters, no signal)",
+    "ticker": "AAPL",
+    "period": "in-sample",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_15.json",
+      "RESEARCH_NOTES.md#F30"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "16-bearish_high",
+    "desc": "FINRA short-interest bearish_high (mean Sharpe across 14 names; B&H mean 0.2872; beat 5/14)",
+    "ticker": "14-name-universe",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": null,
+      "sharpe": 0.1554,
+      "max_dd": null,
+      "calmar": null,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_16.json",
+      "RESEARCH_NOTES.md#F31"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "16-contrarian_high",
+    "desc": "FINRA short-interest contrarian_high (mean Sharpe across 14 names; B&H mean 0.2872; beat 1/14)",
+    "ticker": "14-name-universe",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": null,
+      "sharpe": -0.1759,
+      "max_dd": null,
+      "calmar": null,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_16.json",
+      "RESEARCH_NOTES.md#F31"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "16-bearish_rising",
+    "desc": "FINRA short-interest bearish_rising (mean Sharpe across 14 names; B&H mean 0.2872; beat 6/14)",
+    "ticker": "14-name-universe",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": null,
+      "sharpe": 0.1777,
+      "max_dd": null,
+      "calmar": null,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_16.json",
+      "RESEARCH_NOTES.md#F31"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "16-contrarian_rising",
+    "desc": "FINRA short-interest contrarian_rising (mean Sharpe across 14 names; B&H mean 0.2872; beat 2/14)",
+    "ticker": "14-name-universe",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": null,
+      "sharpe": -0.1845,
+      "max_dd": null,
+      "calmar": null,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_16.json",
+      "RESEARCH_NOTES.md#F31"
+    ]
+  },
+  {
+    "category": "altdata",
+    "module": "18",
+    "desc": "BTC->tech lead-lag, best rule NVDA lag-2 long/flat (NVDA B&H +10047%/1.23 wins)",
+    "ticker": "NVDA",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 12.4156,
+      "sharpe": 0.8743,
+      "max_dd": -0.5659,
+      "calmar": 0.593,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_18.json",
+      "RESEARCH_NOTES.md#F33"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "KO/PEP",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0752,
+      "sharpe": -0.8625,
+      "max_dd": -0.1872,
+      "calmar": -0.022,
+      "win_rate": null,
+      "trades": 79
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "F/GM",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0384,
+      "sharpe": -0.3959,
+      "max_dd": -0.2659,
+      "calmar": 0.0108,
+      "win_rate": null,
+      "trades": 50
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "WMT/TGT",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0278,
+      "sharpe": -0.3461,
+      "max_dd": -0.2814,
+      "calmar": 0.0051,
+      "win_rate": null,
+      "trades": 83
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "JPM/BAC",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.2587,
+      "sharpe": -0.4872,
+      "max_dd": -0.4505,
+      "calmar": -0.0347,
+      "win_rate": null,
+      "trades": 90
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "XOM/CVX",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0617,
+      "sharpe": -0.8399,
+      "max_dd": -0.2243,
+      "calmar": -0.0149,
+      "win_rate": null,
+      "trades": 88
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "AAPL/MSFT",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.2674,
+      "sharpe": -0.2174,
+      "max_dd": -0.2829,
+      "calmar": 0.0444,
+      "win_rate": null,
+      "trades": 85
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "UPS/FDX",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.1586,
+      "sharpe": -0.5642,
+      "max_dd": -0.3421,
+      "calmar": -0.0265,
+      "win_rate": null,
+      "trades": 79
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24",
+    "desc": "cointegration pairs trade (only 1/8 cointegrated)",
+    "ticker": "HD/LOW",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.3558,
+      "sharpe": -0.3631,
+      "max_dd": -0.1244,
+      "calmar": 0.13,
+      "win_rate": null,
+      "trades": 89
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "24-portfolio",
+    "desc": "8-pair equal-weight portfolio",
+    "ticker": "8-pairs",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0531,
+      "sharpe": -1.2913,
+      "max_dd": -0.0791,
+      "calmar": 0.0345,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_24.json",
+      "RESEARCH_NOTES.md#F39"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "25",
+    "desc": "SPY vs top-10 constituents arb (not cointegrated; gross also neg)",
+    "ticker": "SPY-basket",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.5632,
+      "sharpe": -1.256,
+      "max_dd": -0.6001,
+      "calmar": -0.0975,
+      "win_rate": null,
+      "trades": 50
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_25.json",
+      "RESEARCH_NOTES.md#F40"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "26",
+    "desc": "sector ETF rotation top-3/63d (in-sample + vs SPY 0.249/0.131; NOT snooping-robust, sign flips)",
+    "ticker": "11-sector",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 4.7274,
+      "sharpe": 0.2762,
+      "max_dd": -0.5178,
+      "calmar": 0.1486,
+      "win_rate": null,
+      "trades": 201
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_26.json",
+      "results/s12_reality_check.json",
+      "RESEARCH_NOTES.md#F41"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "27",
+    "desc": "Johansen cointegrated basket (none cointegrated)",
+    "ticker": "energy {XOM,CVX,COP}",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.1526,
+      "sharpe": -0.774,
+      "max_dd": -0.2743,
+      "calmar": -0.0429,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_27.json",
+      "RESEARCH_NOTES.md#F42"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "27",
+    "desc": "Johansen cointegrated basket (none cointegrated)",
+    "ticker": "banks {JPM,BAC,C}",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.1279,
+      "sharpe": -0.911,
+      "max_dd": -0.2413,
+      "calmar": -0.0404,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_27.json",
+      "RESEARCH_NOTES.md#F42"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "27",
+    "desc": "Johansen cointegrated basket (none cointegrated)",
+    "ticker": "beverages {KO,PEP,MNST}",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0746,
+      "sharpe": -0.9112,
+      "max_dd": -0.1803,
+      "calmar": -0.0307,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_27.json",
+      "RESEARCH_NOTES.md#F42"
+    ]
+  },
+  {
+    "category": "statarb",
+    "module": "28",
+    "desc": "lead-lag, best traded rule XLK->SMH lag-1 long/flat (60 tests, no edge)",
+    "ticker": "XLK->SMH",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.9444,
+      "sharpe": -1.2142,
+      "max_dd": -0.949,
+      "calmar": -0.1969,
+      "win_rate": null,
+      "trades": 1757
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_28.json",
+      "RESEARCH_NOTES.md#F43"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "32",
+    "desc": "calendar effects: turn-of-month long/flat (only FOMC-day sig, unadjusted)",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.4421,
+      "sharpe": -0.2997,
+      "max_dd": -0.3315,
+      "calmar": 0.036,
+      "win_rate": 0.4959,
+      "trades": 741
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_32.json",
+      "RESEARCH_NOTES.md#F47"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "33-vix_gate_bh",
+    "desc": "VIX-regime gate on SPY B&H (best thr30; filter hurts)",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 5.6909,
+      "sharpe": 0.2223,
+      "max_dd": -0.5645,
+      "calmar": 0.1124,
+      "win_rate": null,
+      "trades": 165
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_33.json",
+      "RESEARCH_NOTES.md#F48"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "33-vix_gate_02a",
+    "desc": "VIX-regime gate on 02a momentum (best thr30; filter hurts)",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 6.9464,
+      "sharpe": 0.2815,
+      "max_dd": -0.2635,
+      "calmar": 0.2633,
+      "win_rate": null,
+      "trades": 193
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_33.json",
+      "RESEARCH_NOTES.md#F48"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "34",
+    "desc": "cross-asset signals, best rule dollar_or_yields_fell (priced-in; gross<SPY)",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.7862,
+      "sharpe": -0.6651,
+      "max_dd": -0.8146,
+      "calmar": -0.0959,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/module_34.json",
+      "RESEARCH_NOTES.md#F49"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "35",
+    "desc": "put/call extremes (VIX proxy; real PCR blocked 403), best contrarian buy-fear hold-3",
+    "ticker": "SPY",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.476,
+      "sharpe": -0.0691,
+      "max_dd": -0.4821,
+      "calmar": 0.043,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/module_35.json",
+      "RESEARCH_NOTES.md#F50"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "phaseC:agent_edgar",
+    "desc": "Claude agent layer (agent_edgar), GE 2015-2023, vs algo equiv",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0,
+      "sharpe": 0.0,
+      "max_dd": 0.0,
+      "calmar": null,
+      "win_rate": null,
+      "trades": 0
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/phase_c.json",
+      "RESEARCH_NOTES.md#F17"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "phaseC:agent_momentum",
+    "desc": "Claude agent layer (agent_momentum), GE 2015-2023, vs algo equiv",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.271,
+      "sharpe": -0.0395,
+      "max_dd": -0.2878,
+      "calmar": 0.094,
+      "win_rate": 0.4167,
+      "trades": 13
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/phase_c.json",
+      "RESEARCH_NOTES.md#F17"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "phaseC:agent_news",
+    "desc": "Claude agent layer (agent_news), GE 2015-2023, vs algo equiv",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.0281,
+      "sharpe": -0.448,
+      "max_dd": -0.269,
+      "calmar": 0.0115,
+      "win_rate": 0.25,
+      "trades": 5
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/phase_c.json",
+      "RESEARCH_NOTES.md#F17"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "phaseC:agent_press",
+    "desc": "Claude agent layer (agent_press), GE 2015-2023, vs algo equiv",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.3136,
+      "sharpe": -0.0156,
+      "max_dd": -0.3305,
+      "calmar": 0.0933,
+      "win_rate": 0.5,
+      "trades": 7
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/phase_c.json",
+      "RESEARCH_NOTES.md#F17"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "phaseC:agent_intraday",
+    "desc": "Claude agent layer (agent_intraday), GE 2015-2023, vs algo equiv",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": -0.0846,
+      "sharpe": -0.5216,
+      "max_dd": -0.2802,
+      "calmar": -0.035,
+      "win_rate": 0.4,
+      "trades": 6
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/phase_c.json",
+      "RESEARCH_NOTES.md#F17"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "phaseC:agent_meta",
+    "desc": "Claude agent layer (agent_meta), GE 2015-2023, vs algo equiv",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.2284,
+      "sharpe": -0.0923,
+      "max_dd": -0.3084,
+      "calmar": 0.0751,
+      "win_rate": 0.25,
+      "trades": 9
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/phase_c.json",
+      "RESEARCH_NOTES.md#F17"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "combo3_all_agents",
+    "desc": "5-agent portfolio (equal weight), GE 2015-2023",
+    "ticker": "GE",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.1166,
+      "sharpe": -0.3734,
+      "max_dd": -0.2238,
+      "calmar": 0.0552,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "negative",
+    "source_files": [
+      "results/phase_d.json",
+      "RESEARCH_NOTES.md#F18"
+    ]
+  },
+  {
+    "category": "concept",
+    "module": "08",
+    "desc": "module_08 press releases (no free historical PR wire; B3)",
+    "ticker": "AAPL/GE",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F14"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "11",
+    "desc": "module_11 YouTube (no time-faithful archive)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F26"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "12",
+    "desc": "module_12 Reddit/WSB (Pushshift dead post-2023)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F27"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "13",
+    "desc": "module_13 StockTwits (history paid; keyless 403)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F28"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "17",
+    "desc": "module_17 Instagram/TikTok (no free content API)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F32"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "29",
+    "desc": "module_29 crowd-capitulation (depends on blocked social)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F44"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "30",
+    "desc": "module_30 influencer-pump fade (blocked social)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F45"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "31",
+    "desc": "module_31 sentiment-divergence (retail history absent)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F46"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "43",
+    "desc": "module_43 narrative-aware (Claude reads crowd; forward-only)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F60"
+    ]
+  },
+  {
+    "category": "sentiment-social",
+    "module": "44",
+    "desc": "module_44 cross-platform euphoria fade (forward-only)",
+    "ticker": "universe",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_12_findings.md",
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F61"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "combo1:equal",
+    "desc": "Combo 1 = 02a-SPY + 01a-GE, equal weight (1/N)",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 11.0971,
+      "sharpe": 0.3613,
+      "max_dd": -0.285,
+      "calmar": 0.2948,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.7022,
+      "sharpe": 1.0533,
+      "max_dd": -0.1899,
+      "calmar": 1.3334,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/phase_d.json",
+      "results/phase_e.json",
+      "results/multiple_comparison_riskadj.json",
+      "RESEARCH_NOTES.md#F18",
+      "RESEARCH_NOTES.md#F19",
+      "RESEARCH_NOTES.md#F23b"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "combo1:risk_parity",
+    "desc": "Combo 1 risk-parity allocator",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 8.8642,
+      "sharpe": 0.3004,
+      "max_dd": -0.449,
+      "calmar": 0.1713,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/phase_d.json",
+      "RESEARCH_NOTES.md#F18"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "combo1:kelly",
+    "desc": "Combo 1 Kelly allocator",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 9.8252,
+      "sharpe": 0.3233,
+      "max_dd": -0.3786,
+      "calmar": 0.2117,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/phase_d.json",
+      "RESEARCH_NOTES.md#F18"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "combo4:equal",
+    "desc": "Combo 4 = 02a-SPY + 06-AAPL DT, equal (2020-2023)",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.7335,
+      "sharpe": 0.5261,
+      "max_dd": -0.3256,
+      "calmar": 0.4538,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/phase_d.json",
+      "RESEARCH_NOTES.md#F18"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "combo4:risk_parity",
+    "desc": "Combo 4 risk-parity (2020-2023)",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.6999,
+      "sharpe": 0.5307,
+      "max_dd": -0.3256,
+      "calmar": 0.4366,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/phase_d.json",
+      "RESEARCH_NOTES.md#F18"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "combo4:kelly",
+    "desc": "Combo 4 Kelly (2020-2023)",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 0.769,
+      "sharpe": 0.5438,
+      "max_dd": -0.3256,
+      "calmar": 0.4718,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/phase_d.json",
+      "RESEARCH_NOTES.md#F18"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "capital_manager",
+    "desc": "unified meta-allocator v1 (conf x accuracy x diversity)",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 97.0611,
+      "sharpe": 0.6167,
+      "max_dd": -0.494,
+      "calmar": 0.3239,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.6082,
+      "sharpe": 0.9243,
+      "max_dd": -0.2108,
+      "calmar": 1.0595,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager.json",
+      "results/capital_manager_oos.json",
+      "RESEARCH_NOTES.md#F51",
+      "RESEARCH_NOTES.md#F52"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "equal_weight_1N",
+    "desc": "equal-weight 1/N over 8 daily sleeves (baseline)",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 79.7685,
+      "sharpe": 0.5781,
+      "max_dd": -0.5649,
+      "calmar": 0.2704,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.7,
+      "sharpe": 0.9862,
+      "max_dd": -0.2433,
+      "calmar": 1.0377,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "reference",
+    "source_files": [
+      "results/capital_manager.json",
+      "results/capital_manager_oos.json",
+      "RESEARCH_NOTES.md#F51",
+      "RESEARCH_NOTES.md#F52"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "risk_parity_8sleeve",
+    "desc": "risk-parity over 8 daily sleeves",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 21.9799,
+      "sharpe": 0.4513,
+      "max_dd": -0.4359,
+      "calmar": 0.245,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager.json",
+      "RESEARCH_NOTES.md#F51"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "kelly_8sleeve",
+    "desc": "Kelly over 8 daily sleeves",
+    "ticker": "portfolio",
+    "period": "in-sample",
+    "in_sample": {
+      "total_return": 92.4307,
+      "sharpe": 0.5873,
+      "max_dd": -0.6097,
+      "calmar": 0.2594,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": null,
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager.json",
+      "RESEARCH_NOTES.md#F51"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v2_diverse_assets",
+    "desc": "capital-manager variant: inverse-vol over 6 asset-class ETFs",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 3.7511,
+      "sharpe": 0.4043,
+      "max_dd": -0.2708,
+      "calmar": 0.3141,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.434,
+      "sharpe": 1.0487,
+      "max_dd": -0.0998,
+      "calmar": 1.6552,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v3_consensus_gating",
+    "desc": "capital-manager variant: trade only on majority specialist agreement",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 65.3356,
+      "sharpe": 0.582,
+      "max_dd": -0.4396,
+      "calmar": 0.3308,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.6105,
+      "sharpe": 0.9309,
+      "max_dd": -0.2257,
+      "calmar": 0.9927,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v4_regime_conditional",
+    "desc": "capital-manager variant: SPY-200MA+VIX regime weight maps",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 46.035,
+      "sharpe": 0.5152,
+      "max_dd": -0.5528,
+      "calmar": 0.2401,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.7542,
+      "sharpe": 1.0537,
+      "max_dd": -0.2393,
+      "calmar": 1.125,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v5_drawdown_overlay_05",
+    "desc": "capital-manager variant: cut sleeve in DD>5%",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 20.8113,
+      "sharpe": 0.3967,
+      "max_dd": -0.4495,
+      "calmar": 0.2334,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.5158,
+      "sharpe": 0.7378,
+      "max_dd": -0.3166,
+      "calmar": 0.6095,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v5_drawdown_overlay_10",
+    "desc": "capital-manager variant: cut sleeve in DD>10%",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 26.1307,
+      "sharpe": 0.4295,
+      "max_dd": -0.5094,
+      "calmar": 0.2213,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.5894,
+      "sharpe": 0.8532,
+      "max_dd": -0.2219,
+      "calmar": 0.9791,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v5_drawdown_overlay_15",
+    "desc": "capital-manager variant: cut sleeve in DD>15%",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 44.9477,
+      "sharpe": 0.5251,
+      "max_dd": -0.5217,
+      "calmar": 0.2528,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.5957,
+      "sharpe": 0.8652,
+      "max_dd": -0.2527,
+      "calmar": 0.8676,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v5_drawdown_overlay_20",
+    "desc": "capital-manager variant: cut sleeve in DD>20% (best v5)",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 54.1525,
+      "sharpe": 0.5653,
+      "max_dd": -0.3785,
+      "calmar": 0.3661,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.6107,
+      "sharpe": 0.8985,
+      "max_dd": -0.2351,
+      "calmar": 0.9531,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v6_vol_target",
+    "desc": "capital-manager variant: scale 1/N base to 15% vol (best IS Calmar 0.46)",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 38.0543,
+      "sharpe": 0.6029,
+      "max_dd": -0.2746,
+      "calmar": 0.4586,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.5163,
+      "sharpe": 0.9299,
+      "max_dd": -0.174,
+      "calmar": 1.1098,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v7_min_variance",
+    "desc": "capital-manager variant: long-only Markowitz GMV, Ledoit-Wolf cov",
+    "ticker": "portfolio",
+    "period": "both",
+    "in_sample": {
+      "total_return": 13.2714,
+      "sharpe": 0.4212,
+      "max_dd": -0.3394,
+      "calmar": 0.2648,
+      "win_rate": null,
+      "trades": null
+    },
+    "oos": {
+      "total_return": 0.5938,
+      "sharpe": 1.001,
+      "max_dd": -0.2135,
+      "calmar": 1.0239,
+      "win_rate": null,
+      "trades": null
+    },
+    "verdict": "null",
+    "source_files": [
+      "results/capital_manager_variants_insample.json",
+      "results/capital_manager_variants_oos.json",
+      "results/s13_reality_check.json",
+      "RESEARCH_NOTES.md#F62",
+      "RESEARCH_NOTES.md#F69",
+      "RESEARCH_NOTES.md#F70"
+    ]
+  },
+  {
+    "category": "portfolio",
+    "module": "variant:v8_narrative_aware",
+    "desc": "capital-manager variant v8 (narrative-aware; un-backtestable scaffold)",
+    "ticker": "portfolio",
+    "period": "none",
+    "in_sample": null,
+    "oos": null,
+    "verdict": "blocked-scaffold",
+    "source_files": [
+      "paper/supplements/session_13_findings.md",
+      "RESEARCH_NOTES.md#F68"
+    ]
+  }
+]

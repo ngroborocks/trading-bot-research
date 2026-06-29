@@ -1,0 +1,123 @@
+{
+  "_meta": {
+    "purpose": "W1.3 — champion strategy per category, selected by OUT-OF-SAMPLE (2024+) Calmar with multiple-comparison correction applied. Companion to results/full_strategy_audit.json + paper/strategy_audit.md.",
+    "selection_rule": "For each category, the champion is the strategy with the highest OOS Calmar that ALSO beats its instrument's buy-and-hold OOS Calmar AND survives multiple-comparison correction. If no strategy in the category clears that bar, champion = 'buy_and_hold' (per W1.3).",
+    "oos_window": "2024-01-01 .. 2026-05 (~594-595 trading days), single bull regime, no crisis (F19).",
+    "correction": "White's Reality Check: any_beats_bench_after_correction_5pct = false (multiple_comparison_riskadj.json); S13 variant RC p=0.924 (s13_reality_check.json, F70); capital manager fails OOS (F52).",
+    "headline": "ZERO categories have a strategy that robustly beats buy-and-hold OOS after correction. Champions are buy-and-hold for every category. Two strategies (01a EDGAR, 02a momentum) are retained NOT as return-champions but as validated DEFENSIVE sleeves (drawdown reduction, F03/F21/F24/F25); their value is regime protection, which the no-crisis OOS window cannot reward."
+  },
+  "oos_baselines": {
+    "buyhold_SPY_calmar": 1.2061,
+    "buyhold_GE_calmar": 2.5606,
+    "buyhold_AAPL_calmar": null,
+    "equal_weight_1N_calmar": 1.0377,
+    "equal_weight_1N_sharpe": 0.986,
+    "combo1_equal_calmar": 1.3334,
+    "combo1_equal_sharpe": 1.0533
+  },
+  "categories": [
+    {
+      "category": "long_term_edgar",
+      "modules": ["01a", "01b", "01c-i", "01c-ii", "01c-iii", "04"],
+      "best_candidate": "01a",
+      "best_candidate_oos_calmar": 1.332,
+      "instrument_bh_oos_calmar": 2.561,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "retained_sleeve": "01a",
+      "rationale": "01a (keyword/frequency EDGAR risk-off) is the study's ONE validated signal — cuts GE max-drawdown -85.5%->-57.1% in-sample (F03), frequency carries the edge (F21), generalizes 7/8 credit names (F24), timing non-random (F25). But OOS Calmar 1.332 < GE B&H 2.561, and Calmar-diff RC p=0.318 (not snooping-robust, F23b). No return-champion -> B&H. 01a RETAINED as a defensive sleeve in the champion stack."
+    },
+    {
+      "category": "long_term_momentum_technical",
+      "modules": ["02a", "02b", "02c"],
+      "best_candidate": "02a_SPY",
+      "best_candidate_oos_calmar": 1.103,
+      "instrument_bh_oos_calmar": 1.206,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "retained_sleeve": "02a",
+      "rationale": "02a (12-1 time-series momentum) beats SPY B&H in-sample on Calmar (0.256 vs 0.180) by cutting drawdown (-33.7% vs -54.7%). OOS Calmar 1.103 < SPY B&H 1.206 (bull regime rewards always-in). 02b mean-rev / 02c ADX both negative. No return-champion -> B&H. 02a RETAINED as a regime-protection sleeve."
+    },
+    {
+      "category": "long_term_news_sentiment",
+      "modules": ["03", "09", "10"],
+      "best_candidate": "03-edgar_AAPL",
+      "best_candidate_oos_calmar": null,
+      "instrument_bh_oos_calmar": null,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "rationale": "Multi-source FinBERT news ~ AAPL B&H in-sample (Calmar 0.222-0.229 vs 0.231); more sources do not help (F11/F15). Null in-sample -> never earned an OOS pass. No champion -> B&H."
+    },
+    {
+      "category": "keyword_classifier",
+      "modules": ["04"],
+      "best_candidate": "04",
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "rationale": "TF-IDF+LogReg best classifier (macro-F1 0.35) but trades like 01a via leaked identity tokens (F12) — no independent edge. Folds into EDGAR -> B&H."
+    },
+    {
+      "category": "day_trading_intraday",
+      "modules": ["05", "06", "07", "10", "19", "20", "21", "22", "23", "36", "37", "38", "39", "40", "41", "42"],
+      "best_candidate": "06_intraday_news_AAPL",
+      "best_candidate_oos_calmar": null,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "rationale": "Every intraday technical/pattern/news strategy is cost-destroyed (transaction-cost frequency wall, F13/F34-38/F53-59); module_06 is the only non-negative (IS Calmar 0.548) but < intraday B&H 0.798 and AAPL-only. None earned an OOS pass. No champion -> B&H / none."
+    },
+    {
+      "category": "alt_data",
+      "modules": ["11", "12", "13", "14", "15", "16", "17", "18", "29", "30", "31"],
+      "best_candidate": null,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "rationale": "Trends (14), insider/Form-4 (15), short interest (16), crypto (18) all null/negative on real data (F29-33). Social (11/12/13/17/29/30/31) blocked — no free historical data (blocked-scaffold). No champion -> B&H."
+    },
+    {
+      "category": "stat_arb",
+      "modules": ["24", "25", "26", "27", "28"],
+      "best_candidate": "26_sector_rotation",
+      "best_candidate_oos_calmar": null,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "rationale": "Pairs (24), ETF-arb (25), basket (27), lead-lag (28) all negative. Sector rotation (26) mild in-sample (Calmar 0.149) but window-fragile and Bonferroni p=1.0 (s12_reality_check). No champion -> B&H."
+    },
+    {
+      "category": "market_structure_concepts",
+      "modules": ["32", "33", "34", "35"],
+      "best_candidate": "33_vix_gate_02a",
+      "best_candidate_oos_calmar": null,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "buy_and_hold",
+      "rationale": "Calendar (32), VIX-regime gate (33), cross-asset (34), put/call (35) all null/negative; 33 vix_gate_02a is just 02a with extra fitting. No champion -> B&H."
+    },
+    {
+      "category": "portfolio_meta_allocator",
+      "modules": ["capital_manager_v1", "variants_v2_v8", "combo1", "combo4"],
+      "best_candidate": "combo1_equal",
+      "best_candidate_oos_calmar": 1.333,
+      "instrument_bh_oos_calmar": 2.561,
+      "beats_bh_oos": false,
+      "snooping_robust": false,
+      "champion": "combo1_equal_best_found",
+      "rationale": "Capital manager v1 fails OOS (Sharpe 0.924 < 1/N 0.986, F52); no S13 variant survives White's RC (p=0.924, F70). Best-found portfolio = Combo1 (02a_SPY + 01a_GE equal-weight), OOS Calmar 1.333 > 1/N 1.038 but Calmar-diff RC p=0.318 (not robust) and < single-name GE B&H 2.561. Combo1 is the deployable best-found portfolio, NOT a robust champion."
+    }
+  ],
+  "retained_defensive_sleeves": {
+    "01a": "EDGAR keyword/frequency risk-off — the one validated drawdown-reducer (F03/F21/F24/F25). Applied to GE, AAPL.",
+    "02a": "12-1 time-series momentum — regime protection (cuts equity-index drawdown). Applied to SPY."
+  },
+  "champion_stack_sleeves_for_W4": {
+    "note": "W4 champion stack = equal-weight across these sleeves, then drawdown overlay (cut at -15%) + 15% vol target. Implements 'no champion -> B&H' by including a B&H market core alongside the two retained defensive sleeves.",
+    "sleeves": ["02a_SPY", "01a_GE", "01a_AAPL", "buyhold_SPY"],
+    "prior": "Per F52/F70 and DeMiguel-Garlappi-Uppal (2009): the champion stack is NOT expected to beat 1/N or Combo1 OOS on return. Its registered value proposition is drawdown control (vol target + DD overlay) in a regime the no-crisis OOS window cannot reward. A null OOS result is a confirmation, not a disappointment."
+  }
+}

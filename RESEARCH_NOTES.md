@@ -640,6 +640,19 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ---
 
+## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
+
+### Finding 71 — Best-of-category audit: NO category has a robust champion; champions = buy-and-hold (W1)
+Compiled every recorded strategy metric in the repo into a faithful machine-readable scoreboard (`results/full_strategy_audit.json`, **160 rows**; report `paper/strategy_audit.md`). Verdict mix: **0 validated-edge**, 60 null, 82 negative, 11 blocked-scaffold, 7 reference. Then selected a champion per category by **OOS Calmar with multiple-comparison correction** (`results/champions.json`).
+
+**Result: champion = buy-and-hold for every one of the 9 categories.** No strategy beats its instrument's buy-and-hold OOS Calmar, and nothing survives correction:
+- **EDGAR (01a):** OOS Calmar 1.332 < GE B&H 2.561; Calmar-diff RC p=0.318 (F23b). The one validated *defensive* signal (F03/F21/F24/F25) — retained as a sleeve, not a return-champion.
+- **Momentum (02a):** OOS Calmar 1.103 < SPY B&H 1.206 — retained as a regime-protection sleeve.
+- **News (03/09), keyword (04), intraday (05-07/19-23/36-42), alt-data (11-18/29-31), stat-arb (24-28), concepts (32-35):** all null/negative/blocked, none earned an OOS pass.
+- **Portfolio:** capital manager fails OOS (F52), no S13 variant survives White's RC (F70); best-found portfolio = Combo1 (OOS Calmar 1.333) but not snooping-robust (RC p=0.318) and < single-name GE B&H.
+
+Two strategies are **retained as validated DEFENSIVE sleeves** (01a EDGAR, 02a momentum) for the W4 champion stack — value = drawdown control, which the no-crisis 2024+ OOS window cannot reward (F19). This confirms the 13-session thesis: **no marketed edge beats simple baselines OOS after correction.** `results/full_strategy_audit.json`, `paper/strategy_audit.md`, `results/champions.json`.
+
 ## Session 13 — Pre-registered capital-manager variants + universe + social pipelines (Findings 53–70)
 
 Designs pre-registered in `paper/preregistration_s13.md` (committed before any OOS). Variants attack F52's overfit modes (performance-chasing, false diversification, selection bias). **In-sample (pre-2024) results below; OOS is a single pre-registered pass (F69/F70).** Sleeve universes: STRAT8 (8 daily strategy sleeves) and ASSET6 (SPY/IWM/TLT/GLD/VNQ/EFA). Baselines in-sample: equal-weight Sharpe 0.58/Calmar 0.27, v1 capital manager 0.62/0.32, Combo 1 0.36/0.29.
