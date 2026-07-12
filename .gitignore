@@ -3,6 +3,11 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Live daily-runner JSON logs (T08): transient, one per market day. Going forward these are
+# gitignored; the reviewable artifact is the weekly digest (*.md, T09), not raw JSON. Already
+# committed logs (logs/live/2026-06-26.json, daily_2026-06-29.json) stay tracked as history.
+logs/live/*.json
+
 # C extensions
 *.so
 
