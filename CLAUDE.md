@@ -159,7 +159,14 @@ the null result.
   untouched. Run before trusting any engine/strategy change.
 - Module backtests: `venv\Scripts\python.exe run_module_XX.py` (e.g. `run_module_01c.py`);
   agent layer: `run_phase_c.py`; LLM benchmark: `run_llm_benchmark.py` (incremental +
-  resumable — run in foreground chunks per the 3-minute rule).
+  resumable — run in foreground chunks per the 3-minute rule; scoring loop is doc-level
+  kill-safe via `scripts/chunked_run.py`, T14. **Caution:** running it with
+  `results/llm_bench_preds.json` absent recomputes `_agreement_with_claude` from empty and wipes
+  it — the benchmark is already complete, so don't re-run it without the preds file present).
+- **Kill-timer-safe long jobs (T14):** `scripts/chunked_run.py` — `chunked_run(items, process,
+  state_path, chunk_seconds=150)` runs a deterministic `process` over `items` in time-bounded,
+  resumable chunks with a JSON state file (self-test: `python scripts/chunked_run.py --demo`).
+  Use it for any job that risks the ~3-minute background kill.
 - Paper: rebuild `paper/latex/arxiv_submission.zip` via `build_arxiv_zip.py`; compile on
   Overleaf per `paper/COMPILE_INSTRUCTIONS.md` (pdflatex is not installed locally — never
   fake a PDF).

@@ -27,6 +27,7 @@ import pandas as pd
 
 from modules.llm.local_client import LocalSentimentClient
 from modules.llm.claude_client import ClaudeSentimentClient
+from scripts.chunked_run import run_to_completion
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -53,14 +54,25 @@ def _err_score(e):
             "_output_tokens": 0, "_cost_usd": 0.0, "_error": str(e)[:80]}
 
 
-def _score_all_serial(client, docs):
-    out = []
-    for d in docs:
+def _score_all_chunked(client, docs, model):
+    """Score docs resumably in kill-timer-safe time-bounded chunks (T14, scripts/chunked_run).
+
+    Per-doc scoring is deterministic (temperature 0), so the ordered result is IDENTICAL to a
+    single serial pass — this is a checkpointing refactor, not a behaviour change. Chunk state is
+    transient (results/llm_bench_chunk_<model>.json) and removed once the model completes.
+    """
+    safe = model.replace(":", "_").replace("/", "_")
+    state = f"results/llm_bench_chunk_{safe}.json"
+
+    def process(d):
         try:
-            out.append(client.score(d["text"], ticker=d["ticker"], kind=d["kind"]))
+            return client.score(d["text"], ticker=d["ticker"], kind=d["kind"])
         except Exception as e:
-            out.append(_err_score(e))
-    return out
+            return _err_score(e)
+
+    scores = run_to_completion(docs, process, state, chunk_seconds=150)
+    Path(state).unlink(missing_ok=True)
+    return scores
 
 
 def _score_all_parallel(client, docs, workers=5):
@@ -124,7 +136,7 @@ def main():
             if model not in have:
                 print(f"  [skip] {model} not pulled", flush=True); continue
             t0 = time.time()
-            scores = _score_all_serial(LocalSentimentClient(model, host=PINNED), docs)
+            scores = _score_all_chunked(LocalSentimentClient(model, host=PINNED), docs, model)
             results[key] = {**_metrics(scores, labels), "elapsed_s": round(time.time() - t0, 1)}
             preds[key] = [float(s["sentiment"]) for s in scores]
             _save(results); _save(preds, PREDS)

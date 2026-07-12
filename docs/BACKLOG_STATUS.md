@@ -20,7 +20,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T11** Requirements freeze | DONE | `requirements.txt` pinned/pruned + torch note; fresh venv (core subset) runs `smoke_test.py` to full PASS (PROJECT_STATE "Reproducibility") |
 | **T12** Data cache manifest | DONE | `scripts/build_data_manifest.py` → `data/MANIFEST.md` (595 files / 6.7M rows / 285 MB, per-group provenance + Reddit academic-archive caveat); linked from PROJECT_STATE |
 | **T13** Secrets hygiene sweep | DONE (report) | `docs/SECRETS_AUDIT.md` (`c3c0aab`); NGC-key rotation is HUMAN |
-| **T14** Kill-timer-safe runner | OPEN | → `scripts/chunked_run.py`; `run_llm_benchmark.py` refactor (this sweep) |
+| **T14** Kill-timer-safe runner | DONE | `scripts/chunked_run.py` (`--demo` PASS: 20 items, resume, 0 rework); `run_llm_benchmark.py` local loop refactored onto it; offline test proves chunked==serial; benchmark data untouched; CLAUDE.md documented |
 | **T15** Forward-test protocol | DONE | `docs/FORWARD_TEST_PROTOCOL.md` (`11d9a24`) |
 | **T16** Overleaf PDF | HUMAN | needs `pdflatex`/Overleaf; `paper/COMPILE_INSTRUCTIONS.md`. No `paper/latex/main.pdf` in repo |
 | **T17** Reading checklist | OPEN | → `paper/READING_CHECKLIST.md` (this sweep) |

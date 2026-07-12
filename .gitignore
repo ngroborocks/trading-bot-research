@@ -8,6 +8,11 @@ __pycache__/
 # committed logs (logs/live/2026-06-26.json, daily_2026-06-29.json) stay tracked as history.
 logs/live/*.json
 
+# Transient chunk state from scripts/chunked_run.py (T14) — removed on completion; a leftover
+# only appears if a run was killed mid-chunk.
+results/llm_bench_chunk_*.json
+results/_chunked_run_demo_state.json
+
 # C extensions
 *.so
 
