@@ -75,6 +75,22 @@ desktop or authenticated network shares that S4U restricts.
   live proof it works under S4U. **Do not force an off-schedule run to test it** — let the
   schedule fire.
 
+## Weekly digest (T09)
+
+`scripts/weekly_digest.py` rolls up the last 5 daily logs (PnL, turnover, current book, equity vs
+SPY drawdown over the window) into `logs/live/weekly_<date>.md` — the **reviewable artifact** the
+log policy (T08) points at, so the human can watch the forward test without opening JSON. Derived
+entirely from logs on disk (no data fetch, no holdout, no trading). Notifications are **stubbed**
+(print only — no email/Slack). It is a run-health digest, **not** a forward-test evaluation
+(`docs/FORWARD_TEST_PROTOCOL.md` gates the first real evaluation to 2026-10-01).
+
+- Manual run: `venv\Scripts\python scripts/weekly_digest.py`
+- **Scheduled task `TradingBotWeeklyDigest`** — Fridays 16:30, registered from
+  `scripts/weekly_digest_task.xml` (interactive-token, per-user — **no elevation needed**; unlike
+  the daily runner's S4U change in G5). Re-register if lost:
+  `schtasks /create /tn "TradingBotWeeklyDigest" /xml "C:\Users\NEILG\Documents\trading-bot-research\scripts\weekly_digest_task.xml" /f`
+  Verify: `schtasks /query /tn "TradingBotWeeklyDigest"`.
+
 ## Crash / double-trade drill (T07)
 
 `scripts/crash_drill.py` adversarially tests the "never double-trades" claim with **mocked**

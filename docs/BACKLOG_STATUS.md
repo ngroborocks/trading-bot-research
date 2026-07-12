@@ -15,7 +15,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T06** Position reconciliation report | DONE | `scripts/reconcile_positions.py` + `logs/live/reconciliation_2026-07-12.md` (read-only; 58 SPY vs target 57 = 1-share idempotent drift) |
 | **T07** Crash / double-trade drill | DONE | `scripts/crash_drill.py` + RUNBOOK "Crash / double-trade drill"; drill caught a real double-submit on restart-while-pending → smallest fix (open-order guard) in `alpaca_executor.reconcile` → both cases PASS |
 | **T08** Live log policy | DONE | `.gitignore` `logs/live/*.json`; RUNBOOK policy (`0ee091d`) |
-| **T09** Weekly digest + Fri task | OPEN | → `scripts/weekly_digest.py` + `logs/live/weekly_<date>.md` + Fri 16:30 task (this sweep) |
+| **T09** Weekly digest + Fri task | DONE | `scripts/weekly_digest.py` + `logs/live/weekly_2026-07-12.md`; task `TradingBotWeeklyDigest` Fri 16:30 registered+queried (Next Run 7/17); notify stubbed |
 | **T10** Reproducibility smoke suite | OPEN | → `scripts/smoke_test.py` (3 in-sample backtests vs stored results) (this sweep) |
 | **T11** Requirements freeze | OPEN | → pinned `requirements.txt` + torch note (this sweep) |
 | **T12** Data cache manifest | OPEN | → `scripts/build_data_manifest.py` → `data/MANIFEST.md` (this sweep) |
