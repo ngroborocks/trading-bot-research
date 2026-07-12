@@ -40,6 +40,8 @@ The live paper account is the project's only fresh OOS data and it is accruing *
 committed protocol (evaluation date, metrics, stopping rules) erodes the claim that the
 forward test is untouched OOS. Nothing else produces new evidence for the paper.
 **Owner:** CODER (design-only doc; no data peeking). **Effort:** small. **Unblocked now.**
+**Update 2026-07-12:** DONE — `docs/FORWARD_TEST_PROTOCOL.md` written (go-live 6/30, first eval
+2026-10-01, no-early-peeking clause, metrics, 7/1–7/2 gap logged). Pre-registration only.
 
 ## G5 — Daily runner silently skips when not logged in
 
