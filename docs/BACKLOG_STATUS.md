@@ -18,7 +18,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T09** Weekly digest + Fri task | DONE | `scripts/weekly_digest.py` + `logs/live/weekly_2026-07-12.md`; task `TradingBotWeeklyDigest` Fri 16:30 registered+queried (Next Run 7/17); notify stubbed |
 | **T10** Reproducibility smoke suite | DONE | `scripts/smoke_test.py` — all 3 in-sample backtests reproduce stored results EXACTLY (|d|=0.0000), ~50s; command in `CLAUDE.md` |
 | **T11** Requirements freeze | DONE | `requirements.txt` pinned/pruned + torch note; fresh venv (core subset) runs `smoke_test.py` to full PASS (PROJECT_STATE "Reproducibility") |
-| **T12** Data cache manifest | OPEN | → `scripts/build_data_manifest.py` → `data/MANIFEST.md` (this sweep) |
+| **T12** Data cache manifest | DONE | `scripts/build_data_manifest.py` → `data/MANIFEST.md` (595 files / 6.7M rows / 285 MB, per-group provenance + Reddit academic-archive caveat); linked from PROJECT_STATE |
 | **T13** Secrets hygiene sweep | DONE (report) | `docs/SECRETS_AUDIT.md` (`c3c0aab`); NGC-key rotation is HUMAN |
 | **T14** Kill-timer-safe runner | OPEN | → `scripts/chunked_run.py`; `run_llm_benchmark.py` refactor (this sweep) |
 | **T15** Forward-test protocol | DONE | `docs/FORWARD_TEST_PROTOCOL.md` (`11d9a24`) |

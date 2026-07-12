@@ -33,7 +33,7 @@ pre-registration, out-of-sample hold-out).
 | `CLAUDE.md` · `DECISIONS.md` · `BACKLOG.md` | coder standing context · design decisions D1–D9 · task packets T01–T24 |
 | `docs/` | `VERIFICATION.md` (doc-vs-repo audit), `SECRETS_AUDIT.md`, `planner_2026-07-11/` (originals) |
 | `GAPS.md` | ranked missing / stale / unverified list (2026-07-12) |
-| `data/` (gitignored: `intraday/`, raw news) · `models/` · `venv/` | caches / weights / env |
+| `data/` (gitignored: `intraday/`, raw news) · `models/` · `venv/` | caches / weights / env — inventory + provenance in `data/MANIFEST.md` (T12) |
 
 ## Reproducibility / environment (T10–T11)
 
