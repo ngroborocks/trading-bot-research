@@ -33,10 +33,21 @@ inside each packet's own commit as this sweep proceeds.
 | **T24** v1.0 release tag | PENDING-HUMAN | Deps `main.pdf` (T16) — **absent from repo**, so the tag is blocked; cut after Overleaf PDF lands |
 | **T25** S17 insider-tracking candidate | GATED | pre-registered `docs/SESSION_17_CANDIDATE_insider_tracking.md`; needs human GO |
 
-## Remaining after this sweep (owner) — updated as the sweep closes
+## Remaining after this sweep (owner) — FINAL (sweep complete 2026-07-12)
 
-- **HUMAN:** T16 (Overleaf compile → `main.pdf`), then T24 (v1.0 tag); rotate the leaked NGC key
-  + confirm Alpaca key rotation (SECRETS_AUDIT); apply the G5 S4U task change (one elevated
-  command, RUNBOOK); send T19 application; confirm boss/coder routing (CLAUDE.md).
-- **GATED (human GO):** T25 (S17 candidate) — stays gated, not started.
-- **CODER:** the T06/T07/T09/T10/T11/T12/T14/T17–T21 packets are being closed in this sweep.
+**CODER: nothing left.** Every coder-safe packet is DONE (T01–T15 except human/gated, T17–T21),
+plus the read-only diagnostic (`docs/ARCHITECTURE_AND_VALIDITY_CHECK.md`). All committed + pushed;
+tree clean; `scripts/smoke_test.py` green.
+
+**HUMAN (in rough priority order):**
+1. **Rotate the leaked NGC key** (ngc.nvidia.com) + confirm Alpaca key rotation — `docs/SECRETS_AUDIT.md`. (fastest, closes the one real exposure)
+2. **Apply the G5 S4U scheduled-task change** — one elevated command in `modules/live/RUNBOOK.md` (fixes logged-off skips).
+3. **T16 → T24:** Overleaf-compile the paper (`paper/COMPILE_INSTRUCTIONS.md`) to produce `paper/latex/main.pdf`; **then** cut the **v1.0** tag (T24, blocked until the PDF exists).
+4. **Send** the researcher-credit application when ready (`paper/EXTERNAL_RESEARCHER_APPLICATION_EMAIL.txt`, READY-TO-SEND).
+5. Read the paper (`paper/READ_ME_FIRST.md` → `paper/SYSTEM_OVERVIEW.md`); get one markets-literate reviewer (`paper/review_packet/`).
+6. Confirm the boss/coder routing section in `CLAUDE.md` matches intent; verify Neil's grade→STS cycle and the other `HUMAN-VERIFY` venue items (`paper/venue_targets.md`).
+7. Regenerate `one_pager.tex` / `extended_abstract.tex` from the refreshed `.md` on the next PDF build (T21 note).
+
+**GATED (needs explicit human GO):**
+- **T22 — CLOSED** (components never built; not to be built).
+- **T25** — S17 insider/political-tracking candidate; pre-registered, **stays gated, not started**.
