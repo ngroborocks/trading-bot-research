@@ -17,7 +17,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T08** Live log policy | DONE | `.gitignore` `logs/live/*.json`; RUNBOOK policy (`0ee091d`) |
 | **T09** Weekly digest + Fri task | DONE | `scripts/weekly_digest.py` + `logs/live/weekly_2026-07-12.md`; task `TradingBotWeeklyDigest` Fri 16:30 registered+queried (Next Run 7/17); notify stubbed |
 | **T10** Reproducibility smoke suite | DONE | `scripts/smoke_test.py` — all 3 in-sample backtests reproduce stored results EXACTLY (|d|=0.0000), ~50s; command in `CLAUDE.md` |
-| **T11** Requirements freeze | OPEN | → pinned `requirements.txt` + torch note (this sweep) |
+| **T11** Requirements freeze | DONE | `requirements.txt` pinned/pruned + torch note; fresh venv (core subset) runs `smoke_test.py` to full PASS (PROJECT_STATE "Reproducibility") |
 | **T12** Data cache manifest | OPEN | → `scripts/build_data_manifest.py` → `data/MANIFEST.md` (this sweep) |
 | **T13** Secrets hygiene sweep | DONE (report) | `docs/SECRETS_AUDIT.md` (`c3c0aab`); NGC-key rotation is HUMAN |
 | **T14** Kill-timer-safe runner | OPEN | → `scripts/chunked_run.py`; `run_llm_benchmark.py` refactor (this sweep) |

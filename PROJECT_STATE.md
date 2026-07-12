@@ -35,6 +35,15 @@ pre-registration, out-of-sample hold-out).
 | `GAPS.md` | ranked missing / stale / unverified list (2026-07-12) |
 | `data/` (gitignored: `intraday/`, raw news) · `models/` · `venv/` | caches / weights / env |
 
+## Reproducibility / environment (T10–T11)
+
+`scripts/smoke_test.py` re-runs 3 canonical in-sample backtests (02a/SPY, 01a/GE, champion stack
+v9) and asserts they match stored `results/*.json` — all reproduce **exactly** (|d|=0.0000).
+`requirements.txt` (T11) is pinned to the working venv, pruned to actually-imported packages
+(torch installed separately — see the file's torch note). **Fresh-venv check (2026-07-12):** a
+clean venv installed from the core `requirements.txt` subset runs `scripts/smoke_test.py` to a
+full PASS, confirming the pin is sufficient (the smoke/backtest/live paths need no torch).
+
 ## How to run
 
 **Live paper trader** (once per market day; reuses backtest signal code, never re-implements it):

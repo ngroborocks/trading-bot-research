@@ -1,0 +1,38 @@
+# requirements.txt — trading-bot-research (T11 freeze, 2026-07-12)
+# Pinned to the working venv that passes scripts/smoke_test.py (T10). Actually-imported
+# packages only (pruned from a 16-session organic env). Python 3.12.
+#
+# Fresh install:  python -m venv venv && venv\Scripts\pip install -r requirements.txt
+# then install torch separately (see the torch note at the bottom) if you need the ML sleeves.
+
+# --- core: backtest engine + data + portfolio (needed by scripts/smoke_test.py & all backtests) ---
+pandas==3.0.3
+numpy==2.5.0
+pyarrow==24.0.0          # Parquet engine — all caches are Parquet, never CSV/pickle
+scipy==1.18.0
+statsmodels==0.14.6
+scikit-learn==1.9.0
+joblib==1.5.3
+yfinance==1.4.1
+requests==2.34.2         # also the transport for the local Ollama LLM tier (HTTP)
+python-dotenv==1.2.2
+matplotlib==3.11.0
+
+# --- live paper trading (modules/live) ---
+alpaca-py==0.43.4
+
+# --- LLM reasoning tier (modules/llm/claude_client) ---
+anthropic==0.112.0
+
+# --- ML modules (module_01c fine-tune/inference) — NOT needed for smoke_test.py or live trading ---
+transformers==5.12.1
+datasets==5.0.0
+# accelerate==1.14.0     # only for GPU training runs (train_module_01c.py); uncomment if training
+
+# --- torch: install SEPARATELY (not a plain PyPI wheel in this repo) ---
+# The working build is a CUDA dev wheel pinned to cuda:1 / RTX 4070 Ti:
+#     torch==2.12.0.dev20260408+cu128   (CUDA 12.8)
+# For a plain reproducible install pick the wheel matching your CUDA, e.g. CUDA 12.1:
+#     pip install torch --index-url https://download.pytorch.org/whl/cu121
+# (The planner's spec said cu121; the actual working env is a cu128 dev build. torch is only
+#  imported by the ML sleeves — the smoke suite, backtests, and live trader do not need it.)
