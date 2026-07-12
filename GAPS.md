@@ -78,14 +78,12 @@ were manually verified today (match), but there's no `reconcile_positions.py` pr
 committed report. Blocks the weekly digest (T09) and a clean tree.
 **Owner:** CODER after a one-line HUMAN choice (track vs ignore logs). **Effort:** small.
 
-## G9 — Session 15: formally close or execute (T23)
+## G9 — Session 15: formally close or execute (T23) — ✅ CLOSED 2026-07-12
 
-Resolved fact: S15 **never ran** (no artifacts, no commits, no F73–F79). Since there is no
-sunk work to salvage, option (b) — formal closure note in PROJECT_STATE.md — is the natural
-choice per D8 (stop expanding), but the choice is explicitly the human's. Until recorded,
-the findings ledger has an unexplained numbering gap for outside readers (the paper says
-"~80 findings"; actual count is 73 assigned numbers).
-**Owner:** GATED (human picks a/b; coder executes). **Effort:** trivial for (b).
+**Resolved.** Human closed S15 as out-of-scope for v1.0 (option b): it never ran, so there was
+no sunk work to salvage. Closure rationale committed in PROJECT_STATE.md "Session 15 — CLOSED";
+the F72→F80 numbering gap is now explained once in PROJECT_STATE.md "Known doc gaps". No longer
+an open gate. (Prediction-markets may return later as a candidate, like S17 — not current scope.)
 
 ## G10 — S14 W2/W3 Google/Reddit/YouTube pipelines: keys never added, nothing verified (T22)
 

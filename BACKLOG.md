@@ -26,8 +26,11 @@ before execution. Packets marked **(HUMAN-LOOP)** contain a step only the human 
 - **T13 ✅ REPORT DONE** — `docs/SECRETS_AUDIT.md`: one real leak (NGC key in HANDOFF.md + git
   history, masked in working tree 2026-07-12); Alpaca/Anthropic/`sk-ant`/`PK…` hits are
   placeholders or base64 false positives. Rotation + any history rewrite are human decisions.
-- **T22 / T23 ⛔ GATED** — awaiting human GO / a-b choice. Note S15 = never ran, so T23's
-  option (a) has no sunk work to salvage.
+- **T22 ⛔ GATED** — awaiting human GO (Google/S14-pipeline smokes may spend quota).
+- **T23 ✅ CLOSED** — human decision 2026-07-12: Session 15 formally closed as out-of-scope
+  (never ran, no sunk work). Rationale in PROJECT_STATE.md "Session 15 — CLOSED". No longer a gate.
+- **T25 ⛔ GATED** — S17 insider/political-tracking candidate; pre-registered in
+  `docs/SESSION_17_CANDIDATE_insider_tracking.md`; needs its own human GO.
 
 ---
 
@@ -163,10 +166,11 @@ CONTEXT: Keys were added late; some recipes may never have been "lit up." Human 
 DONE-WHEN: Table committed; scaffolds labeled honestly.
 FORBIDDEN: Bulk fetches; building strategies on top; spending beyond single-sample calls.
 
-### T23 — (GATED) Session 15 close-or-finish
+### T23 — (CLOSED 2026-07-12) Session 15 close-or-finish
 TASK: Per T03's S15 status, human picks: (a) execute a minimum viable pre-registered Polymarket/Kalshi lead-lag test from SESSION_15_PROMPT.md, or (b) formally close S15 as out-of-scope in PROJECT_STATE.md with rationale.
+**RESOLVED — option (b).** S15 never ran (no sunk work), so option (a) had no basis. Human closed S15 as out-of-scope for v1.0; rationale committed in PROJECT_STATE.md "Session 15 — CLOSED". No further action.
 CONTEXT: D8 says stop expanding; option (a) exists only if partial work is already sunk. Deps: T03; human choice recorded first.
-DONE-WHEN: Chosen path executed; finding or closure note committed.
+DONE-WHEN: ✅ Closure note committed in PROJECT_STATE.md.
 FORBIDDEN: Starting without the recorded a/b choice; any OOS touch without pre-registration.
 
 ### T24 — v1.0 release tag

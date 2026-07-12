@@ -41,8 +41,9 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
   is now **`hermes3:8b`** (flipped from qwen3:8b in T04, 2026-07-12: ~0.8 s/doc vs qwen3's
   ~18 s/doc; ~chance on the label either way, so no edge cost). Claude reasoning path unchanged;
   see the F80 addendum in RESEARCH_NOTES.md.
-- **Session 15 (prediction markets, F75–F79): never ran.** No module, no commits, no
-  supplement, no findings. Close-or-finish is a gated human choice (BACKLOG T23).
+- **Session 15 (prediction markets, F73–F79 reserved): never ran, now CLOSED.** No module,
+  commits, supplement, or findings ever existed; human formally closed it as out-of-scope for
+  v1.0 on 2026-07-12 (T23, option b) — rationale in PROJECT_STATE.md "Session 15 — CLOSED".
 - **S14 W2/W3 (Reddit historical / YouTube / Gemini bulk / BigQuery GDELT): never
   executed** — the required keys were never added to `.env` (it holds only
   `ANTHROPIC_API_KEY`, `ALPACA_KEY`, `ALPACA_SECRET`). Unblock recipes: S14 section below.
@@ -57,8 +58,10 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
   `paper/READ_ME_FIRST.md`; send the researcher-credit application (T19); confirm Alpaca
   key rotation; rotate the leaked NGC key; confirm the boss/coder routing section in
   CLAUDE.md matches intent.
-- **Gated (need explicit human GO):** T22 Google/S14-pipeline smoke tests; T23 Session-15
-  close-or-finish choice.
+- **Gated (need explicit human GO):** T22 Google/S14-pipeline smoke tests; T25 Session-17
+  insider/political-tracking candidate (pre-registered in
+  `docs/SESSION_17_CANDIDATE_insider_tracking.md`). *(T23 Session-15 is now CLOSED, not gated.)*
+- **Live system:** G5 S4U task fix prepared — needs one elevated command to apply (RUNBOOK).
 - **Coder queue:** BACKLOG.md (status snapshot at top); ranked gap list in GAPS.md.
 
 ---

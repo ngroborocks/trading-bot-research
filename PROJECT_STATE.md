@@ -90,3 +90,16 @@ recorded. Only cosmetic items:
 - **F26–28, F32, F44–46** (Session-12 blocked social/scaffold modules) are documented in aggregate
   in the Session-12 section header (`Findings 26–52`) and `paper/supplements/session_12_findings.md`
   scoreboard, rather than as individual `### Finding N` headers — covered, not missing.
+
+## Session 15 — CLOSED as out-of-scope (human decision, 2026-07-12, BACKLOG T23)
+
+Session 15 (prediction markets — a Polymarket/Kalshi lead-lag test, findings F73–F79 reserved)
+**never ran**: no module, no commits, no supplement, no results exist (verified in
+`docs/VERIFICATION.md` #14). Because there was **no sunk work to salvage**, the T23 option to
+execute a minimum-viable pre-registered test had no basis, and the project owner has **formally
+closed Session 15 as out-of-scope for v1.0**. Rationale (per D8): the science is settled across
+15 executed sessions — the priority is packaging the honest null and running the live forward
+test, not opening a new data domain. Prediction-markets tracking remains a *possible future
+candidate* (in the same spirit as the S17 insider-tracking candidate), but is **not** part of the
+current scope and holds no reserved finding numbers going forward. **This closes the T23 gate;**
+it is no longer an open decision.
