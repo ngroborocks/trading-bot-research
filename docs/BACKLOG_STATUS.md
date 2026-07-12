@@ -26,7 +26,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T17** Reading checklist | DONE | `paper/READING_CHECKLIST.md` — per-section verification questions, each tied to a Finding/`results/*.json`; ≤2 pages |
 | **T18** External reviewer packet | DONE | `paper/review_packet/` (README index + reproduce pointer + `REVIEWER_QUESTIONS.md` — 5 specific adversarial questions on F72/F24/RC/cost-fairness/forward-test); uses `full_paper.md` (PDF pending T16) |
 | **T19** Researcher application | DONE | `paper/EXTERNAL_RESEARCHER_APPLICATION.md` final-passed (F01–F72+F80, validity-audit + 1-cmd reproduce added) + `..._EMAIL.txt` plain-text; both marked READY-TO-SEND (human sends) |
-| **T20** Venue deadline refresh | OPEN | → `paper/venue_targets.md` web-verified (this sweep) |
+| **T20** Venue deadline refresh | DONE | `paper/venue_targets.md` T20 refresh block — ICAIF (Aug 2 '26), STS 2027 (Nov 5 '26), arXiv Jan-2026 endorsement, PLOS $2,477, JRFM CHF 1,600 re-verified w/ source URLs; 6 items flagged HUMAN-VERIFY, none guessed |
 | **T21** College-app supplement | OPEN | → `paper/college_app_supplement/` refreshed (this sweep) |
 | **T22** Google/S14 W2/W3 verification | **CLOSED** | Human decision 2026-07-12: components were **never built** (T01: no `gemini_client.py`, no Google/Reddit/YouTube keys ever in `.env`) — nothing exists to smoke-test. Not built. |
 | **T23** Session 15 close-or-finish | CLOSED | Human: S15 out-of-scope (`2c19881`); PROJECT_STATE "Session 15 — CLOSED" |

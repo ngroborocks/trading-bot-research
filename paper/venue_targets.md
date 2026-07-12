@@ -1,6 +1,8 @@
 # Venue Targets (W3.3)
 
-**Date compiled:** 2026-06-26. **Author context:** high-school junior, independent
+**Date compiled:** 2026-06-26. **Deadlines re-verified (T20):** 2026-07-12 — see the refresh block
+directly below (source URLs attached; unverifiable items flagged HUMAN-VERIFY).
+**Author context:** high-school junior, independent
 researcher. **Paper:** ~13,832-word honest quantitative-finance study. Main results
 are largely **negative/null** (marketed edges — ML/LLM sentiment, multi-source news,
 high-frequency data, autonomous LLM agents — do **not** beat simple baselines), plus
@@ -8,10 +10,33 @@ a **methodological contribution** (one-engine fair comparison; a transaction-cos
 "frequency wall"; 1/N equal-weight robustness that generalizes out-of-sample) and a
 process contribution (an **LLM-adversarial-review** loop).
 
-> **Update (Session 16):** the project has since grown to 80 findings with added rigor
-> (pre-registration before OOS, multiple-comparison correction) and a live Alpaca *paper*
+> **Update (Session 16):** the project has since grown to ~80 findings (F01–F72 + F80) with added
+> rigor (pre-registration before OOS, multiple-comparison correction) and a live Alpaca *paper*
 > deployment of the champion stack — all reinforcing the negative result. The venue assessment
 > below is unchanged; these extensions (in `paper/supplements/`) only strengthen the pitch.
+
+## T20 deadline refresh — web-verified 2026-07-12 (source URLs)
+
+Re-checked the actionable/time-sensitive facts against live pages (July 2026). **All confirmed for
+the current cycle:**
+
+| Item | Verified value | Source (verified 2026-07-12) |
+|---|---|---|
+| ICAIF '26 paper deadline | **Aug 2, 2026** — Milan Nov 14–17; ≤8-page ACM `sigconf` incl. refs; CMT; double-blind | https://icaif2026.org/call-for-papers.html |
+| Regeneron STS 2027 deadline | **Nov 5, 2026, 8:00pm ET** — apps open Jun 1–Nov 5, 2026; **seniors only** | https://www.societyforscience.org/regeneron-sts/ |
+| arXiv endorsement (q-fin) | **Jan 21, 2026 policy:** institutional email alone **no longer sufficient**; new authors need academic email **+ prior authorship**, else a **personal endorsement** from an established arXiv author | https://blog.arxiv.org/2026/01/21/attention-authors-updated-endorsement-policy/ |
+| PLOS ONE APC + null-results | **$2,477** (2026); **explicitly welcomes negative/null results**; partial fee assistance case-by-case | https://plos.org/fees/ |
+| MDPI JRFM APC | **CHF 1,600** | https://www.mdpi.com/journal/jrfm/apc |
+| SSRN (first move) | Free; **no endorser/affiliation**; light editorial screen (not peer review) | https://www.ssrn.com/ (prior-verified, stable) |
+
+**Still HUMAN-VERIFY** (could not be confirmed for the 2026 cycle from a primary source this pass —
+do NOT rely on these without checking):
+- **ICAIF '26 *workshop* CFP** (separate from the main track) — not posted/found; watch `icaif2026.org`.
+- Whether a **NeurIPS/ICML 2026 ML-finance workshop** runs + its paper deadline — workshop slate not finalized.
+- **AAAI-27 Undergraduate Consortium** exact deadline + whether high-schoolers are eligible (extrapolated from AAAI-26; UC is undergrad-oriented).
+- **Alt high-school journals** (JSR / IJHSR / STEM Fellowship) current scope + fees.
+- **PLOS ONE partial-waiver** exact terms/amount for an unfunded independent author.
+- **The author's grade→STS cycle:** STS 2027 (Nov 5, 2026) applies **only if Neil is a senior in fall 2026** — human must confirm grade.
 
 This document assesses realistic venues honestly. Verification status is marked per
 fact: **[verified-web]** = confirmed via a 2026 web lookup during compilation;
