@@ -172,3 +172,9 @@ TASK: Tag `v1.0` on GitHub with release notes (headline findings, how to run liv
 CONTEXT: Freezes the citable, reviewable state of the project. Deps: T02, T10, T16.
 DONE-WHEN: Tag pushed; release visible with attachments.
 FORBIDDEN: Including `.env` or >100MB data files; force-push; tagging with a dirty tree.
+
+### T25 — (GATED) Session 17 insider-tracking candidate
+TASK: On explicit human GO, execute the pre-registered design in `docs/SESSION_17_CANDIDATE_insider_tracking.md` — 13F flagship-fund cloning (V1) + congressional STOCK Act purchase tracking (V2) + 50/50 blend (V3), long-only US equities, all timing on filing/disclosure date +1 (never as-of/trade date).
+CONTEXT: A pre-registered candidate for a new information-edge hypothesis, distinct from all prior sessions. Rules are frozen in the doc BEFORE any data peek. Null benchmarks: SPY B&H, NANC/KRUZ ETFs, champion stack. Deps: T03 + **human GO** (shares the T23 gate).
+DONE-WHEN: Human records GO; then data-plumbing + in-sample H1 packet runs with the pre-registration frozen as-is; findings or documented null committed.
+FORBIDDEN: ANY execution before the gate — no 13F/congressional/market data fetch, no loader or strategy code, no backtest; touching the 2024+ holdout; placing trades; changing books/weights; altering the pre-registration after seeing data.
