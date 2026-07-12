@@ -53,21 +53,35 @@ venv\Scripts\python run_module_02.py              # a single strategy module
 ```
 
 **Tiered LLM sentiment** (F80): `modules/llm/tiered.py` — `bulk_score()` routes to a free local
-model (default `qwen3:8b`) on the cuda:1 Ollama server (:11435); `cross_validate()` adds Claude.
+model (default `hermes3:8b` since T04 2026-07-12, flipped from qwen3:8b for bulk throughput) on
+the cuda:1 Ollama server (:11435); `cross_validate()` adds Claude. (Gemini tier: cost-priced in
+F80 only, never built/accuracy-tested.)
 
 ## Where to read the results
 
 Start with `paper/READ_ME_FIRST.md` → `paper/executive_summary.md` → `paper/handout.md` →
 `paper/full_paper.md` → `paper/supplements/`. Findings index: `RESEARCH_NOTES_INDEX.md`.
 
-## Known doc gaps (P2.2 integrity check — reported, not fabricated)
+## Known doc gaps — findings integrity (single authoritative note; P2.2 + T03 re-verified 2026-07-12)
 
-Cross-checked every Finding number + `results/*.json` referenced in HANDOFF / index / supplements
-against `RESEARCH_NOTES.md` and disk. **All findings F1–F72 + F80 are documented; no results were
-missing or fabricated.** Only cosmetic items:
+Cross-checked every Finding number + `results/*.json` referenced in HANDOFF / index / supplements /
+paper against `RESEARCH_NOTES.md` and disk. **All findings F1–F72 + F80 are documented; no results
+were missing or fabricated.** This is the one place the numbering gap and cosmetic items are
+recorded. Only cosmetic items:
 
-- **Finding-number jump F72 → F80.** F73–F79 were never assigned (Session 15 produced no numbered
-  finding); nothing references them. Harmless numbering gap.
+- **Finding-number jump F72 → F80 — the authoritative explanation.** F73–F79 were **reserved for
+  Session 15 (prediction markets), which NEVER RAN** (no module, no commits, no supplement, no
+  results — confirmed in `docs/VERIFICATION.md` #14 and T23 closure below). No document, index
+  entry, or paper sentence references F73–F79. The paper/handout phrase "~80 findings" refers to
+  the highest finding number (F80), not a count; the actual count of assigned numbers is 73.
+  Harmless numbering gap, explained here once.
+- **T03 re-verification (2026-07-12):** after the T04 model flip and doc consolidation, re-swept
+  every doc + the paper + LaTeX. **Gemini is correctly described everywhere as cost-priced-only /
+  designed-but-never-built — it was NEVER accuracy-tested;** the main manuscript and LaTeX contain
+  no Gemini claim at all (F80 lives only in the S16 supplement). Corrected stale doc text where the
+  T04 flip had left "default qwen3:8b" (HANDOFF current-state, PROJECT_STATE, index title) — the F80
+  finding *body* was left intact with an appended addendum, not rewritten. No fabricated or
+  renumbered findings.
 - **`results/llm_bench_preds.json`** (cited in F80) is intentionally absent — a transient
   intermediate; the agreement it fed is already persisted in `results/llm_sentiment_benchmark.json`
   (documented in F80).

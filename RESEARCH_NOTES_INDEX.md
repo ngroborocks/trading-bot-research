@@ -1,4 +1,4 @@
-# Research Notes Index — Findings F01–F72
+# Research Notes Index — Findings F01–F72 + F80
 
 Table of contents for `RESEARCH_NOTES.md`. The recurring thesis across all of it:
 **marketed sources of edge do not beat simple baselines; transaction costs dominate

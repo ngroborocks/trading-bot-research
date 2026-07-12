@@ -11,9 +11,11 @@ before execution. Packets marked **(HUMAN-LOOP)** contain a step only the human 
 - **T01 ✅ DONE** — `docs/VERIFICATION.md` committed (12 confirmed / 4 diverged / S15 resolved).
 - **T02 ✅ DONE** — four docs adopted at root, corrected per T01; originals archived in
   `docs/planner_2026-07-11/`; PROJECT_STATE.md kept. (Pushes held this session by owner order.)
-- **T03 ◐ PARTIAL** — S15 status resolved (**never ran** — no artifacts/commits/findings);
-  findings-vs-results cross-check already done as P2.2 (see PROJECT_STATE.md "Known doc
-  gaps": only cosmetic items). Full re-check not re-run.
+- **T03 ✅ DONE** — findings integrity re-verified 2026-07-12: F01–F72 + F80 all documented,
+  none fabricated/renumbered; F72→F80 gap = S15-never-ran (F73–F79 reserved, unused), explained
+  once in PROJECT_STATE.md "Known doc gaps". Gemini confirmed cost-priced-only / never
+  accuracy-tested across all docs + paper + LaTeX; corrected stale "default qwen3:8b" doc text
+  post-flip (finding body untouched, addendum only).
 - **T04 ✅ DONE** — bulk default flipped qwen3:8b → hermes3:8b; 5-doc smoke on the cuda:1
   pinned server (:11435) all valid JSON, mean 0.81 s/doc warm; F80 addendum added (notes +
   index + supplement). Claude path untouched.

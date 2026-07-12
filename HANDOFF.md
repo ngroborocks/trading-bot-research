@@ -37,8 +37,10 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
   `EXTERNAL_RESEARCHER_APPLICATION.md` (drafted, unsent), `paper/college_app_supplement/`.
 - **LLM pipeline:** `modules/llm/` = `tiered.py` + `local_client.py` + `claude_client.py`.
   **There is no `gemini_client.py`** — the Gemini Flash tier is designed but was never built
-  (`GOOGLE_API_KEY` absent). Bulk default is `qwen3:8b` (~18 s/doc); the agreed flip to
-  `hermes3:8b` is being made this session (T04) — see F80 addendum once landed.
+  (`GOOGLE_API_KEY` absent; it was only cost-priced in F80, never accuracy-tested). Bulk default
+  is now **`hermes3:8b`** (flipped from qwen3:8b in T04, 2026-07-12: ~0.8 s/doc vs qwen3's
+  ~18 s/doc; ~chance on the label either way, so no edge cost). Claude reasoning path unchanged;
+  see the F80 addendum in RESEARCH_NOTES.md.
 - **Session 15 (prediction markets, F75–F79): never ran.** No module, no commits, no
   supplement, no findings. Close-or-finish is a gated human choice (BACKLOG T23).
 - **S14 W2/W3 (Reddit historical / YouTube / Gemini bulk / BigQuery GDELT): never
@@ -63,7 +65,7 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
 
 ## Session 16 — Tiered LLM sentiment benchmark (DONE): Finding 80
 
-Local open-weight **bulk** sentiment tier wired. `modules/llm/tiered.py` `DEFAULT_LOCAL_MODEL = qwen3:8b` (benchmark winner by valid-JSON → Claude-agreement 0.77; all scorers ~chance on the weak label, so this is cost/reliability, NOT edge). Free local tier ($0) for high-volume per-doc scoring + Claude as the reasoning tier — saves ~$43 / 10k docs vs Claude. `narrative_core.analyze_narrative(..., bulk_prescore=True)` consumes it. **Caveat:** qwen3 is a reasoning model (~18 s/doc) — override to `hermes3:8b` / `gemma2:9b` via `LOCAL_SENTIMENT_MODEL` if throughput matters. Runs were already persisted; not re-run (qwen3 60-min run exceeds a foreground chunk; preserving the complete `results/llm_sentiment_benchmark.json`). Supplement: `paper/supplements/session_16_findings.md`.
+Local open-weight **bulk** sentiment tier wired. `modules/llm/tiered.py` `DEFAULT_LOCAL_MODEL = qwen3:8b` (benchmark winner by valid-JSON → Claude-agreement 0.77; all scorers ~chance on the weak label, so this is cost/reliability, NOT edge). Free local tier ($0) for high-volume per-doc scoring + Claude as the reasoning tier — saves ~$43 / 10k docs vs Claude. `narrative_core.analyze_narrative(..., bulk_prescore=True)` consumes it. **Caveat:** qwen3 is a reasoning model (~18 s/doc) — override to `hermes3:8b` / `gemma2:9b` via `LOCAL_SENTIMENT_MODEL` if throughput matters. **(Default later flipped to `hermes3:8b` for bulk throughput — T04, 2026-07-12; see F80 addendum.)** Runs were already persisted; not re-run (qwen3 60-min run exceeds a foreground chunk; preserving the complete `results/llm_sentiment_benchmark.json`). Supplement: `paper/supplements/session_16_findings.md`.
 
 ---
 
