@@ -1,6 +1,6 @@
 # Handoff — Trading Bot Research Project
 
-**Date:** May 16-27, 2026 (Session 6 — Day 4 afternoon through Day 11)
+**Last consolidated:** 2026-07-12 (docs merged + verified against repo — see `docs/VERIFICATION.md`. Sections below are a session ledger, newest first; dates inside each section are historical.)
 **Repo:** https://github.com/ngroborocks/trading-bot-research
 **Local path:** `C:\Users\NEILG\Documents\trading-bot-research`
 **OS:** Windows 11 Home (desktop workstation)
@@ -8,6 +8,56 @@
 **User email:** neilgupta999@gmail.com
 **GPU:** Dual GPU — RTX 5090 (cuda:0, 32GB) + RTX 4070 Ti (cuda:1, 12GB). **HARD RULE: ALL training/inference on cuda:1.** The 5090 is masked off in every training script via `CUDA_VISIBLE_DEVICES=1`. (Note: on the current torch 2.12.dev+cu128 build the 5090/sm_120 actually works, but we still never use it per the rule.)
 **PyTorch:** 2.12.0.dev+cu128 (CUDA 12.8), transformers 5.12.1, datasets 5.0.0, anthropic 0.112.0, scikit-learn 1.9.0, accelerate 1.14.0
+
+---
+
+## Current state (verified 2026-07-12)
+
+Every claim below was checked against disk / `schtasks` / a read-only Alpaca call on
+2026-07-12 (`docs/VERIFICATION.md` has the item-by-item audit).
+
+- **Science (settled):** Findings F01–F72 + F80 (F73–F79 never assigned). Nothing beats
+  buy-and-hold OOS after White's Reality Check; every sentiment method — keywords, FinBERT,
+  DistilBERT, TF-IDF, Claude, and four local models — scores at chance (0.46–0.51, F80);
+  EDGAR filing-frequency is a real drawdown reducer (−57.1% GE max DD, F03/F21); 1/N beats
+  all engineered allocators OOS (F70). **The 2024+ holdout is SPENT** (single pre-registered
+  pass) — no strategy work may touch it again.
+- **Live status:** champion stack v9 (lowest-DD book, −18.3%) live on the Alpaca **paper**
+  account. `TradingBotDailyRunner` is **registered and running** (weekdays 16:05, since
+  2026-06-30; last result 0). Caveat: task is interactive-logon-only with
+  `StartWhenAvailable=false`, so runs are silently skipped when not logged in (7/1 and 7/2
+  produced no logs). Verified 7/12: equity $101,569.69; 58 SPY held; GE/AAPL flat (EDGAR
+  risk-off); one open SELL 1 SPY limit from Friday's run queues to Monday's open. The runner
+  is idempotent toward target (57 SPY @ 43%) — the Jun-30 rebalance completed; no drift.
+  Newest log `logs/live/daily_2026-07-10.json`: `status: ok`.
+- **Paper:** `paper/full_paper.md` (~14k words). LaTeX arXiv-ready — 11 sections, 9 figures,
+  citations resolve — and `paper/latex/arxiv_submission.zip` is built. **No PDF exists**
+  (pdflatex not installed); compile on Overleaf per `paper/COMPILE_INSTRUCTIONS.md` (human).
+  Reading aids all present: `paper/READ_ME_FIRST.md`, `executive_summary.md`, `handout.md`,
+  `EXTERNAL_RESEARCHER_APPLICATION.md` (drafted, unsent), `paper/college_app_supplement/`.
+- **LLM pipeline:** `modules/llm/` = `tiered.py` + `local_client.py` + `claude_client.py`.
+  **There is no `gemini_client.py`** — the Gemini Flash tier is designed but was never built
+  (`GOOGLE_API_KEY` absent). Bulk default is `qwen3:8b` (~18 s/doc); the agreed flip to
+  `hermes3:8b` is being made this session (T04) — see F80 addendum once landed.
+- **Session 15 (prediction markets, F75–F79): never ran.** No module, no commits, no
+  supplement, no findings. Close-or-finish is a gated human choice (BACKLOG T23).
+- **S14 W2/W3 (Reddit historical / YouTube / Gemini bulk / BigQuery GDELT): never
+  executed** — the required keys were never added to `.env` (it holds only
+  `ANTHROPIC_API_KEY`, `ALPACA_KEY`, `ALPACA_SECRET`). Unblock recipes: S14 section below.
+- **Secrets:** an NVIDIA NGC API key was committed in Session 6 inside this file and remains
+  in git history; masked in the working tree 2026-07-12 — **human should rotate/delete that
+  NGC key**. Alpaca keys verified working (read-only); whether they are the post-compromise
+  regenerated pair needs human confirmation. Full sweep: `docs/SECRETS_AUDIT.md`.
+
+### Open items (2026-07-12)
+
+- **Human, non-coding:** Overleaf compile (T16); read the paper starting at
+  `paper/READ_ME_FIRST.md`; send the researcher-credit application (T19); confirm Alpaca
+  key rotation; rotate the leaked NGC key; confirm the boss/coder routing section in
+  CLAUDE.md matches intent.
+- **Gated (need explicit human GO):** T22 Google/S14-pipeline smoke tests; T23 Session-15
+  close-or-finish choice.
+- **Coder queue:** BACKLOG.md (status snapshot at top); ranked gap list in GAPS.md.
 
 ---
 
@@ -290,7 +340,7 @@ calmar_ratio        0.18        0.18        0.16      0.16
 
 **NGC Setup Complete:**
 - Created config file: `$env:USERPROFILE\.ngc\config.ini`
-- Set environment variable: `NGC_API_KEY = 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`
+- Set environment variable: `NGC_API_KEY = nvapi-9xpB…[REDACTED 2026-07-12 — full key was committed here in Session 6 and remains in git history; ROTATE it — see docs/SECRETS_AUDIT.md]`
 - Ready to submit training jobs via Python subprocess
 
 ### 3. Updated Documentation
@@ -387,13 +437,17 @@ ablation** (F21: frequency alone = full −57.1% GE drawdown). Only **B3 (press 
 > (from the laptop setup). This is the root of Open Blockers B1 (Anthropic) and
 > B2 (Alpaca). Recreate `.env` with the needed keys to unblock. Never commit `.env`
 > (it is gitignored).
+>
+> **Update 2026-07-12:** `.env` exists again with exactly `ANTHROPIC_API_KEY`,
+> `ALPACA_KEY`, `ALPACA_SECRET` (B1/B2 long since resolved). NEWSAPI/NYT/NGC keys
+> were never re-added. See "Current state" at the top of this file.
 
 ```
 ALPACA_KEY=PK***      (Paper trading, set and tested)
 ALPACA_SECRET=***     (Paper trading, set and tested)
 NEWSAPI_KEY=***       (Not yet used in backtesting)
 NYT_API_KEY=***       (Set and tested, works)
-NGC_API_KEY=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
+NGC_API_KEY=nvapi-9xpB…[REDACTED 2026-07-12 — leaked in git history; ROTATE]
 ```
 
 **NGC:** Student discount applied. API key configured in `$env:USERPROFILE\.ngc\config.ini`. Ready for job submission.
