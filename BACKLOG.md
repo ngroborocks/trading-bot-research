@@ -14,15 +14,16 @@ before execution. Packets marked **(HUMAN-LOOP)** contain a step only the human 
 - **T03 ◐ PARTIAL** — S15 status resolved (**never ran** — no artifacts/commits/findings);
   findings-vs-results cross-check already done as P2.2 (see PROJECT_STATE.md "Known doc
   gaps": only cosmetic items). Full re-check not re-run.
-- **T04 ◐ IN PROGRESS (this session)** — flip qwen3:8b → hermes3:8b + 5-doc smoke on the
-  cuda:1 pinned server; F80 addendum. (Line updated to ✅ in the T04 commit.)
+- **T04 ✅ DONE** — bulk default flipped qwen3:8b → hermes3:8b; 5-doc smoke on the cuda:1
+  pinned server (:11435) all valid JSON, mean 0.81 s/doc warm; F80 addendum added (notes +
+  index + supplement). Claude path untouched.
 - **T05 ◐ MOSTLY RESOLVED** — task was already registered (weekdays 16:05 since 6/30, last
   result 0); newest log summarized in HANDOFF "Current state". Remaining caveat:
   interactive-logon-only → missed 7/1, 7/2 (GAPS G4).
 - **T06–T12, T14–T21, T24 — OPEN** (T06/T07 next by leverage; T16–T21 human-loop/paper).
-- **T13 ◐ IN PROGRESS (this session, report-only)** — NGC key already found in HANDOFF.md +
-  git history (masked in working tree 2026-07-12); full sweep lands as `docs/SECRETS_AUDIT.md`
-  later this session. Rotation + any history rewrite are human decisions.
+- **T13 ✅ REPORT DONE** — `docs/SECRETS_AUDIT.md`: one real leak (NGC key in HANDOFF.md + git
+  history, masked in working tree 2026-07-12); Alpaca/Anthropic/`sk-ant`/`PK…` hits are
+  placeholders or base64 false positives. Rotation + any history rewrite are human decisions.
 - **T22 / T23 ⛔ GATED** — awaiting human GO / a-b choice. Note S15 = never ran, so T23's
   option (a) has no sunk work to salvage.
 

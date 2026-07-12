@@ -18,8 +18,12 @@ import os
 from modules.llm.local_client import LocalSentimentClient
 from modules.llm.claude_client import ClaudeSentimentClient
 
-# Set from the Session-16 benchmark (results/llm_sentiment_benchmark.json).
-DEFAULT_LOCAL_MODEL = os.getenv("LOCAL_SENTIMENT_MODEL", "qwen3:8b")
+# Set from the Session-16 benchmark (results/llm_sentiment_benchmark.json). Bulk default is
+# hermes3:8b — qwen3:8b won the valid-JSON/agreement selection but is a reasoning model
+# (~18 s/doc), ~15-18x too slow for bulk; hermes3:8b is the agreed throughput pick (fallback
+# gemma2:9b). All scorers are ~chance on the weak label (F80), so this is a speed/reliability
+# choice with no predictive-edge cost. Override per call or via LOCAL_SENTIMENT_MODEL.
+DEFAULT_LOCAL_MODEL = os.getenv("LOCAL_SENTIMENT_MODEL", "hermes3:8b")
 DEFAULT_CLAUDE_MODEL = "claude-sonnet-4-6"
 DEFAULT_OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11435")
 

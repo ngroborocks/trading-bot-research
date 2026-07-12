@@ -54,7 +54,7 @@ high-frequency signals; naive 1/N diversification is hard to beat.**
 - **F61** module_44 sentiment-exhaustion v2 — cross-platform euphoria fade; scaffold
 
 ## Tiered LLM sentiment (Session 16)
-- **F80** — local open-weight sentiment benchmark; bulk default = **qwen3:8b** (highest valid-JSON + Claude-agreement 0.77; all scorers ~chance on the weak forward-return label → a cost/reliability pick, NOT a predictive edge). Local $0 vs Claude $43.56 / 10k docs. `modules/llm/tiered.py`; supplement `paper/supplements/session_16_findings.md`.
+- **F80** — local open-weight sentiment benchmark; bulk default = **hermes3:8b** (flipped from qwen3:8b 2026-07-12, T04 — qwen3 won the valid-JSON/Claude-agreement rule but is ~18 s/doc; hermes3 is ~0.8 s/doc; all scorers ~chance on the weak label → a throughput pick, NOT a predictive edge). Local $0 vs Claude $43.56 / 10k docs. `modules/llm/tiered.py`; supplement `paper/supplements/session_16_findings.md`.
 
 ## Infrastructure notes
 - **F05** Windows console encoding (Unicode→ASCII) · **F06** multi-stock universe requirements · **F14** press releases: no free separable source · **F15** 4-source news confirms "more sources don't help"

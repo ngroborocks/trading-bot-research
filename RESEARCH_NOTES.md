@@ -642,7 +642,7 @@ Combo 2 (+module_08 press) remains **blocked** (B3 — no PR data).
 
 ## Session 16 — Tiered LLM sentiment: local-model benchmark + bulk default (Finding 80)
 
-### Finding 80 — Local open-weight sentiment benchmark; bulk default = qwen3:8b (reliability/speed, NOT accuracy)
+### Finding 80 — Local open-weight sentiment benchmark; bulk default = hermes3:8b (throughput; flipped from qwen3:8b 2026-07-12 — see addendum at end of finding)
 Benchmarked 4 local open-weight models (Ollama on the cuda:1 4070 Ti, $0) + Claude on 198 labeled docs (balanced up/down by forward-5d return), to wire a tiered router (`modules/llm/tiered.py`): a free local **bulk** tier for per-doc grunt scoring + Claude as the **reasoning** tier.
 
 | model | dir. acc | valid JSON | tok/s | agree w/ Claude | $/1k docs |
@@ -661,6 +661,8 @@ Benchmarked 4 local open-weight models (Ollama on the cuda:1 4070 Ti, $0) + Clau
 **Cost savings (W3.3), 10k docs:** local **$0** vs Claude **$43.56** vs Gemini-flash projected **$1.02** (projection from Claude token counts at list price; no GOOGLE_API_KEY, not run). The tiered design reserves Claude for low-volume reasoning/synthesis and routes high-volume per-doc scoring to the free local tier.
 
 **State note:** runs were completed + persisted in a prior chunk (`results/llm_sentiment_benchmark.json` has all 4 local + Claude + gemini projection + `_agreement_with_claude`). Not re-run this session: qwen3's 60-min run exceeds a safe foreground chunk, and re-running the no-arg finalize with the transient `results/llm_bench_preds.json` absent would recompute agreement from empty and wipe it — so the complete persisted results were preserved (a documented choice, no fabrication). `results/llm_sentiment_benchmark.json`, `modules/llm/tiered.py`.
+
+**Addendum (2026-07-12, BACKLOG T04):** `DEFAULT_LOCAL_MODEL` **flipped qwen3:8b → hermes3:8b** — the pre-stated rule picked qwen3 on Claude-agreement, but its ~18 s/doc reasoning overhead makes it wrong for *bulk*; hermes3:8b is the throughput pick (fallback gemma2:9b), and since every scorer is ~chance on the label this costs no predictive edge. 5-doc smoke on the cuda:1 pinned server (:11435): all valid JSON, sensible signs (guidance-cut −0.8, record-backlog +0.7, Wells-notice −0.7, upgrade +0.8, Chapter-11 −1.0), **mean 0.81 s/doc warm** (≈22× faster than qwen3). This does not change F80's scientific conclusion (text sentiment ≈ chance); it only makes the free bulk tier fast enough to use.
 
 ## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
 

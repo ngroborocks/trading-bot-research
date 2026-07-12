@@ -29,8 +29,16 @@ rate, generation speed, agreement-with-Claude (sign), and cost per 1000 docs.
 ## Decision (pre-stated rule, no tweaking)
 
 Among local models: highest `valid_json_rate` (all tie at 1.00) → highest agreement-with-Claude
-→ **qwen3:8b (0.77)**. Wired as `DEFAULT_LOCAL_MODEL` in `tiered.py`; Claude stays the reasoning
-tier; the Gemini/Claude code paths are untouched.
+→ **qwen3:8b (0.77)**. Originally wired as `DEFAULT_LOCAL_MODEL` in `tiered.py`; Claude stays the
+reasoning tier; the Claude code path is untouched. (The Gemini cheap-API tier was priced here
+but never built — no `gemini_client.py`.)
+
+**Bulk default flipped 2026-07-12 (BACKLOG T04): qwen3:8b → hermes3:8b.** The agreement rule
+picked qwen3, but its ~18 s/doc reasoning overhead makes it the wrong default for *bulk*
+scoring; hermes3:8b (fallback gemma2:9b) is the throughput pick. Because every scorer is at
+~chance on the label, the swap changes no scientific conclusion — only wall-clock. Verified by a
+5-doc smoke on the cuda:1 pinned server (:11435): all valid JSON, correct signs, **mean 0.81 s/doc
+warm (≈22× faster than qwen3)**.
 
 **Why not accuracy:** every scorer — including Claude — is at ~chance (0.46–0.51) on the weak
 forward-return label, so directional accuracy is not a valid selector. This is a cost/reliability
