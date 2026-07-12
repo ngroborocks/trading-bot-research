@@ -12,7 +12,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T03** Findings integrity + S15 | DONE | `PROJECT_STATE.md` "Known doc gaps"; Gemini re-swept clean (`d2e6259`) |
 | **T04** Flip bulk sentiment model | DONE | `modules/llm/tiered.py` → `hermes3:8b`; F80 addendum (`2579fd7`) |
 | **T05** Live runner + scheduled task | DONE | `schtasks` registered wkdays 16:05; HANDOFF "Current state"; S4U hardening = G5 (`cd093f5`) |
-| **T06** Position reconciliation report | OPEN | → `scripts/reconcile_positions.py` + `logs/live/reconciliation_<date>.md` (this sweep) |
+| **T06** Position reconciliation report | DONE | `scripts/reconcile_positions.py` + `logs/live/reconciliation_2026-07-12.md` (read-only; 58 SPY vs target 57 = 1-share idempotent drift) |
 | **T07** Crash / double-trade drill | OPEN | → `scripts/crash_drill.py` + RUNBOOK drill (this sweep) |
 | **T08** Live log policy | DONE | `.gitignore` `logs/live/*.json`; RUNBOOK policy (`0ee091d`) |
 | **T09** Weekly digest + Fri task | OPEN | → `scripts/weekly_digest.py` + `logs/live/weekly_<date>.md` + Fri 16:30 task (this sweep) |
