@@ -1,0 +1,13 @@
+graph TD
+    A[Data sources<br/>yfinance OHLCV 1962-2026 · EDGAR 8-K · GDELT/NYT/Benzinga news · 1-min intraday] --> B[Parquet caches<br/>data/*.parquet · data/news/ · data/intraday/]
+    B --> C[Signal modules<br/>modules/strategies/** 01a-44]
+    C --> D[".shift(1)<br/>no look-ahead — signal on bar t uses only t-1"]
+    D --> E[Frozen BacktestEngine<br/>$100k · 0.1% commission · 0.05% slippage · rejects data from 2024+]
+    E --> F[Best-of-category audit<br/>full_strategy_audit.json to champions.json]
+    F --> G[Champion selection<br/>champion stack v9 · capital_manager_champions.py]
+    G --> H[1/N equal-weight allocation<br/>portfolio_engine.py — the production allocator]
+    H --> I[Live daily runner<br/>modules/live/daily_runner.py --book champion]
+    I --> J[alpaca_executor.py<br/>marketable-limit orders]
+    J --> K[Alpaca PAPER account<br/>never real money]
+    I --> L[notifier.py + logs/live/daily_*.json]
+    E -.reproducible numbers.-> M[results/*.json<br/>+ RESEARCH_NOTES.md findings]

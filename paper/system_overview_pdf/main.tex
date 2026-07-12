@@ -1,0 +1,204 @@
+% System Overview -- sibling of the main manuscript (paper/latex/main.tex).
+% BUILD/DOCS ONLY: content transcribed from paper/SYSTEM_OVERVIEW.md, no new claims.
+% Compile on Overleaf (pdflatex): open main.tex, Recompile. pdflatex is not installed locally.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\graphicspath{{figures/}}
+
+% \code -- tt-style, breaks long paths at / and _, handles underscores verbatim (pdflatex-safe).
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\newcommand{\mdot}{\,$\cdot$\,}
+
+\title{System Overview\\
+\large Modular Backtesting of Trading Signals}
+\author{Neil Gupta\\ \small Independent Research}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}\itshape\small
+A 10-minute visual walkthrough of the whole project for a reader who has not opened the paper.
+Everything here traces to \code{RESEARCH_NOTES.md} / \code{results/*.json}; no new claims, no
+renumbered findings. Full detail: \code{paper/full_paper.md}.
+\end{center}
+
+\vspace{0.5em}
+
+\section{Thesis (the honest null)}
+
+Across \textbf{15 executed autonomous sessions} (numbered 1--16; Session 15 was closed as
+out-of-scope) and \textbf{$\sim$80 findings} (F01--F72 + F80; F73--F79 were reserved for the
+closed Session 15), one platform tested the things marketed as trading edge --- ML/LLM sentiment,
+multi-source news, high-frequency intraday signals, autonomous LLM agents, ``optimized''
+allocation --- against simple baselines, through \textbf{one identical, frozen backtest engine}
+with pre-registration, a single out-of-sample pass on an untouched 2024+ hold-out, and White's
+Reality Check. \textbf{The result is a null: nothing robustly beats buy-and-hold out-of-sample
+after multiple-comparison correction.} The durable, honest wins are not money-printers but risk
+reducers --- an EDGAR filing-\textit{frequency} detector cuts GE's drawdown from $-85.5\%$ to
+$-57.1\%$, and \textbf{naive 1/N equal-weighting beats every engineered allocator OOS}. The value
+is the breadth and rigor of the negative result, and it is now running live on an Alpaca
+\textbf{paper} account as a capital-preservation forward test. This document does not soften or
+inflate that; the null \textit{is} the contribution (DECISIONS.md D8).
+
+\section{System flowchart}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.80\textheight]{system_flowchart.pdf}
+\caption{End-to-end system: every strategy passes through the \emph{same} frozen engine, and the
+research and live paths share the identical signal code.}
+\end{figure}
+
+\noindent\textbf{Two things this diagram encodes.} (1)~Every strategy --- from a keyword counter
+to an LLM agent --- enters the \textit{same} frozen engine, which is the only reason the
+comparison is fair. (2)~The engine physically refuses 2024+ data (\code{ValueError}), so the
+hold-out cannot be touched during development.
+
+\section{Module inventory}
+
+Grouped by family (the repo has $\sim$50 strategy files under \code{modules/strategies/};
+representative findings shown). \textbf{Verdict key:} PRODUCTION = kept as a live/defensive
+component \mdot RULED OUT = tested, no edge vs baseline \mdot BENCHMARK = reference yardstick
+\mdot INFRA = plumbing \mdot BLOCKED = scaffold, no free historical data (raises, never
+fabricates).
+
+{\footnotesize
+\begin{longtable}{@{}p{2.9cm}p{4.2cm}p{1.9cm}p{4.3cm}@{}}
+\toprule
+\textbf{Component} & \textbf{One-line purpose} & \textbf{Key finding} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Component} & \textbf{One-line purpose} & \textbf{Key finding} & \textbf{Verdict} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\code{long_term/module_01a_edgar_algo} & EDGAR 8-K keyword filing-frequency detector & F03 / F09 / F21 & \textbf{PRODUCTION} (drawdown reducer; defensive sleeve) \\
+\code{long_term/module_01b_edgar_finbert} & FinBERT sentiment on 8-Ks & F08 & RULED OUT (underperforms keywords) \\
+\code{long_term/module_01c_edgar_ml} & FinBERT fine-tune + DistilBERT + Claude on 8-Ks & F09 & RULED OUT (collapse at $n\approx136$; no beat) \\
+\code{long_term/module_02a_momentum} & 12-1 time-series momentum & F10 & \textbf{PRODUCTION} (defensive sleeve on SPY) \\
+\code{long_term/module_02b_meanrev}, \code{02c_adx} & mean-reversion / ADX trend & F10 & RULED OUT \\
+\code{long_term/module_03_multisource_news} & EDGAR+GDELT+NYT FinBERT & F11 & RULED OUT (more sources don't help) \\
+\code{long_term/module_04_tfidf} & TF-IDF + LogReg keyword ML & F12 & RULED OUT (best classifier, trades like keywords) \\
+\code{long_term/module_08_press_releases} & separable PR-wire signal & F14 & BLOCKED (no free historical PR archive) \\
+\code{long_term/module_09_expanded_news} & 4-source Benzinga news & F15 & RULED OUT \\
+\code{intraday/module_05_intraday_tech} & 1-min VWAP/RSI/MACD/EMA & F13 & RULED OUT (transaction-cost wall) \\
+\code{intraday/module_06_intraday_news}, \code{07_combined} & intraday news / combined overlay & F16 & RULED OUT (better timestamps $\rightarrow$ worse; one 46-trade overlay survived) \\
+\code{intraday/module_19-23}, \code{36-42} (patterns) & ORB, VWAP-reclaim, flag, gap, cup\&handle, power-hour\ldots & F34--F38 / F53--F59 & RULED OUT (all die to cost wall) \\
+\code{altdata/module_11-13}, \code{17} (social) & YouTube / Reddit / StockTwits / influencer & F26--F28 / F32 & BLOCKED (no free social history) \\
+\code{altdata/module_14,15,16,18} & Google Trends / Form-4 insider / short interest / crypto & F29--F31 / F33 & RULED OUT (real data, null) \\
+\code{statarb/module_24-28} & pairs / ETF-arb / sector-rotation / basket / lead-lag & F39--F43 & RULED OUT (sector-rotation window-fragile) \\
+\code{sentiment/module_29-31} & crowd capitulation / influencer pump / divergence & F44--F46 & BLOCKED (scaffold) \\
+\code{concepts/module_32-35} & calendar / vol-regime / cross-asset / put-call & F47--F50 & RULED OUT \\
+\code{social/module_43-44} & narrative-aware / exhaustion v2 (Claude reads the crowd) & F60--F61 & BLOCKED (forward-only scaffold) \\
+\code{agents/agents.py} (6 specialists + meta) & LLM reasoning agents vs their rule-based twins & F17 & RULED OUT (agents add no alpha) \\
+\code{agents/capital_manager} (v1) & learned multi-sleeve allocator & F51 / F52 & RULED OUT (in-sample win, fails OOS) \\
+\code{agents/capital_manager_variants} (7, pre-registered) & diverse-assets/consensus/regime/DD-overlay/vol-target/min-var/narrative & F62--F70 & RULED OUT (none beats 1/N OOS; RC $p\approx0.92$) \\
+\code{agents/capital_manager_champions} (\textbf{v9 champion stack}) & best-of-category equal-weight + DD/vol overlays & F71 / F72 & \textbf{PRODUCTION} (live; lowest OOS max DD $-18.3\%$) \\
+\code{portfolio_engine.py} & 1/N, risk-parity, Kelly allocators; Combo 1 & F18 / F19 & \textbf{PRODUCTION} (1/N is the allocator to beat) \\
+buy-and-hold & the yardstick every category is measured against & F19 & BENCHMARK \\
+\code{backtest_engine.py} & frozen single engine (\$100k/0.1\%/0.05\%, hold-out guard) & --- & INFRA \\
+\code{data_loader} \mdot \code{news_loader} \mdot \code{intraday_loader} \mdot \code{benzinga_loader} \mdot \code{features_loader} \mdot \code{universe_loader/builder} & Parquet-cached data plumbing & F04 / F06 & INFRA \\
+\code{llm/} (\code{tiered} \mdot \code{local_client} hermes3:8b \mdot \code{claude_client}) & tiered bulk-sentiment router & F80 & INFRA (cost tier; sentiment at chance) \\
+\code{live/} (\code{daily_runner} \mdot \code{alpaca_executor} \mdot \code{notifier} \mdot \code{dashboard}) & live paper trading of the champion stack & F72 & \textbf{PRODUCTION} (paper only) \\
+\end{longtable}
+}
+
+\noindent\textit{(Any component whose status a reader can't confirm from a finding is marked in
+the finding text, not guessed here. Nothing in this table is UNVERIFIED.)}
+
+\section{How it moves together}
+
+\textbf{Two paths share one engine.} The \textbf{research path} is historical: cached Parquet
+data $\rightarrow$ a signal module $\rightarrow$ \code{.shift(1)} $\rightarrow$ the frozen
+\code{BacktestEngine} $\rightarrow$ a numbered Finding in \code{RESEARCH_NOTES.md} backed by a
+\code{results/*.json}. Development happened only on pre-2024 data; the 2024+ hold-out got a
+\textit{single} pre-registered pass, and it is now spent. The \textbf{live path} reuses the exact
+same signal code (never re-implemented) to compute today's target book and trade it on Alpaca
+paper --- a forward test of the capital-preservation champion stack, evaluated per
+\code{docs/FORWARD_TEST_PROTOCOL.md} (first evaluation 2026-10-01, no early peeking).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{daily_loop.pdf}
+\caption{The daily 16:05 live loop. Reconciliation is idempotent toward the target book, so a
+missed day or partial fill is simply trued up next run.}
+\end{figure}
+
+\noindent Because the reconciliation is \textbf{idempotent toward the target} (delta $=$ target
+$-$ held every run), a missed day or partial fill is simply trued up next run --- the system never
+double-trades. (The 7/1--7/2 logged-off skips are a disclosed gap; the S4U fix is prepared in
+\code{RUNBOOK.md}.)
+
+\section{Tiered LLM routing (cost design, not alpha)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{llm_routing.pdf}
+\caption{Tiered sentiment routing --- a cost/reliability design, not an alpha source. Gemini was
+cost-priced in the F80 comparison only; it was never built and never accuracy-tested.}
+\end{figure}
+
+\noindent The load-bearing fact (F80): \textbf{every} sentiment method --- keywords, FinBERT,
+DistilBERT, TF-IDF, Claude, and four local models --- scores at \textbf{chance (0.46--0.51
+directional accuracy)} on the weak forward-return label. So the tiering choice is purely
+\textbf{cost/reliability, not predictive edge}: route bulk scoring to the free local model
+(default \textbf{hermes3:8b}, flipped from qwen3:8b for $\sim$22$\times$ throughput), reserve
+Claude for low-volume reasoning. A \textbf{Gemini Flash} middle tier was \textbf{cost-priced in
+the F80 comparison only --- it was never built (no \code{gemini_client.py}, no key) and never
+accuracy-tested.}
+
+\section{Scoreboard (headline numbers)}
+
+All numbers from \code{paper/handout.md} / \code{RESEARCH_NOTES.md}; net of the frozen
+0.1\% + 0.05\% costs.
+
+\begin{center}\small
+\begin{tabular}{@{}p{6.4cm}p{5.0cm}p{2.4cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Number} & \textbf{Finding} \\
+\midrule
+Live champion stack --- lowest OOS max drawdown (but lowest return) & \textbf{$-18.3\%$ max DD} & F72 \\
+EDGAR filing-frequency drawdown reduction (GE) & \textbf{$-85.5\% \rightarrow -57.1\%$} & F03 / F09 / F21 \\
+EDGAR in the 2008 GFC (GE) & \textbf{$-82.7\% \rightarrow -27.4\%$} & \code{full_paper} \S OOS \\
+Equal-weight Combo 1 (momentum-SPY + EDGAR-GE) & \textbf{Calmar 0.29 IS $\rightarrow$ 1.33 OOS} & F18 / F19 \\
+1/N vs engineered allocators (OOS) & risk-parity 0.17, Kelly 0.21 --- \textbf{none beat 1/N} (RC $p\approx$0.92--0.97) & F52 / F70 \\
+Intraday 1-minute technical (cost wall) & \textbf{$-99.9\%$ over 4,914 trades} & F13 \\
+Every sentiment method (directional accuracy) & \textbf{0.46--0.51 (chance)} & F80 \\
+Bulk sentiment cost, 10k docs & local \textbf{\$0} vs Claude \textbf{$\sim$\$44} & F80 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+\noindent\textbf{Bottom line:} the marketed edges didn't beat simple baselines. The quiet winners
+were a document-frequency counter, index momentum, and equal-weight diversification ---
+\textbf{drawdown reducers, not money-printers.}
+
+\section{Where to go next}
+
+\begin{itemize}
+\item \textbf{Full manuscript:} \code{paper/full_paper.md} ($\sim$14k words, 11 sections).
+\item \textbf{Start here if reading the paper:} \code{paper/READ_ME_FIRST.md} (reading order +
+honest framing).
+\item \textbf{Current repo state / run commands:} \code{PROJECT_STATE.md}.
+\item \textbf{What happens next (live forward test):} \code{docs/FORWARD_TEST_PROTOCOL.md}
+(go-live 2026-06-30, first evaluation 2026-10-01).
+\item \textbf{Findings ledger:} \code{RESEARCH_NOTES.md} + \code{RESEARCH_NOTES_INDEX.md}.
+\end{itemize}
+
+\end{document}

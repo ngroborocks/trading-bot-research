@@ -31,6 +31,19 @@ Use the same `arxiv_submission.zip`. See `paper/SUBMISSION_GUIDE.md` for categor
 notes. arXiv runs its own AutoTeX; prefer including `main.bbl` (produced by the BibTeX step above)
 in the upload so references resolve without a live BibTeX run.
 
+## System overview PDF (separate 1-page-family doc)
+
+`paper/SYSTEM_OVERVIEW.md` has a standalone LaTeX build under `paper/system_overview_pdf/` (its own
+`main.tex` + three Mermaid diagrams rendered to vector PDF). To get its PDF:
+
+1. Upload `paper/system_overview_pdf/system_overview.zip` to Overleaf (**New Project → Upload
+   Project**).
+2. Main file: `main.tex`; compiler **pdfLaTeX**. Click **Recompile** (one pass — no bib/refs).
+
+Regenerate the bundle with `python paper/system_overview_pdf/build_system_overview_zip.py`; to
+re-render the diagrams (needs Node) see `paper/system_overview_pdf/README.md`. Unlike the main
+paper's zip, this one **is** committed (it's a small self-contained deliverable).
+
 ## Notes
 
 - `arxiv_submission.zip` and local build artifacts (`*.pdf/*.aux/*.bbl/*.log`) are gitignored

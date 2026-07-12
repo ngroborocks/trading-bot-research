@@ -1,0 +1,7 @@
+graph LR
+    Q[Document to score] --> DEC{Tier?}
+    DEC -- bulk / high-volume --> LOC[Local hermes3:8b<br/>Ollama on cuda:1 · $0]
+    DEC -- reasoning / synthesis --> CL[Claude claude-sonnet-4-6<br/>~$44 / 10k docs]
+    LOC -.cross_validate.-> CL
+    GEM[Gemini Flash - cost-priced in F80 only, NEVER built, NEVER accuracy-tested]:::never -.-> DEC
+    classDef never fill:#eee,stroke:#999,stroke-dasharray:5 5,color:#666;

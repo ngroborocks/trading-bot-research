@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant T as Scheduled task (16:05 wkdays)
+    participant R as daily_runner.py
+    participant D as data/news loaders
+    participant C as capital_manager_champions (v9)
+    participant X as alpaca_executor.py
+    participant A as Alpaca PAPER
+    participant N as notifier + JSON log
+    T->>R: launch --book champion
+    R->>D: pull latest cached daily bars / EDGAR
+    D-->>R: signals (02a_SPY, 01a_GE, 01a_AAPL, buyhold_SPY)
+    R->>C: sleeve signals -> target weights (+DD & vol overlays)
+    C-->>R: target book
+    R->>A: read current positions (equity, holdings)
+    R->>R: delta = target - held (idempotent toward target)
+    R->>X: submit only the deltas (marketable-limit)
+    X->>A: orders
+    A-->>N: fills / status
+    N->>N: write logs/live/daily_DATE.json + notify
