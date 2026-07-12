@@ -153,6 +153,10 @@ the null result.
 - Scheduled task: `schtasks /query /tn "TradingBotDailyRunner"` — **registered and running**
   (weekdays 16:05 since 2026-06-30, interactive-logon only; missed runs are skipped by
   design, not fired late). Re-register from `modules\live\daily_runner_task.xml` if lost.
+- **Standard reproducibility test (T10):** `venv\Scripts\python.exe scripts/smoke_test.py` —
+  re-runs 3 canonical in-sample backtests (02a/SPY, 01a/GE, champion stack v9) and asserts they
+  still match stored `results/*.json` (exit 0 = reproduces). ~50s; in-sample only, holdout
+  untouched. Run before trusting any engine/strategy change.
 - Module backtests: `venv\Scripts\python.exe run_module_XX.py` (e.g. `run_module_01c.py`);
   agent layer: `run_phase_c.py`; LLM benchmark: `run_llm_benchmark.py` (incremental +
   resumable — run in foreground chunks per the 3-minute rule).
