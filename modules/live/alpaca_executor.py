@@ -58,13 +58,21 @@ def reconcile(target_weights, dry_run=True, order_type="marketable_limit",
     """Bring paper positions to target_weights. Returns {account, plan, orders, clock_open}."""
     if tc is None or dc is None:
         tc, dc = clients()
-    from alpaca.trading.requests import MarketOrderRequest, LimitOrderRequest
-    from alpaca.trading.enums import OrderSide, TimeInForce
+    from alpaca.trading.requests import MarketOrderRequest, LimitOrderRequest, GetOrdersRequest
+    from alpaca.trading.enums import OrderSide, TimeInForce, QueryOrderStatus
 
     snap = account_snapshot(tc)
     equity = snap["equity"]
     held = {s: int(v["qty"]) for s, v in snap["positions"].items()}
     clock_open = bool(tc.get_clock().is_open)
+
+    # Crash-safety (T07): held positions do NOT include still-pending orders, so a crash after
+    # submission followed by a restart would recompute the same delta and submit a DUPLICATE.
+    # Skip any ticker that already has an open order -> idempotent across a crash/restart.
+    try:
+        pending = {o.symbol for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN))}
+    except Exception:
+        pending = set()
 
     # optional stop-loss: force target 0 for names already down more than X% on entry
     tw = dict(target_weights)
@@ -85,6 +93,9 @@ def reconcile(target_weights, dry_run=True, order_type="marketable_limit",
         plan.append({"ticker": tk, "target_weight": round(w, 4), "price": round(mid, 2),
                      "target_shares": target_shares, "held_shares": cur, "delta": delta})
         if delta == 0 or dry_run:
+            continue
+        if tk in pending:  # crash-safety: an order for this ticker is already working
+            plan[-1]["skipped"] = "open order pending (crash-safe idempotence)"
             continue
         side = OrderSide.BUY if delta > 0 else OrderSide.SELL
         if order_type == "market":

@@ -13,7 +13,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T04** Flip bulk sentiment model | DONE | `modules/llm/tiered.py` → `hermes3:8b`; F80 addendum (`2579fd7`) |
 | **T05** Live runner + scheduled task | DONE | `schtasks` registered wkdays 16:05; HANDOFF "Current state"; S4U hardening = G5 (`cd093f5`) |
 | **T06** Position reconciliation report | DONE | `scripts/reconcile_positions.py` + `logs/live/reconciliation_2026-07-12.md` (read-only; 58 SPY vs target 57 = 1-share idempotent drift) |
-| **T07** Crash / double-trade drill | OPEN | → `scripts/crash_drill.py` + RUNBOOK drill (this sweep) |
+| **T07** Crash / double-trade drill | DONE | `scripts/crash_drill.py` + RUNBOOK "Crash / double-trade drill"; drill caught a real double-submit on restart-while-pending → smallest fix (open-order guard) in `alpaca_executor.reconcile` → both cases PASS |
 | **T08** Live log policy | DONE | `.gitignore` `logs/live/*.json`; RUNBOOK policy (`0ee091d`) |
 | **T09** Weekly digest + Fri task | OPEN | → `scripts/weekly_digest.py` + `logs/live/weekly_<date>.md` + Fri 16:30 task (this sweep) |
 | **T10** Reproducibility smoke suite | OPEN | → `scripts/smoke_test.py` (3 in-sample backtests vs stored results) (this sweep) |

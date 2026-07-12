@@ -75,6 +75,29 @@ desktop or authenticated network shares that S4U restricts.
   live proof it works under S4U. **Do not force an off-schedule run to test it** — let the
   schedule fire.
 
+## Crash / double-trade drill (T07)
+
+`scripts/crash_drill.py` adversarially tests the "never double-trades" claim with **mocked**
+Alpaca clients (no real orders, no network). Two cases:
+
+- **Case A — crash between computation and submission:** restart submits exactly the 1 needed
+  order. **PASS.**
+- **Case B — crash after submission, order still pending:** restart must NOT submit a duplicate.
+
+**Finding (2026-07-12): Case B originally FAILED** — held positions don't include a
+still-pending order, so a restart-while-pending recomputed the same delta and submitted a
+**duplicate**. The "idempotent toward target" claim held across *days* (orders fill, held
+updates) but not within the same pending window.
+
+**Smallest fix applied (`alpaca_executor.reconcile`):** before submitting for a ticker, fetch
+open orders (`GetOrdersRequest(status=OPEN)`) and **skip any ticker that already has a working
+order** (marked `skipped: open order pending` in the plan). This adds one read-only GET per run;
+in normal daily operation there are no leftover open orders, so behavior is unchanged. After the
+fix, **both cases PASS** (`python scripts/crash_drill.py` → exit 0).
+
+Re-run the drill any time the executor changes: `venv\Scripts\python scripts/crash_drill.py`
+(exit 0 = PASS, 1 = FAIL).
+
 ## Pause / stop
 
 - Pause: `schtasks /end /tn "TradingBotDailyRunner"`
