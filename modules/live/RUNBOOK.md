@@ -34,7 +34,46 @@ attempt (DECISIONS.md D2/D7). Design + findings context: HANDOFF.md "Current sta
 
 ## Scheduled task
 
-(Populated by G5 — see the "Run mode" section added in the scheduled-task-fix commit.)
+- **Name:** `TradingBotDailyRunner` · **Schedule:** weekly MON–FRI 16:05 local · **Command:**
+  `venv\Scripts\python.exe -m modules.live.daily_runner --book champion` · **Start-in:** repo
+  root · **Registered:** 2026-06-30 · **Multiple-instances:** IgnoreNew ·
+  **StartWhenAvailable:** false (a missed run is skipped, never fired late on a stale signal).
+
+### Run mode — S4U fix (G5)
+
+**Problem:** the task was registered with `LogonType = InteractiveToken` ("run only when the
+user is logged on"), so it **silently skips whenever no one is logged in** — this is why
+2026-07-01 and 2026-07-02 produced no log.
+
+**Fix (approved):** switch to **S4U** — "run whether the user is logged on or not" **without a
+stored password**. S4U suits this workload: the runner only makes outbound HTTPS calls (Alpaca,
+yfinance) and reads local files / `.env` from the repo dir — none of which need the interactive
+desktop or authenticated network shares that S4U restricts.
+
+- The repo template `modules/live/daily_runner_task.xml` has been updated to `<LogonType>S4U`
+  (source of truth for any future re-registration).
+- **Applying it to the live task requires an ELEVATED (Administrator) shell** — changing an
+  existing task's logon principal is an admin operation. Run **one** of these in an
+  **elevated PowerShell**:
+
+  ```powershell
+  # Simplest — change only the run mode, keep schedule/command/working-dir intact:
+  $p = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType S4U -RunLevel Limited
+  Set-ScheduledTask -TaskName "TradingBotDailyRunner" -Principal $p
+  ```
+  ```cmd
+  :: Alternative — re-register from the updated XML (elevated cmd/PowerShell):
+  schtasks /delete /tn "TradingBotDailyRunner" /f
+  schtasks /create /tn "TradingBotDailyRunner" /xml "C:\Users\NEILG\Documents\trading-bot-research\modules\live\daily_runner_task.xml" /ru "%USERNAME%"
+  ```
+
+- **Verify:** `schtasks /query /tn "TradingBotDailyRunner" /v /fo LIST` should show
+  `Logon Mode: Interactive/Background` (not "Interactive only"); or in PowerShell
+  `(Get-ScheduledTask -TaskName "TradingBotDailyRunner").Principal.LogonType` → `S4U`.
+- **Confirmation of the runner under S4U:** the first scheduled run after the change
+  (next weekday 16:05) writes `logs/live/daily_<date>.json` with `status:"ok"`; that log is the
+  live proof it works under S4U. **Do not force an off-schedule run to test it** — let the
+  schedule fire.
 
 ## Pause / stop
 

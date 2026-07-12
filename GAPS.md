@@ -51,6 +51,10 @@ by design, and the runner is idempotent), (b) re-register to run whether logged 
 (needs stored credentials — security tradeoff), (c) a logon-triggered catch-up check.
 Changing task behavior touches the live system → treat as gated.
 **Owner:** GATED (human picks a/b/c; coder implements). **Effort:** small.
+**Update 2026-07-12:** human approved option (b) S4U. Repo XML template updated to
+`<LogonType>S4U`; policy + exact commands in `modules/live/RUNBOOK.md`. **Applying it to the
+live task needs one ELEVATED command** (Set-ScheduledTask / re-register) — the coder session is
+non-elevated, so this is the last human step to close G5. Not yet applied to the live task.
 
 ## G6 — No reproducibility smoke suite (T10) → requirements not frozen (T11)
 
