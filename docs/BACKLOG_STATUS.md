@@ -24,7 +24,7 @@ inside each packet's own commit as this sweep proceeds.
 | **T15** Forward-test protocol | DONE | `docs/FORWARD_TEST_PROTOCOL.md` (`11d9a24`) |
 | **T16** Overleaf PDF | HUMAN | needs `pdflatex`/Overleaf; `paper/COMPILE_INSTRUCTIONS.md`. No `paper/latex/main.pdf` in repo |
 | **T17** Reading checklist | DONE | `paper/READING_CHECKLIST.md` — per-section verification questions, each tied to a Finding/`results/*.json`; ≤2 pages |
-| **T18** External reviewer packet | OPEN | → `paper/review_packet/` (this sweep) |
+| **T18** External reviewer packet | DONE | `paper/review_packet/` (README index + reproduce pointer + `REVIEWER_QUESTIONS.md` — 5 specific adversarial questions on F72/F24/RC/cost-fairness/forward-test); uses `full_paper.md` (PDF pending T16) |
 | **T19** Researcher application | OPEN | → final-pass `paper/EXTERNAL_RESEARCHER_APPLICATION.md` + email version (this sweep) |
 | **T20** Venue deadline refresh | OPEN | → `paper/venue_targets.md` web-verified (this sweep) |
 | **T21** College-app supplement | OPEN | → `paper/college_app_supplement/` refreshed (this sweep) |
