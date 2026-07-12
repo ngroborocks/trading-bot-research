@@ -2,6 +2,9 @@
 
 A 1-page orientation. Read in this order; stop whenever you have what you need.
 
+> **In a hurry?** `paper/SYSTEM_OVERVIEW.md` is a 10-minute visual walkthrough (flowcharts +
+> module inventory + scoreboard) that stands on its own before any of the below.
+
 ## Reading order
 
 1. **`paper/executive_summary.md`** — one page, plain English, no jargon. The whole story in 4 findings.
