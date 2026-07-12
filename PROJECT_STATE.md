@@ -91,6 +91,14 @@ recorded. Only cosmetic items:
   in the Session-12 section header (`Findings 26–52`) and `paper/supplements/session_12_findings.md`
   scoreboard, rather than as individual `### Finding N` headers — covered, not missing.
 
+## T22 (S14 W2/W3 Google/Reddit/YouTube/Gemini pipeline) — CLOSED (human decision, 2026-07-12)
+
+These components were **never built**. The T01 audit found no `gemini_client.py` and confirmed
+`.env` only ever held `ANTHROPIC_API_KEY` + `ALPACA_KEY`/`SECRET` — no Google, Reddit, or YouTube
+keys. The Gemini tier was cost-priced in F80 only (never coded/accuracy-tested). With nothing on
+disk to smoke-test, the human closed T22 rather than executing it, and the components are **not to
+be built** (out of scope per D8). See `docs/VERIFICATION.md` #11/#15, `docs/BACKLOG_STATUS.md`.
+
 ## Session 15 — CLOSED as out-of-scope (human decision, 2026-07-12, BACKLOG T23)
 
 Session 15 (prediction markets — a Polymarket/Kalshi lead-lag test, findings F73–F79 reserved)

@@ -26,7 +26,9 @@ before execution. Packets marked **(HUMAN-LOOP)** contain a step only the human 
 - **T13 ✅ REPORT DONE** — `docs/SECRETS_AUDIT.md`: one real leak (NGC key in HANDOFF.md + git
   history, masked in working tree 2026-07-12); Alpaca/Anthropic/`sk-ant`/`PK…` hits are
   placeholders or base64 false positives. Rotation + any history rewrite are human decisions.
-- **T22 ⛔ GATED** — awaiting human GO (Google/S14-pipeline smokes may spend quota).
+- **T22 ✅ CLOSED** — human decision 2026-07-12: the S14 W2/W3 components were **never built**
+  (T01 proved it: no `gemini_client.py`, and no Google/Reddit/YouTube keys were ever in `.env`),
+  so there is nothing to smoke-test. Not built. Rationale in PROJECT_STATE.md.
 - **T23 ✅ CLOSED** — human decision 2026-07-12: Session 15 formally closed as out-of-scope
   (never ran, no sunk work). Rationale in PROJECT_STATE.md "Session 15 — CLOSED". No longer a gate.
 - **T25 ⛔ GATED** — S17 insider/political-tracking candidate; pre-registered in
@@ -160,11 +162,12 @@ CONTEXT: Supplements were drafted pre-S14; they predate the champion stack and t
 DONE-WHEN: Three docs updated, consistent with the paper's honest framing, committed.
 FORBIDDEN: Overclaiming returns; touching the manuscript.
 
-### T22 — (GATED) Google/S14-W2/W3 pipeline verification
+### T22 — (CLOSED 2026-07-12) Google/S14-W2/W3 pipeline verification
 TASK: Verify which S14 deliverables actually exist and run: Reddit historical loader, YouTube Data API path, `gemini_client.py`, BigQuery GDELT path. One-sample smoke each; table in PROJECT_STATE.md: component | real/scaffold | smoke result.
+**RESOLVED — CLOSED.** T01 proved these components were **never built**: there is no `gemini_client.py`, and no `GOOGLE_API_KEY`/`REDDIT_*`/`YOUTUBE_API_KEY` was ever added to `.env` (only Anthropic + Alpaca). There is nothing on disk to smoke-test, so the packet is closed rather than executed; **the components are NOT to be built** (out of scope, D8). Rationale in PROJECT_STATE.md "Session 15 — CLOSED" neighbourhood.
 CONTEXT: Keys were added late; some recipes may never have been "lit up." Human gates this because smokes may spend API quota. Deps: T01; human GO.
-DONE-WHEN: Table committed; scaffolds labeled honestly.
-FORBIDDEN: Bulk fetches; building strategies on top; spending beyond single-sample calls.
+DONE-WHEN: ✅ Closure recorded (no components exist to verify).
+FORBIDDEN: Bulk fetches; building strategies on top; spending beyond single-sample calls; **building the never-built components.**
 
 ### T23 — (CLOSED 2026-07-12) Session 15 close-or-finish
 TASK: Per T03's S15 status, human picks: (a) execute a minimum viable pre-registered Polymarket/Kalshi lead-lag test from SESSION_15_PROMPT.md, or (b) formally close S15 as out-of-scope in PROJECT_STATE.md with rationale.

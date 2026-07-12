@@ -1,0 +1,42 @@
+# BACKLOG_STATUS.md — T01–T25 walked against the actual repo
+
+**As of:** 2026-07-12 (final coder sweep). **Legend:** DONE (coder-complete, evidence given) ·
+OPEN (coder-safe, being executed this sweep) · GATED (needs explicit human GO) · HUMAN
+(only the human can do it) · CLOSED (decided not to do, with rationale). Rows flip OPEN→DONE
+inside each packet's own commit as this sweep proceeds.
+
+| Packet | State | Evidence |
+|---|---|---|
+| **T01** Ground-truth audit | DONE | `docs/VERIFICATION.md` (commit `71ba7c1`) |
+| **T02** Adopt planning docs | DONE | root `CLAUDE/DECISIONS/BACKLOG/HANDOFF.md`, `docs/planner_2026-07-11/` (`8d150d1`) |
+| **T03** Findings integrity + S15 | DONE | `PROJECT_STATE.md` "Known doc gaps"; Gemini re-swept clean (`d2e6259`) |
+| **T04** Flip bulk sentiment model | DONE | `modules/llm/tiered.py` → `hermes3:8b`; F80 addendum (`2579fd7`) |
+| **T05** Live runner + scheduled task | DONE | `schtasks` registered wkdays 16:05; HANDOFF "Current state"; S4U hardening = G5 (`cd093f5`) |
+| **T06** Position reconciliation report | OPEN | → `scripts/reconcile_positions.py` + `logs/live/reconciliation_<date>.md` (this sweep) |
+| **T07** Crash / double-trade drill | OPEN | → `scripts/crash_drill.py` + RUNBOOK drill (this sweep) |
+| **T08** Live log policy | DONE | `.gitignore` `logs/live/*.json`; RUNBOOK policy (`0ee091d`) |
+| **T09** Weekly digest + Fri task | OPEN | → `scripts/weekly_digest.py` + `logs/live/weekly_<date>.md` + Fri 16:30 task (this sweep) |
+| **T10** Reproducibility smoke suite | OPEN | → `scripts/smoke_test.py` (3 in-sample backtests vs stored results) (this sweep) |
+| **T11** Requirements freeze | OPEN | → pinned `requirements.txt` + torch note (this sweep) |
+| **T12** Data cache manifest | OPEN | → `scripts/build_data_manifest.py` → `data/MANIFEST.md` (this sweep) |
+| **T13** Secrets hygiene sweep | DONE (report) | `docs/SECRETS_AUDIT.md` (`c3c0aab`); NGC-key rotation is HUMAN |
+| **T14** Kill-timer-safe runner | OPEN | → `scripts/chunked_run.py`; `run_llm_benchmark.py` refactor (this sweep) |
+| **T15** Forward-test protocol | DONE | `docs/FORWARD_TEST_PROTOCOL.md` (`11d9a24`) |
+| **T16** Overleaf PDF | HUMAN | needs `pdflatex`/Overleaf; `paper/COMPILE_INSTRUCTIONS.md`. No `paper/latex/main.pdf` in repo |
+| **T17** Reading checklist | OPEN | → `paper/READING_CHECKLIST.md` (this sweep) |
+| **T18** External reviewer packet | OPEN | → `paper/review_packet/` (this sweep) |
+| **T19** Researcher application | OPEN | → final-pass `paper/EXTERNAL_RESEARCHER_APPLICATION.md` + email version (this sweep) |
+| **T20** Venue deadline refresh | OPEN | → `paper/venue_targets.md` web-verified (this sweep) |
+| **T21** College-app supplement | OPEN | → `paper/college_app_supplement/` refreshed (this sweep) |
+| **T22** Google/S14 W2/W3 verification | **CLOSED** | Human decision 2026-07-12: components were **never built** (T01: no `gemini_client.py`, no Google/Reddit/YouTube keys ever in `.env`) — nothing exists to smoke-test. Not built. |
+| **T23** Session 15 close-or-finish | CLOSED | Human: S15 out-of-scope (`2c19881`); PROJECT_STATE "Session 15 — CLOSED" |
+| **T24** v1.0 release tag | PENDING-HUMAN | Deps `main.pdf` (T16) — **absent from repo**, so the tag is blocked; cut after Overleaf PDF lands |
+| **T25** S17 insider-tracking candidate | GATED | pre-registered `docs/SESSION_17_CANDIDATE_insider_tracking.md`; needs human GO |
+
+## Remaining after this sweep (owner) — updated as the sweep closes
+
+- **HUMAN:** T16 (Overleaf compile → `main.pdf`), then T24 (v1.0 tag); rotate the leaked NGC key
+  + confirm Alpaca key rotation (SECRETS_AUDIT); apply the G5 S4U task change (one elevated
+  command, RUNBOOK); send T19 application; confirm boss/coder routing (CLAUDE.md).
+- **GATED (human GO):** T25 (S17 candidate) — stays gated, not started.
+- **CODER:** the T06/T07/T09/T10/T11/T12/T14/T17–T21 packets are being closed in this sweep.
