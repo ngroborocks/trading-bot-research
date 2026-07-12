@@ -1,7 +1,10 @@
-# Anthropic External Researcher Access Program — Application (DRAFT)
+# Anthropic External Researcher Access Program — Application
 
-*Draft for Neil Gupta to review and submit. Uses only real, committed findings. Paper-trading /
-simulation research only — no real-money trading, no live brokerage execution.*
+**STATUS: READY-TO-SEND** (Neil to send; nothing here is auto-submitted). Plain-text email version:
+`paper/EXTERNAL_RESEARCHER_APPLICATION_EMAIL.txt`.
+
+*Uses only real, committed findings. Paper-trading / simulation research only — no real-money
+trading, no live brokerage execution.*
 
 ---
 
@@ -18,8 +21,8 @@ stock-trading edge — ML/LLM sentiment, multi-source news, high-frequency intra
 autonomous LLM agents, "optimized" portfolio allocation — which actually beat simple baselines when
 tested fairly?* Every strategy runs through **one identical engine** (\$100k, 0.1% commission, 0.05%
 slippage, every signal lagged one bar, a strict 2024+ hold-out untouched during development). The
-result is **80 documented findings (F01–F80)** and a mostly **negative, methodologically rigorous**
-answer — which is the contribution.
+result is **documented findings F01–F72 + F80** (~80 numbered experiments) and a mostly
+**negative, methodologically rigorous** answer — which is the contribution.
 
 ## Headline findings (all reproducible)
 
@@ -40,7 +43,10 @@ an **external LLM-adversarial-review** loop (a `claude-sonnet-4-6` "skeptical re
 41 issues against the manuscript); **multiple-comparison correction** (White's Reality Check via
 stationary block bootstrap); and **pre-registration** — variant designs committed to git *before*
 the out-of-sample test, which on one occasion dissolved a tempting in-sample "winner." The champion
-stack is forward-tested on a live Alpaca **paper** account.
+stack is forward-tested on a live Alpaca **paper** account. An internal read-only validity audit
+(`docs/ARCHITECTURE_AND_VALIDITY_CHECK.md`) separately confirmed the null is a *real* result, not a
+backtest artifact (no double-lag, realistic costs, cost-consistent benchmark, non-inverted signals).
+The whole study reproduces from one command (`python scripts/smoke_test.py`).
 
 ## How Claude is already used here
 

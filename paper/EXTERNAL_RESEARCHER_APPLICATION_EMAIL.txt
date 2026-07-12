@@ -1,0 +1,77 @@
+READY-TO-SEND — plain-text email version of the Anthropic External Researcher Access
+Program application. Neil sends this; nothing is auto-submitted. Paste below the line into
+the application form / email. Suggested subject:
+
+    Subject: External Researcher Access — LLM-in-the-loop null-results study (quant finance)
+
+------------------------------------------------------------------------------------------
+
+Applicant: Neil Gupta — independent researcher (high-school student)
+Contact: neilgupta999@gmail.com
+Code/data: https://github.com/ngroborocks/trading-bot-research (reproducible; results/*.json)
+
+WHAT THE PROJECT IS
+
+A modular backtesting framework that asks one question honestly: of the things claimed to
+give a stock-trading edge — ML/LLM sentiment, multi-source news, high-frequency intraday
+signals, autonomous LLM agents, "optimized" portfolio allocation — which actually beat simple
+baselines when tested fairly? Every strategy runs through one identical engine ($100k, 0.1%
+commission, 0.05% slippage, every signal lagged one bar, a strict 2024+ hold-out untouched
+during development). The result is documented findings F01-F72 + F80 (~80 numbered
+experiments) and a mostly negative, methodologically rigorous answer — which is the
+contribution.
+
+HEADLINE FINDINGS (all reproducible)
+
+- On SEC filings, the edge is counting, not reading. Six text methods — keywords, FinBERT
+  (x2), DistilBERT, TF-IDF, and Claude reasoning over each 8-K — converge to the same
+  drawdown reduction; the protection is a filing-FREQUENCY detector, not sentiment. No ML/LLM
+  method beat the keyword baseline.
+- High-frequency intraday trading dies to its own transaction costs (-66% to -100% once
+  realistic costs apply; frequency, not direction, decides).
+- Naive 1/N diversification is hard to beat: across 7 pre-registered capital-manager variants
+  and a best-of-category "champion stack," nothing beats equal-weight out-of-sample (White's
+  Reality Check p ~ 0.92-0.97).
+
+METHODOLOGY / RIGOR
+
+Single locked engine for fair comparison; strict no-look-ahead and a true out-of-sample
+hold-out touched once, pre-registered; an external LLM-adversarial-review loop (a Claude
+"skeptical reviewer" that raised 41 issues against the manuscript); multiple-comparison
+correction (White's Reality Check via stationary block bootstrap); and pre-registration —
+variant designs committed to git BEFORE the out-of-sample test, which on one occasion
+dissolved a tempting in-sample "winner." An internal read-only validity audit confirmed the
+null is a real result, not a backtest artifact. The whole study reproduces from one command
+(python scripts/smoke_test.py). The champion stack is forward-tested on a live Alpaca PAPER
+account (paper trading only).
+
+HOW CLAUDE IS ALREADY USED
+
+- EDGAR reasoning (module 01c-iii): Claude reasons over each filing as one of six text scorers.
+- A six-agent decision layer: Claude agents make trade decisions from news/price context.
+- A capital-manager reasoning mode: Claude allocates across strategy sleeves with logged
+  chain-of-thought.
+- A qualitative "Claude reads the crowd" narrative core for social-media sentiment
+  (forward-only scaffold).
+- A tiered router: a free local model handles bulk per-document scoring; Claude is the
+  reasoning/synthesis tier (local bulk scoring saves ~$44 per 10k documents vs Claude).
+
+WHY API CREDITS WOULD HELP (each component is bounded by cost, not design)
+
+1. Run the Claude capital-manager and agent layers at universe scale (S&P 500), not just the
+   3-8 names the budget currently allows — to test whether the negative result holds
+   market-wide.
+2. Scale the LLM-adversarial-review loop into a standing, multi-perspective referee over every
+   finding (correctness / data-snooping / reproducibility lenses) — a reusable rigor tool.
+3. Forward qualitative social-narrative analysis (Claude reads Reddit/StockTwits/YouTube crowd
+   theses) once forward data accumulates — currently a forward-only scaffold, gated on cost +
+   credentials.
+4. Expand the pre-registered credit-event universe with Claude filing-reasoning across many
+   names to stress-test the one real (drawdown-reduction) effect.
+
+HONEST DISCLOSURE
+
+This is a negative-results + methodology project; it does NOT claim a profitable strategy. All
+trading is simulated / paper. Claude is used both as a studied object (a sentiment/agent
+scorer) and as a research instrument (adversarial reviewer, reasoning tier) — disclosed
+throughout.
