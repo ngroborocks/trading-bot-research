@@ -85,4 +85,17 @@ If I extended the project, my priorities follow directly from those threats: (i)
 
 **The honest summary.** The marketed edges did not beat simple baselines in this study. The quiet winners — a filing-frequency counter, index momentum, and equal-weight diversification — are drawdown reducers, not money-printers, and I have demonstrated their *robustness* out-of-sample but their *edge* only in-sample. Showing both together on the same unseen data remains the decisive missing test, and saying so plainly is part of the result.
 
-*Full paper: `paper/full_paper.md` (~13,800 words); threats-to-validity addendum and full reviewer accounting in `paper/review_accounting.md`. All numbers reproducible from `results/*.json`.*
+## 6. Follow-up: I ran the tests I had flagged as missing (later sessions)
+
+After this abstract I stopped hedging and actually ran the four tests listed in §5 — pre-registering each design in git *before* touching the out-of-sample data:
+
+- **Transaction-cost sweep (F22):** daily rankings are stable from 0–20 bps; the intraday collapse is a genuine cost wall, not a single-cost-assumption artifact.
+- **Multiple-comparison correction (F23, F70):** White's Reality Check across the config family — **no strategy beats buy-and-hold on mean return after correction**, and Combo 1's Calmar advantage is not snooping-robust (nominal *p* 0.011 → adjusted ~0.32). Across **7 pre-registered capital-manager variants**, **none beats naive 1/N out-of-sample** (RC *p* ≈ 0.92).
+- **Pre-registered distressed universe (F24):** the EDGAR drawdown reduction generalizes to **7 of 8** names — GE is not unique — the one effect that survives scrutiny (energy/retail remain unsampled).
+- **Random-signal control (F25):** the EDGAR signal's timing beats 1,000 frequency-matched random signals — it is event-clustered, not luck.
+- **Every sentiment method scores at chance (F80):** a later benchmark found keywords, FinBERT, DistilBERT, TF-IDF, Claude, and four local open-weight models all at **0.46–0.51 directional accuracy** on the forward-return label — the "counting, not reading" result confirmed from a new angle. (A free local model does the bulk scoring at ~$0 vs ~$44/10k docs on Claude — a cost result, not an accuracy one.)
+- **Live forward test:** I deployed the lowest-drawdown book (a "champion stack," OOS max drawdown **−18.3%**) on a live Alpaca **paper** account as a genuinely fresh out-of-sample test, with a pre-registered first-evaluation date and a no-early-peeking rule.
+
+Doing the work I had flagged as missing did not rescue the strategies — it **confirmed the null under correction**, alongside one honestly-robust risk-reduction effect. Reaching that outcome by running the tests that could have overturned it is the contribution.
+
+*Full paper: `paper/full_paper.md` (~14,000 words); threats-to-validity addendum and full reviewer accounting in `paper/review_accounting.md`; later work in `paper/supplements/` (Sessions 12–16). All numbers reproducible from `results/*.json` (`python scripts/smoke_test.py`).*
