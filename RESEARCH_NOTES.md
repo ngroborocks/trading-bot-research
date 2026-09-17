@@ -697,6 +697,18 @@ Benchmarked 4 local open-weight models (Ollama on the cuda:1 4070 Ti, $0) + Clau
 
 **Code fixes landed under T25 (each with a reproducing test, smoke test PASS before/after):** 01b cache path repo-relative + explicit device (cuda:1) + stale `notebooks/data` cache removed; engine win-rate now pairs round trips, hold-out guard handles tz-aware index, plot markers use bar index; news_loader marks partial caches incomplete and retries NYT 429 on the same page; `run_ge_backtest.py` uses first trading day ≥ 2018-01-01; `create_training_data.py` uses the `full_text` column and writes Parquet. See git log `T25:` commits.
 
+### Pre-registration P-E1 (2026-09-17, T25 step E) — EX-99 exhibit text through the FinBERT replay
+
+Written and committed BEFORE any exhibit was fetched or scored. In-sample only; the 2024+ hold-out is not touched.
+
+- **Question.** F81 showed FinBERT never saw substantive text (primary documents are cover pages + Item 9.01 boilerplate). Does scoring the **EX-99 exhibits** (press releases / earnings text) instead create a usable sentiment leg?
+- **H0 (expected).** FinBERT on exhibit text adds no drawdown reduction and no positive predictive sign over the frequency-only run. **H1.** It does.
+- **Data.** The already-cached GE and AAPL 8-K filings with `published_at < 2024-01-01` (336 GE, 208 AAPL). For each, the accession folder's `index.json` is fetched; every file whose name matches `/ex.?99/i` with extension .htm/.html/.txt is fetched, HTML-stripped and concatenated (cap 200,000 chars). If none is named that way, the full-submission `.txt` is parsed for `<TYPE>EX-99*` `<DOCUMENT>` blocks (covers pre-2001 filings). A filing with no EX-99 exhibit gets **empty text → score 0 (neutral)**; exhibit coverage is reported. No other text is mixed in.
+- **Model / engine.** Unchanged `experiments/ml_replay/replay_backtest.py` + `paced_finbert.py` (`ProsusAI/finbert`, cuda:1), frozen engine defaults, speeds 1.0 (one 512-token window) and 0.05 (20 windows), same frequency-spike detector and exit rule as module_01a/01b. Prices via `load()` (hold-out stripped). Single run per speed; no threshold or window search.
+- **Primary metrics.** Max drawdown and total return vs the frequency-only run and vs 01a keyword; Spearman ρ between the per-filing score and the forward 30-bar return.
+- **Decision rule (fixed now).** "Usable signal" requires BOTH (i) GE max drawdown improves by ≥ 2 pp vs the frequency-only run with Sharpe not lower, AND (ii) ρ(score, forward 30-bar return) > 0 with p < 0.05 on at least one ticker at the 20-window speed. Anything else = H0 retained. A return gain without (i)+(ii) is reported but not claimed.
+- **Consequence.** Neither outcome changes a paper conclusion without a boss decision; the result is recorded as Finding 82 regardless of direction. Cost: $0 (free EDGAR, local GPU).
+
 ## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
 
 ### Finding 71 — Best-of-category audit: NO category has a robust champion; champions = buy-and-hold (W1)
