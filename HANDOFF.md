@@ -69,6 +69,38 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
 - **Live system:** G5 S4U task fix prepared — needs one elevated command to apply (RUNBOOK).
 - **Coder queue:** BACKLOG.md (status snapshot at top); ranked gap list in GAPS.md.
 
+### Update 2026-09-17 (T25) — code audit, fixes, Findings 81–82 (all local commits, NOT pushed)
+
+- **Audit:** `AUDIT_2026-09-16.md` (root) ranks every bug found in the engine, loaders, 01a/01b/01c,
+  scripts and notebooks (Critical → Low). Run against the stale Desktop snapshot; its core modules
+  were byte-identical to this repo, so every item applied here.
+- **Finding 81 (headline):** module_01b's cached FinBERT scores were **all exactly 0.0** — only the
+  first 2,048 chars (the SEC cover page) were ever scored. Finding 08 therefore measured the
+  frequency-spike detector alone; its table's "357.86%" etc. were raw ratios (357.86×), corrected by
+  addendum. An event-driven replay (`experiments/ml_replay/`, adversarially reviewed) giving FinBERT
+  20× more compute (whole filing) changes no drawdown and has no predictive sign: model/text is the
+  limit, not hardware.
+- **Finding 82 (pre-registered P-E1, single pass):** fetched the EX-99 exhibits (real press releases;
+  57% GE / 54% AAPL coverage) and re-ran the replay on that text — drawdown identical, ρ ≈ 0, H0
+  retained. **The EDGAR edge is filing frequency, full stop.** Exhibits live only under
+  `experiments/ml_replay/data_exhibits/`; the canonical `data/news/edgar` cache is unchanged.
+- **Code fixes landed (one commit each, reproducing test first, `scripts/smoke_test.py` PASS
+  before/after every one; tests in `tests/test_*_t25.py`, plain scripts, no pytest):**
+  module_01b cache path repo-anchored + explicit pipeline device (5090 masked; stale
+  `notebooks/data` cache deleted — 01b now recomputes on next run); engine `win_rate` over round
+  trips (matches the paper's definition; stored `results/*.json` win_rate fields and the two cited
+  0.42 values were NOT regenerated — no headline metric affected), tz-aware hold-out guard, plot
+  markers at bar index; news_loader partial saves → `.partial.parquet` sidecar (never served as
+  complete) + NYT 429 retries the same page; `run_ge_backtest.py` collapse window via
+  `searchsorted` (headline block now prints); `create_training_data.py` was already fixed here
+  (regression test only). **Left as is by decision:** module_01a/01b fixed-share sizing (audit H3)
+  — changing it would invalidate every stored result; documented as a limitation in F81.
+- **Doc corrections:** the B3 blocker row's claim that PR content was "captured via EDGAR EX-99.1"
+  was wrong (exhibits were never fetched before F82); fixed below. MA-crossover 50/90 and 40/60
+  windows tested in-sample vs 50/200 (audit §8): neither wins on Sharpe/Calmar on any ticker; no
+  tuning, recorded in F81 only.
+- **Not pushed:** 10 T25 commits sit on local `main` ahead of `origin/main` — push is a human call.
+
 ---
 
 ## Session 16 — Tiered LLM sentiment benchmark (DONE): Finding 80
@@ -173,7 +205,7 @@ Four objectives; rigorous core delivered a clean pre-registered null. Supplement
 |---|---------|---------|------------------|
 | B1 | ~~`ANTHROPIC_API_KEY` placeholder~~ **RESOLVED (Session 9)** — real key added to `.env` | module_01c-iii (Claude), Phase C agents, Combo 3 | DONE. 01c-iii Claude scored (F09 update: GE Calmar 0.15 vs 01a 0.16); Phase C agents backtested (F17 update: no agent beats algo); Combo 3 (F18: negative-Sharpe). All committed Session 9. |
 | B2 | ~~No intraday data~~ **RESOLVED (Session 8)** | module_05/06/07 | DONE (Finding 13b/16). |
-| B3 | No free *separable historical* press-release archive (IR pages recent-only, PR wires paid, Benzinga doesn't tag PR vs news) | module_08 | **STILL OPEN.** Scaffold built (mirrors 01a). Unblock: drop `data/news/press_releases/{ticker}.parquet` from a paid PR API and run. PR content otherwise captured via EDGAR EX-99.1 (01a) + Benzinga (09). See Finding 14. |
+| B3 | No free *separable historical* press-release archive (IR pages recent-only, PR wires paid, Benzinga doesn't tag PR vs news) | module_08 | **STILL OPEN.** Scaffold built (mirrors 01a). Unblock: drop `data/news/press_releases/{ticker}.parquet` from a paid PR API and run. PR content partly captured via Benzinga (09); EDGAR EX-99.1 exhibits were NOT fetched by the 01a pipeline (corrected 2026-09-17 — first fetched under F82, `experiments/ml_replay/`, where they added nothing). See Finding 14. |
 
 ---
 

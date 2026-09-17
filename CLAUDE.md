@@ -63,9 +63,11 @@ a live Alpaca **paper** trader, and a complete ~14k-word research paper. The set
 scientific result, produced with pre-registration, a single out-of-sample pass, and
 multiple-comparison correction: **nothing beats buy-and-hold OOS; the EDGAR filing-frequency
 signal is a genuine drawdown reducer (not a return generator); 1/N allocation is hard to
-beat.** Findings F01–F72 + F80 (F73–F79 never assigned). The project's purpose is rigor and
+beat.** Findings F01–F72 + F80–F82 (F73–F79 never assigned). The project's purpose is rigor and
 honest documentation first, capital preservation second, returns never assumed. Do not "fix"
-the null result.
+the null result. F81–F82 (2026-09-17, T25): module_01b's FinBERT leg was inert (all cached scores
+0.0; only the 8-K cover page was scored) and neither 20× more compute nor the real EX-99 exhibit
+text creates a signal — the EDGAR edge is filing frequency only.
 
 ## Environment & hardware
 
@@ -157,6 +159,9 @@ the null result.
   re-runs 3 canonical in-sample backtests (02a/SPY, 01a/GE, champion stack v9) and asserts they
   still match stored `results/*.json` (exit 0 = reproduces). ~50s; in-sample only, holdout
   untouched. Run before trusting any engine/strategy change.
+- **T25 regression tests:** `venv\Scripts\python.exe tests\test_<name>_t25.py` (plain scripts, no
+  pytest; each pins one audited bug: engine win-rate/tz/plot, 01b cache+device, news_loader partial
+  cache + NYT 429, run_ge collapse window, create_training_data columns). Run alongside the smoke test.
 - Module backtests: `venv\Scripts\python.exe run_module_XX.py` (e.g. `run_module_01c.py`);
   agent layer: `run_phase_c.py`; LLM benchmark: `run_llm_benchmark.py` (incremental +
   resumable — run in foreground chunks per the 3-minute rule; scoring loop is doc-level
