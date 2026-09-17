@@ -39,12 +39,13 @@ Usage:
 """
 
 import os
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")   # 4070 Ti only; hide the 5090 (same as module_01c)
 import numpy as np
 import pandas as pd
 import torch
 from pathlib import Path
 from transformers import pipeline
-from modules.news_loader import _load_cache
+from modules.news_loader import _load_cache, _CACHE_DIR
 
 # Initialize FinBERT pipeline (runs on GPU if available)
 _finbert = None
@@ -54,7 +55,8 @@ def _get_finbert_pipeline():
     global _finbert
     if _finbert is None:
         print("[module_01b] Loading FinBERT from HuggingFace (first run ~5 sec)...")
-        _finbert = pipeline("sentiment-analysis", model="ProsusAI/finbert")
+        device = 0 if torch.cuda.is_available() else -1   # explicit: never let transformers auto-pick a GPU
+        _finbert = pipeline("sentiment-analysis", model="ProsusAI/finbert", device=device)
     return _finbert
 
 
@@ -92,8 +94,8 @@ def _finbert_score(text: str, max_length: int = 512) -> float:
 
 
 def _get_cache_path(ticker: str) -> Path:
-    """Return path to FinBERT scores cache for ticker."""
-    cache_dir = Path("data/news/edgar")
+    """Return path to FinBERT scores cache for ticker (repo-anchored, not CWD-relative)."""
+    cache_dir = Path(_CACHE_DIR) / "edgar"
     cache_dir.mkdir(parents=True, exist_ok=True)
     return cache_dir / f"{ticker}_finbert.parquet"
 
