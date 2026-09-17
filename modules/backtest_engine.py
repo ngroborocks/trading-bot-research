@@ -35,7 +35,9 @@ class BacktestEngine:
         warmup_periods: int = 0,
         allow_holdout: bool = False,
     ) -> "BacktestEngine":
-        n_holdout = (data.index >= _HOLDOUT_START).sum()
+        tz = getattr(data.index, "tz", None)
+        holdout_start = _HOLDOUT_START if tz is None else _HOLDOUT_START.tz_localize(tz)
+        n_holdout = (data.index >= holdout_start).sum()
         if n_holdout > 0 and not allow_holdout:
             raise ValueError(
                 f"Data contains {n_holdout} rows from the hold-out period (≥ 2024-01-01). "
@@ -81,6 +83,7 @@ class BacktestEngine:
 
             self.trades.append({
                 "date": data.index[i],
+                "bar": i,
                 "price": price,
                 "fill": fill,
                 "shares": shares * direction,
@@ -109,12 +112,19 @@ class BacktestEngine:
 
         calmar = ann_return / abs(max_dd) if max_dd != 0 else float("nan")
 
-        if len(self.trades) >= 2:
-            trade_df = pd.DataFrame(self.trades)
-            pnl = trade_df["fill"].diff() * trade_df["shares"].shift(1)
-            win_rate = float((pnl.dropna() > 0).mean())
-        else:
-            win_rate = float("nan")
+        # Win rate over closed round trips: each sell is scored against the average
+        # (commission-inclusive) cost of the shares it closes. Long-only engine.
+        pnl, pos, avg_cost = [], 0, 0.0
+        for t in self.trades:
+            if t["shares"] > 0:
+                cost = t["fill"] * (1 + self.commission)
+                avg_cost = (avg_cost * pos + cost * t["shares"]) / (pos + t["shares"])
+                pos += t["shares"]
+            else:
+                sold = -t["shares"]
+                pnl.append(sold * (t["fill"] * (1 - self.commission) - avg_cost))
+                pos -= sold
+        win_rate = float(np.mean([x > 0 for x in pnl])) if pnl else float("nan")
 
         return {
             "total_return":     round(total_return, 4),
@@ -170,14 +180,11 @@ class BacktestEngine:
             buys  = trade_df[trade_df["shares"] > 0]
             sells = trade_df[trade_df["shares"] < 0]
 
-            # Map dates to integer bar positions for x-axis
-            all_dates = [t["date"] for t in self.trades]
-            date_to_bar = {t["date"]: i for i, t in enumerate(self.trades)}
-
             ax2.plot(equity.values, color="lightgrey", linewidth=1, label="Equity (proxy)")
 
-            buy_x  = [date_to_bar[d] for d in buys["date"] if d in date_to_bar]
-            sell_x = [date_to_bar[d] for d in sells["date"] if d in date_to_bar]
+            # x = the bar the trade happened on (recorded in run()), not its ordinal in the trade list
+            buy_x  = buys["bar"].tolist()
+            sell_x = sells["bar"].tolist()
             buy_y  = [equity.iloc[x] for x in buy_x]
             sell_y = [equity.iloc[x] for x in sell_x]
 

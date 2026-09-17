@@ -136,8 +136,8 @@ def load_intraday(
 
 def load_intraday_rth(ticker: str, interval: str = "1Min", include_holdout: bool = False) -> pd.DataFrame:
     """Cached intraday bars prepared for backtesting:
-      - tz-naive US/Eastern index (the BacktestEngine compares against a tz-naive
-        2024-01-01 holdout boundary, so a tz-aware index would raise)
+      - tz-naive US/Eastern index (session-anchored logic in modules 05/06/07 assumes
+        it; the BacktestEngine hold-out guard itself accepts tz-aware indexes since T25)
       - filtered to regular trading hours (09:30-16:00 ET), dropping the thin
         extended-hours bars that also break session-anchored VWAP.
     Used by modules 05/06/07.
