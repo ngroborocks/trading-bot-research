@@ -106,3 +106,20 @@ independent pandas reference exactly, no 2024+ data touches any signal, and GPU 
 most 5.7e-8. Four defects it found (legacy-score emulation used unescaped text, a non-stable re-sort that
 permuted tied filing dates in the per-filing parquet, an unbound-variable edge case, a weak equality check)
 were fixed and the run above is the post-fix result.
+
+## Follow-up (2026-09-17, pre-registered P-E1 → Finding 82): the EX-99 exhibits
+
+The conclusion above ended with "if the text route is to be tried again, fetch the exhibits". Done:
+`fetch_exhibits.py` pulled the EX-99 exhibits for every in-sample filing (GE 193/336, AAPL 112/208 have
+one; filings without one score 0) and the same replay was re-run on that text
+(`--filings-dir data_exhibits --tag exhibits`; results in `results/replay_results_exhibits.json`).
+
+| run (exhibit text) | GE return (×) | GE max DD | AAPL return (×) | AAPL max DD | ρ vs fwd-30 (GE / AAPL) |
+|---|---|---|---|---|---|
+| frequency spike only | 209.7 | −57.1 % | 341.2 | −80.1 % | – |
+| FinBERT, 1 window | 214.5 | −57.1 % | 227.7 | −80.1 % | +0.02 (p .71) / −0.00 (p .96) |
+| FinBERT, 20 windows | 207.7 | −57.1 % | 275.3 | −80.1 % | −0.01 (p .86) / +0.03 (p .64) |
+
+Max drawdown is identical in every run and no score correlates with forward returns. The pre-stated
+decision rule (≥ 2 pp GE drawdown improvement AND ρ > 0 at p < 0.05) fails on both counts; H0 retained.
+The text was not the missing ingredient either: the frequency detector is the whole signal.

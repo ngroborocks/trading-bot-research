@@ -169,7 +169,13 @@ def main():
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cpu-sample", type=int, default=20,
                     help="filings to time on CPU at the slowest speed (0 = skip)")
+    ap.add_argument("--filings-dir", default=None,
+                    help="P-E1: read {ticker}.parquet (same schema, alternative full_text e.g. EX-99 "
+                         "exhibits) from this dir instead of the data/news/edgar cache")
+    ap.add_argument("--tag", default="", help="suffix for output files, e.g. 'exhibits'")
     args = ap.parse_args()
+    suffix = f"_{args.tag}" if args.tag else ""
+    results_path = RESULTS / f"replay_results{suffix}.json"
 
     import torch
     device = args.device if (args.device == "cpu" or torch.cuda.is_available()) else "cpu"
@@ -177,18 +183,25 @@ def main():
 
     RESULTS.mkdir(exist_ok=True)
     out = {"device": device, "gpu": torch.cuda.get_device_name(0) if device == "cuda" else None,
-           "speeds": args.speeds, "tickers": {}}
+           "speeds": args.speeds, "filings_dir": args.filings_dir, "tickers": {}}
+    if args.tag and results_path.exists():   # per-ticker invocations merge into one tagged file
+        out["tickers"] = json.loads(results_path.read_text()).get("tickers", {})
     model = None
     keys = ["total_return", "sharpe_ratio", "max_drawdown", "num_trades", "final_equity"]
 
     for ticker in args.tickers:
         data = load(ticker)
-        filings = _load_cache("edgar", ticker).copy()
+        if args.filings_dir:
+            filings = pd.read_parquet(Path(args.filings_dir) / f"{ticker}.parquet")
+        else:
+            filings = _load_cache("edgar", ticker).copy()
         filings["published_at"] = pd.to_datetime(filings["published_at"])
+        filings["full_text"] = filings["full_text"].fillna("")
         filings = filings.sort_values("published_at").reset_index(drop=True)
         n = len(filings)
         if model is None:
-            model = PacedFinBERT(device, calib_text=filings["full_text"].dropna().iloc[0])
+            calib = filings.loc[filings["full_text"].str.len() > 0, "full_text"].iloc[0]
+            model = PacedFinBERT(device, calib_text=calib)
             out["window_latency_ms"] = round(model.window_latency_s * 1000, 2)
             print(f"[replay] {device}: one 512-token window = {model.window_latency_s*1000:.1f} ms")
         res = {"bars": len(data), "filings": n, "runs": {}}
@@ -212,9 +225,11 @@ def main():
         days = np.array(strat.days)
         same &= bool(np.allclose(days[:, 0], table["kw_signal"].to_numpy(), atol=1e-12)
                      and np.array_equal(days[:, 1], table["freq_signal"].to_numpy()))
+        if args.filings_dir:   # different text than module_01a's cache: equality is not expected
+            same = "n/a (alternative text)"
         res["online_path_matches_module_01a"] = same
         print(f"[replay] {ticker}: online keyword path == module_01a table path: {same}")
-        if not same:
+        if same is False:
             print("   table :", {k: res["runs"]["01a_keyword_table"][k] for k in keys})
             print("   online:", {k: m[k] for k in keys})
 
@@ -257,7 +272,10 @@ def main():
         fwd = forward_returns(filings, data)
         per_filing["fwd_30bar_return"] = fwd
         res["signal_quality_vs_fwd_30bar_return"] = signal_quality(per_filing, fwd)
-        per_filing.to_parquet(RESULTS / f"{ticker}_per_filing_scores.parquet", index=False)
+        if args.filings_dir and "has_exhibit" in filings:
+            per_filing["has_exhibit"] = filings["has_exhibit"].to_numpy()
+            res["exhibit_coverage"] = round(float(filings["has_exhibit"].mean()), 3)
+        per_filing.to_parquet(RESULTS / f"{ticker}_per_filing_scores{suffix}.parquet", index=False)
         out["tickers"][ticker] = res
 
     if args.cpu_sample and device != "cpu":
@@ -271,8 +289,8 @@ def main():
                              "wall_s": round(time.perf_counter() - t0, 1)}
         print(f"[replay] CPU timing: {out['cpu_timing']}")
 
-    (RESULTS / "replay_results.json").write_text(json.dumps(out, indent=2))
-    print(f"[replay] wrote {RESULTS / 'replay_results.json'}")
+    results_path.write_text(json.dumps(out, indent=2))
+    print(f"[replay] wrote {results_path}")
 
 
 if __name__ == "__main__":

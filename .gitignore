@@ -252,3 +252,6 @@ paper/latex/*.log
 
 # T25: crash-safety sidecars written by news_loader._save_cache(complete=False); never a valid cache
 data/news/**/*.partial.parquet
+
+# T25 (E): transient chunked_run state from experiments/ml_replay/fetch_exhibits.py
+experiments/ml_replay/data_exhibits/*_fetch_state.json

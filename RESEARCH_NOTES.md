@@ -695,7 +695,7 @@ Benchmarked 4 local open-weight models (Ollama on the cuda:1 4070 Ti, $0) + Clau
 - **Finding 08 units** (audit H10): corrected by addendum, see above.
 - **MA crossover windows** (audit §8): 50/90 and 40/60 tested in-sample on SPY/GE/AAPL vs 50/200 with a proper rolling-mean shift(1) implementation; neither beats 50/200 on Sharpe or Calmar on any ticker, 40/60 worst everywhere (SPY Sharpe 0.13 vs 0.39). No tuning, no further work.
 
-**Code fixes landed under T25 (each with a reproducing test, smoke test PASS before/after):** 01b cache path repo-relative + explicit device (cuda:1) + stale `notebooks/data` cache removed; engine win-rate now pairs round trips, hold-out guard handles tz-aware index, plot markers use bar index; news_loader marks partial caches incomplete and retries NYT 429 on the same page; `run_ge_backtest.py` uses first trading day ≥ 2018-01-01; `create_training_data.py` uses the `full_text` column and writes Parquet. See git log `T25:` commits.
+**Code fixes landed under T25 (each with a reproducing test, smoke test PASS before/after):** 01b cache path repo-relative + explicit device (cuda:1) + stale `notebooks/data` cache removed; engine win-rate now pairs round trips, hold-out guard handles tz-aware index, plot markers use bar index; news_loader marks partial caches incomplete and retries NYT 429 on the same page; `run_ge_backtest.py` uses first trading day ≥ 2018-01-01; `create_training_data.py` was already on `full_text` + Parquet in this repo (commit 4ae33d8) — regression test only. See git log `T25:` commits. **Win-rate note:** the paper defines win rate as the fraction of round-trip P&L > 0, which is what the engine now computes; the `win_rate` fields in stored `results/*.json` and the two cited values (0.42, F16 / paper §module 10) were produced by the old consecutive-fill pairing and were NOT regenerated. They are used only for an "identical in both cases" comparison, so no qualitative claim depends on them; no headline metric (return, Sharpe, drawdown, Calmar) is affected.
 
 ### Pre-registration P-E1 (2026-09-17, T25 step E) — EX-99 exhibit text through the FinBERT replay
 
@@ -708,6 +708,25 @@ Written and committed BEFORE any exhibit was fetched or scored. In-sample only; 
 - **Primary metrics.** Max drawdown and total return vs the frequency-only run and vs 01a keyword; Spearman ρ between the per-filing score and the forward 30-bar return.
 - **Decision rule (fixed now).** "Usable signal" requires BOTH (i) GE max drawdown improves by ≥ 2 pp vs the frequency-only run with Sharpe not lower, AND (ii) ρ(score, forward 30-bar return) > 0 with p < 0.05 on at least one ticker at the 20-window speed. Anything else = H0 retained. A return gain without (i)+(ii) is reported but not claimed.
 - **Consequence.** Neither outcome changes a paper conclusion without a boss decision; the result is recorded as Finding 82 regardless of direction. Cost: $0 (free EDGAR, local GPU).
+
+### Finding 82 — EX-99 exhibit text does not rescue the sentiment leg (P-E1 result: H0 retained)
+
+**What happened:** Ran P-E1 exactly as pre-registered above, one pass, no tuning. `experiments/ml_replay/fetch_exhibits.py` fetched the EX-99 exhibits for every in-sample filing (GE: 193/336 = 57% have one, median 5,027 chars; AAPL: 112/208 = 54%, median 2,883 chars; the rest are governance/Item-5.02 8-Ks with no press release → empty text → score 0). The text is the real thing (e.g. GE 2018-01-24 "GE ANNOUNCES FOURTH QUARTER 2017 RESULTS … EPS (GAAP) of $(1.15)"; Apple 2018-02-01 "Apple Reports First Quarter Results"). Then `replay_backtest.py --filings-dir experiments/ml_replay/data_exhibits --tag exhibits` (FinBERT on cuda:1, 7.2 ms/window; at speed 0.05, 89% GE / 99% AAPL of non-empty exhibits are read in full). Raw: `experiments/ml_replay/results/replay_results_exhibits.json`, `{GE,AAPL}_per_filing_scores_exhibits.parquet`; exhibit text: `experiments/ml_replay/data_exhibits/{GE,AAPL}.parquet`.
+
+| run (text = EX-99 exhibits) | GE return (×) | GE Sharpe | GE max DD | AAPL return (×) | AAPL Sharpe | AAPL max DD |
+|---|---|---|---|---|---|---|
+| buy & hold | 153.7 | 0.288 | −85.5% | 1,840.6 | 0.531 | −81.4% |
+| 01a keyword on primary doc (reference) | 215.4 | 0.329 | −57.1% | 357.9 | 0.446 | −80.1% |
+| frequency spike only | 209.7 | 0.327 | −57.1% | 341.2 | 0.444 | −80.1% |
+| keyword scorer on exhibit text | 170.7 | 0.311 | −57.1% | 453.4 | 0.460 | −80.1% |
+| FinBERT on exhibits, 1 window | 214.5 | 0.329 | −57.1% | 227.7 | 0.420 | −80.1% |
+| FinBERT on exhibits, 20 windows | 207.7 | 0.326 | −57.1% | 275.3 | 0.431 | −80.1% |
+
+Spearman ρ (per-filing score vs forward 30-bar return), 20-window speed: GE −0.010 (p = 0.86), AAPL +0.033 (p = 0.64); 1-window: GE +0.020 (p = 0.71), AAPL −0.003 (p = 0.96); keyword-on-exhibit: GE −0.028 (p = 0.61), AAPL +0.004 (p = 0.95). Sentiment-only exit days: GE 167–175 of 15,576; AAPL 66–87 of 10,823.
+
+**Decision rule, applied as pre-stated:** (i) GE max drawdown improvement ≥ 2 pp vs frequency-only — **no** (identical −57.13% in every run: every drawdown-relevant exit is still the frequency detector's); (ii) ρ > 0 with p < 0.05 on either ticker at 20 windows — **no** (both |ρ| < 0.04, p > 0.6). **H0 retained.** The AAPL keyword-on-exhibit return (453× vs 358×) is reported, not claimed: it fails both criteria, comes from 45 sentiment-only exit days, and is still a quarter of buy-and-hold.
+
+**Conclusion:** Giving the text models the substantive filing text — the objection raised in F81 — closes the last open route for the EDGAR sentiment leg. With exhibits, more compute, or both, FinBERT's scores are uncorrelated with forward returns and change no drawdown; the EDGAR edge is filing frequency and nothing else (F09, F21, F81, now F82). Also worth recording: HANDOFF's older claim that "PR content is captured via EDGAR EX-99.1 (01a)" was wrong — the fetcher never downloaded exhibits until this experiment, and the canonical `data/news/edgar` cache is unchanged (exhibits live only under `experiments/`). No paper conclusion changes; the null is stronger.
 
 ## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
 

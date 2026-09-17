@@ -1,0 +1,356 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "speeds": [
+    1.0,
+    0.05
+  ],
+  "filings_dir": "experiments/ml_replay/data_exhibits",
+  "tickers": {
+    "GE": {
+      "bars": 15606,
+      "filings": 336,
+      "runs": {
+        "buy_hold": {
+          "total_return": 153.6842,
+          "annualised_return": 0.0848,
+          "sharpe_ratio": 0.2882,
+          "max_drawdown": -0.8551,
+          "calmar_ratio": 0.0992,
+          "win_rate": null,
+          "num_trades": 1.0,
+          "final_equity": 15468421.83,
+          "wall_s": 0.3
+        },
+        "01a_keyword_table": {
+          "total_return": 215.4106,
+          "annualised_return": 0.0907,
+          "sharpe_ratio": 0.3289,
+          "max_drawdown": -0.5713,
+          "calmar_ratio": 0.1588,
+          "win_rate": 0.5526,
+          "num_trades": 232.0,
+          "final_equity": 21641063.72,
+          "wall_s": 0.7
+        },
+        "01a_keyword_online": {
+          "total_return": 170.686,
+          "annualised_return": 0.0866,
+          "sharpe_ratio": 0.3111,
+          "max_drawdown": -0.5713,
+          "calmar_ratio": 0.1517,
+          "win_rate": 0.514,
+          "num_trades": 216.0,
+          "final_equity": 17168599.1,
+          "wall_s": 1.0,
+          "exits": {
+            "days": 15576,
+            "exit_days": 2941,
+            "exit_days_freq_spike": 2464,
+            "exit_days_sentiment_only": 477,
+            "sentiment_mean": -0.0219
+          }
+        },
+        "freq_only_(module_01b_as_cached)": {
+          "total_return": 209.7008,
+          "annualised_return": 0.0902,
+          "sharpe_ratio": 0.3267,
+          "max_drawdown": -0.5713,
+          "calmar_ratio": 0.158,
+          "win_rate": 0.5526,
+          "num_trades": 231.0,
+          "final_equity": 21070080.6,
+          "wall_s": 0.7,
+          "exits": {
+            "days": 15576,
+            "exit_days": 2579,
+            "exit_days_freq_spike": 2579,
+            "exit_days_sentiment_only": 0,
+            "sentiment_mean": 0.0
+          }
+        },
+        "finbert_speed_1": {
+          "total_return": 214.539,
+          "annualised_return": 0.0906,
+          "sharpe_ratio": 0.3291,
+          "max_drawdown": -0.5713,
+          "calmar_ratio": 0.1587,
+          "win_rate": 0.537,
+          "num_trades": 218.0,
+          "final_equity": 21553897.94,
+          "wall_s": 6.3,
+          "exits": {
+            "days": 15576,
+            "exit_days": 2572,
+            "exit_days_freq_spike": 2397,
+            "exit_days_sentiment_only": 175,
+            "sentiment_mean": 0.0576
+          },
+          "compute": {
+            "filings_scored": 336,
+            "windows_allowed": 1,
+            "mean_windows_scored": 0.57,
+            "mean_windows_in_filing": 8.91,
+            "share_of_filing_read": 0.098,
+            "filings_fully_read": 145,
+            "latency_per_filing_ms": {
+              "mean": 4.73,
+              "max": 118.39
+            },
+            "total_model_time_s": 1.59,
+            "decision_budget_s_daily_bars": 23400.0
+          }
+        },
+        "finbert_speed_0.05": {
+          "total_return": 207.6814,
+          "annualised_return": 0.0901,
+          "sharpe_ratio": 0.3258,
+          "max_drawdown": -0.5713,
+          "calmar_ratio": 0.1577,
+          "win_rate": 0.5413,
+          "num_trades": 221.0,
+          "final_equity": 20868143.42,
+          "wall_s": 20.2,
+          "exits": {
+            "days": 15576,
+            "exit_days": 2746,
+            "exit_days_freq_spike": 2579,
+            "exit_days_sentiment_only": 167,
+            "sentiment_mean": 0.0078
+          },
+          "compute": {
+            "filings_scored": 336,
+            "windows_allowed": 20,
+            "mean_windows_scored": 6.49,
+            "mean_windows_in_filing": 8.91,
+            "share_of_filing_read": 0.53,
+            "filings_fully_read": 299,
+            "latency_per_filing_ms": {
+              "mean": 46.2,
+              "max": 235.19
+            },
+            "total_model_time_s": 15.52,
+            "decision_budget_s_daily_bars": 23400.0
+          }
+        }
+      },
+      "online_path_matches_module_01a": "n/a (alternative text)",
+      "signal_quality_vs_fwd_30bar_return": {
+        "score_keyword": {
+          "n": 336,
+          "rho": -0.0283,
+          "p": 0.6056,
+          "n_negative": 96,
+          "mean_fwd_when_negative": 0.0094,
+          "mean_fwd_when_nonneg": -0.0018
+        },
+        "score_finbert_speed_1": {
+          "n": 336,
+          "rho": 0.0203,
+          "p": 0.7109,
+          "n_negative": 58,
+          "mean_fwd_when_negative": 0.0036,
+          "mean_fwd_when_nonneg": 0.001
+        },
+        "score_legacy_rule_speed_1": {
+          "n": 336,
+          "rho": 0.0512,
+          "p": 0.3499,
+          "n_negative": 14,
+          "mean_fwd_when_negative": -0.0328,
+          "mean_fwd_when_nonneg": 0.0029
+        },
+        "score_finbert_speed_0.05": {
+          "n": 336,
+          "rho": -0.0095,
+          "p": 0.8628,
+          "n_negative": 92,
+          "mean_fwd_when_negative": 0.0071,
+          "mean_fwd_when_nonneg": -0.0007
+        },
+        "score_legacy_rule_speed_0.05": {
+          "n": 336,
+          "rho": 0.0512,
+          "p": 0.3499,
+          "n_negative": 14,
+          "mean_fwd_when_negative": -0.0328,
+          "mean_fwd_when_nonneg": 0.0029
+        }
+      },
+      "exhibit_coverage": 0.574
+    },
+    "AAPL": {
+      "bars": 10853,
+      "filings": 208,
+      "runs": {
+        "buy_hold": {
+          "total_return": 1840.63,
+          "annualised_return": 0.1907,
+          "sharpe_ratio": 0.5308,
+          "max_drawdown": -0.8142,
+          "calmar_ratio": 0.2343,
+          "win_rate": null,
+          "num_trades": 1.0,
+          "final_equity": 184163001.02,
+          "wall_s": 0.2
+        },
+        "01a_keyword_table": {
+          "total_return": 357.8564,
+          "annualised_return": 0.1464,
+          "sharpe_ratio": 0.4463,
+          "max_drawdown": -0.8008,
+          "calmar_ratio": 0.1828,
+          "win_rate": 0.6562,
+          "num_trades": 197.0,
+          "final_equity": 35885640.57,
+          "wall_s": 0.5
+        },
+        "01a_keyword_online": {
+          "total_return": 453.4144,
+          "annualised_return": 0.1527,
+          "sharpe_ratio": 0.46,
+          "max_drawdown": -0.8008,
+          "calmar_ratio": 0.1906,
+          "win_rate": 0.6979,
+          "num_trades": 198.0,
+          "final_equity": 45441442.41,
+          "wall_s": 0.5,
+          "exits": {
+            "days": 10823,
+            "exit_days": 1852,
+            "exit_days_freq_spike": 1807,
+            "exit_days_sentiment_only": 45,
+            "sentiment_mean": 0.0407
+          }
+        },
+        "freq_only_(module_01b_as_cached)": {
+          "total_return": 341.1808,
+          "annualised_return": 0.1451,
+          "sharpe_ratio": 0.4435,
+          "max_drawdown": -0.8008,
+          "calmar_ratio": 0.1812,
+          "win_rate": 0.6702,
+          "num_trades": 194.0,
+          "final_equity": 34218078.17,
+          "wall_s": 0.5,
+          "exits": {
+            "days": 10823,
+            "exit_days": 1855,
+            "exit_days_freq_spike": 1855,
+            "exit_days_sentiment_only": 0,
+            "sentiment_mean": 0.0
+          }
+        },
+        "finbert_speed_1": {
+          "total_return": 227.6518,
+          "annualised_return": 0.1344,
+          "sharpe_ratio": 0.42,
+          "max_drawdown": -0.8008,
+          "calmar_ratio": 0.1679,
+          "win_rate": 0.663,
+          "num_trades": 191.0,
+          "final_equity": 22865180.6,
+          "wall_s": 3.0,
+          "exits": {
+            "days": 10823,
+            "exit_days": 1793,
+            "exit_days_freq_spike": 1706,
+            "exit_days_sentiment_only": 87,
+            "sentiment_mean": 0.0963
+          },
+          "compute": {
+            "filings_scored": 208,
+            "windows_allowed": 1,
+            "mean_windows_scored": 0.54,
+            "mean_windows_in_filing": 3.84,
+            "share_of_filing_read": 0.128,
+            "filings_fully_read": 103,
+            "latency_per_filing_ms": {
+              "mean": 4.51,
+              "max": 111.62
+            },
+            "total_model_time_s": 0.94,
+            "decision_budget_s_daily_bars": 23400.0
+          }
+        },
+        "finbert_speed_0.05": {
+          "total_return": 275.3438,
+          "annualised_return": 0.1394,
+          "sharpe_ratio": 0.4312,
+          "max_drawdown": -0.8008,
+          "calmar_ratio": 0.1741,
+          "win_rate": 0.6667,
+          "num_trades": 196.0,
+          "final_equity": 27634376.41,
+          "wall_s": 7.1,
+          "exits": {
+            "days": 10823,
+            "exit_days": 1921,
+            "exit_days_freq_spike": 1855,
+            "exit_days_sentiment_only": 66,
+            "sentiment_mean": 0.0037
+          },
+          "compute": {
+            "filings_scored": 208,
+            "windows_allowed": 20,
+            "mean_windows_scored": 3.42,
+            "mean_windows_in_filing": 3.84,
+            "share_of_filing_read": 0.53,
+            "filings_fully_read": 205,
+            "latency_per_filing_ms": {
+              "mean": 23.71,
+              "max": 144.13
+            },
+            "total_model_time_s": 4.93,
+            "decision_budget_s_daily_bars": 23400.0
+          }
+        }
+      },
+      "online_path_matches_module_01a": "n/a (alternative text)",
+      "signal_quality_vs_fwd_30bar_return": {
+        "score_keyword": {
+          "n": 208,
+          "rho": 0.004,
+          "p": 0.9546,
+          "n_negative": 17,
+          "mean_fwd_when_negative": 0.0867,
+          "mean_fwd_when_nonneg": 0.0333
+        },
+        "score_finbert_speed_1": {
+          "n": 208,
+          "rho": -0.0032,
+          "p": 0.9638,
+          "n_negative": 18,
+          "mean_fwd_when_negative": 0.041,
+          "mean_fwd_when_nonneg": 0.0373
+        },
+        "score_legacy_rule_speed_1": {
+          "n": 208,
+          "rho": -0.0234,
+          "p": 0.7372,
+          "n_negative": 9,
+          "mean_fwd_when_negative": 0.0377,
+          "mean_fwd_when_nonneg": 0.0377
+        },
+        "score_finbert_speed_0.05": {
+          "n": 208,
+          "rho": 0.0328,
+          "p": 0.6381,
+          "n_negative": 35,
+          "mean_fwd_when_negative": 0.0413,
+          "mean_fwd_when_nonneg": 0.0369
+        },
+        "score_legacy_rule_speed_0.05": {
+          "n": 208,
+          "rho": -0.0234,
+          "p": 0.7372,
+          "n_negative": 9,
+          "mean_fwd_when_negative": 0.0377,
+          "mean_fwd_when_nonneg": 0.0377
+        }
+      },
+      "exhibit_coverage": 0.538
+    }
+  },
+  "window_latency_ms": 7.22
+}

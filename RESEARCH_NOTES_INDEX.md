@@ -1,4 +1,4 @@
-# Research Notes Index — Findings F01–F72 + F80–F81
+# Research Notes Index — Findings F01–F72 + F80–F82
 
 Table of contents for `RESEARCH_NOTES.md`. The recurring thesis across all of it:
 **marketed sources of edge do not beat simple baselines; transaction costs dominate
@@ -58,6 +58,7 @@ high-frequency signals; naive 1/N diversification is hard to beat.**
 
 ## Code audit + ML replay (Session 17 / T25, 2026-09-17)
 - **F81** — module_01b's FinBERT scores were all exactly 0.0 (only the 8-K cover page was scored); Finding 08 measured the frequency detector alone. Event-driven replay with 20× more compute (whole filing) still adds nothing: identical drawdown, no predictive sign. The model/text is the limit, not hardware. Strengthens the null. `AUDIT_2026-09-16.md`, `experiments/ml_replay/REPORT.md`.
+- **F82** — pre-registered (P-E1) follow-up: FinBERT on the EX-99 **exhibit** text (real press releases, 54–57% coverage) — drawdown identical (−57.1% GE / −80.1% AAPL), ρ vs forward return ≈ 0 (p > 0.6) at both speeds; H0 retained. The EDGAR edge is filing frequency, full stop. `experiments/ml_replay/results/replay_results_exhibits.json`.
 
 ## Infrastructure notes
 - **F05** Windows console encoding (Unicode→ASCII) · **F06** multi-stock universe requirements · **F14** press releases: no free separable source · **F15** 4-source news confirms "more sources don't help"
