@@ -47,8 +47,17 @@ def _load_cache(source: str, ticker: str) -> pd.DataFrame:
     return pd.DataFrame(columns=_SCHEMA)
 
 
-def _save_cache(df: pd.DataFrame, source: str, ticker: str) -> None:
-    df.to_parquet(_cache_path(source, ticker), index=False)
+def _save_cache(df: pd.DataFrame, source: str, ticker: str, complete: bool = True) -> None:
+    """Write the cache. complete=False writes a crash-safety `.partial.parquet` sidecar that
+    _load_cache never reads, so an interrupted fetch is re-run instead of served as complete."""
+    path = _cache_path(source, ticker)
+    partial = path.replace(".parquet", ".partial.parquet")
+    if not complete:
+        df.to_parquet(partial, index=False)
+        return
+    df.to_parquet(path, index=False)
+    if os.path.exists(partial):
+        os.remove(partial)
 
 
 def _strip_html(text: str) -> str:
@@ -204,7 +213,7 @@ def fetch_edgar(ticker: str, force_refresh: bool = False) -> pd.DataFrame:
                 .sort_values("published_at")
                 .reset_index(drop=True)
             )
-            _save_cache(partial, "edgar", ticker)
+            _save_cache(partial, "edgar", ticker, complete=False)
 
     df = (
         pd.DataFrame(rows)
@@ -317,7 +326,7 @@ def fetch_gdelt(
 
         if ticker and (i + 1) % 5 == 0 and rows:
             partial = pd.DataFrame(rows).dropna(subset=["published_at"]).sort_values("published_at").reset_index(drop=True)
-            _save_cache(partial, "gdelt", cache_key)
+            _save_cache(partial, "gdelt", cache_key, complete=False)
 
     sys.stdout.write("\n")
 
@@ -458,23 +467,26 @@ def fetch_nyt(
 
         for page in range(10):  # 10 pages x 10 = up to 100 per year
             try:
+                params = {
+                    "q":          query,
+                    "begin_date": yr_start.strftime("%Y%m%d"),
+                    "end_date":   yr_end.strftime("%Y%m%d"),
+                    "sort":       "oldest",
+                    "fl":         "pub_date,headline,abstract,web_url,lead_paragraph",
+                    "page":       page,
+                    "api-key":    api_key,
+                }
                 r = requests.get(
                     "https://api.nytimes.com/svc/search/v2/articlesearch.json",
-                    params={
-                        "q":          query,
-                        "begin_date": yr_start.strftime("%Y%m%d"),
-                        "end_date":   yr_end.strftime("%Y%m%d"),
-                        "sort":       "oldest",
-                        "fl":         "pub_date,headline,abstract,web_url,lead_paragraph",
-                        "page":       page,
-                        "api-key":    api_key,
-                    },
-                    timeout=30,
+                    params=params, timeout=30,
                 )
-                if r.status_code == 429:
-                    print(f"\n[news/nyt] rate-limited, sleeping 60s...")
+                while r.status_code == 429:   # retry the SAME page (a `continue` here would skip it)
+                    print(f"\n[news/nyt] rate-limited, sleeping 60s and retrying page {page}...")
                     time.sleep(60)
-                    continue
+                    r = requests.get(
+                        "https://api.nytimes.com/svc/search/v2/articlesearch.json",
+                        params=params, timeout=30,
+                    )
                 if not r.ok:
                     print(f"\n[news/nyt] {year} page {page} HTTP {r.status_code}, skipping year")
                     break
@@ -505,7 +517,7 @@ def fetch_nyt(
                 .sort_values("published_at")
                 .reset_index(drop=True)
             )
-            _save_cache(partial, "nyt", cache_key)
+            _save_cache(partial, "nyt", cache_key, complete=False)
 
     if not all_rows:
         return pd.DataFrame(columns=_SCHEMA)

@@ -249,3 +249,6 @@ paper/latex/*.bbl
 paper/latex/*.aux
 paper/latex/*.pdf
 paper/latex/*.log
+
+# T25: crash-safety sidecars written by news_loader._save_cache(complete=False); never a valid cache
+data/news/**/*.partial.parquet
