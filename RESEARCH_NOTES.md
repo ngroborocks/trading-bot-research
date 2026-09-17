@@ -182,6 +182,8 @@ Extends the Session-7 module table above with the intraday, news-expansion, port
 | Max drawdown | -80% | -80% | 0 | -57% | -57% | 0 |
 | Calmar | 0.18 | 0.18 | 0 | 0.16 | 0.16 | 0 |
 
+**Addendum (2026-09-17, Finding 81 / T25):** the table above mislabels units — the "Total return" cells are the engine's raw `total_return` *ratios* (final/initial), not percentages. Corrected: AAPL 01a 357.86× (35,686%), AAPL 01b 341.18× (34,018%), GE 01a 215.41× (21,441%), GE 01b 209.70× (20,870%). The Diff column (−4.7% / −2.7%) is unaffected (relative). Finding 03 reports GE as 21,541%, i.e. the same 215.41× under the "×100" convention; the two conventions differ by 100 pp. More importantly, module_01b's FinBERT leg was **inert** in this run — every cached score is exactly 0.0 — so the "01b" columns measure the frequency-spike detector alone. See Finding 81. The conclusion ("FinBERT does not beat keywords") stands, but for a different reason than stated.
+
 **Key insight:** FinBERT (pre-trained on news/reviews) fails to beat hand-crafted keywords on EDGAR filings.
 
 **Why FinBERT underperforms:**
@@ -663,6 +665,37 @@ Benchmarked 4 local open-weight models (Ollama on the cuda:1 4070 Ti, $0) + Clau
 **State note:** runs were completed + persisted in a prior chunk (`results/llm_sentiment_benchmark.json` has all 4 local + Claude + gemini projection + `_agreement_with_claude`). Not re-run this session: qwen3's 60-min run exceeds a safe foreground chunk, and re-running the no-arg finalize with the transient `results/llm_bench_preds.json` absent would recompute agreement from empty and wipe it — so the complete persisted results were preserved (a documented choice, no fabrication). `results/llm_sentiment_benchmark.json`, `modules/llm/tiered.py`.
 
 **Addendum (2026-07-12, BACKLOG T04):** `DEFAULT_LOCAL_MODEL` **flipped qwen3:8b → hermes3:8b** — the pre-stated rule picked qwen3 on Claude-agreement, but its ~18 s/doc reasoning overhead makes it wrong for *bulk*; hermes3:8b is the throughput pick (fallback gemma2:9b), and since every scorer is ~chance on the label this costs no predictive edge. 5-doc smoke on the cuda:1 pinned server (:11435): all valid JSON, sensible signs (guidance-cut −0.8, record-backlog +0.7, Wells-notice −0.7, upgrade +0.8, Chapter-11 −1.0), **mean 0.81 s/doc warm** (≈22× faster than qwen3). This does not change F80's scientific conclusion (text sentiment ≈ chance); it only makes the free bulk tier fast enough to use.
+
+## Session 17 (T25, 2026-09-17) — Code audit + event-driven ML replay (Finding 81)
+
+### Finding 81 — module_01b's FinBERT leg was inert (all cached scores = 0.0); 20× more compute does not create a signal
+
+**What happened:** A full audit of the engine, loaders, and 01a/01b/01c code (`AUDIT_2026-09-16.md`) found that `module_01b_edgar_finbert.py` feeds FinBERT only `text[:2048]` of each 8-K — always the SEC cover page ("UNITED STATES SECURITIES AND EXCHANGE COMMISSION … FORM 8-K"). FinBERT labels that "neutral" for 99.7% (GE) / 100% (AAPL) of filings, and the module maps neutral → 0. Result: **232/232 AAPL and 361/361 GE cached `finbert_score` values are exactly 0.0.** A run with sentiment forced to zero reproduces the Finding 08 "01b" numbers to four decimals (GE 209.7008×, AAPL 341.1808×). Finding 08 therefore compared keywords against the frequency-spike detector *alone*, not against FinBERT. The same 512-token truncation is used by `module_01c_edgar_ml.py`, so the F09/F12 fine-tuned models were also trained on cover pages (consistent with their single-class collapse).
+
+**Replay test (compute vs model):** `experiments/ml_replay/replay_backtest.py` is an event-driven re-implementation (a filing is scored the first time the strategy sees a bar after its date; every decision's latency logged). Pushing module_01a's keyword scorer through it reproduces module_01a to 1e-9 on both tickers (`online_path_matches_module_01a: true`). FinBERT was then run at "speed 1.0" (1 window = what 01b does) and "speed 0.05" (20 windows = the whole document for 99.6–100% of 8-Ks). In-sample only, frozen engine, cuda:1. Full write-up: `experiments/ml_replay/REPORT.md`; raw: `experiments/ml_replay/results/`.
+
+| run | GE return (×) | GE Sharpe | GE max DD | AAPL return (×) | AAPL Sharpe | AAPL max DD |
+|---|---|---|---|---|---|---|
+| buy & hold | 153.7 | 0.288 | −85.5% | 1,840.6 | 0.531 | −81.4% |
+| 01a keyword (reference) | 215.4 | 0.329 | −57.1% | 357.9 | 0.446 | −80.1% |
+| frequency spike only (= 01b as cached) | 209.7 | 0.327 | −57.1% | 341.2 | 0.444 | −80.1% |
+| FinBERT, 1 window | 200.8 | 0.323 | −57.1% | 341.2 | 0.444 | −80.1% |
+| FinBERT, 20 windows (whole filing) | 211.7 | 0.328 | −57.1% | 341.2 | 0.444 | −80.1% |
+
+- Drawdown is identical in every variant: it is the frequency detector's. AAPL is byte-identical at both speeds because FinBERT's per-filing scores (std ≈ 0.03) essentially never cross the −0.1 exit threshold.
+- Spearman ρ of per-filing score vs forward 30-bar return: FinBERT 1-window GE −0.11 (p=0.04), AAPL +0.01; 20-window GE −0.10, AAPL −0.13. Where detectable, the sign is wrong for the strategy. The keyword score is likewise anti-predictive on AAPL (ρ = −0.21, p = 0.003).
+- Compute: 7–20 ms per filing on the 4070 Ti, ≈0.3 s on CPU, against a one-trading-day decision budget. **Hardware is 4–5 orders of magnitude from being the constraint.**
+- Structural causes, neither fixable with compute: `ProsusAI/finbert` was trained on news, not filings; and the EDGAR fetcher downloads only `primaryDocument`, never the EX-99 exhibits where earnings/guidance text lives (audit M8). Any future text test must fetch exhibits first (pre-register before running).
+- The replay code was adversarially reviewed by a separate agent (4 defects found and fixed; numbers above are post-fix).
+
+**Conclusion:** This *strengthens* the existing null (D3/D8, F09, F21): the EDGAR edge is filing frequency, and no text model — keyword, FinBERT at any compute budget, fine-tuned transformer, or Claude — adds to it. No paper conclusion changes; Finding 08's unit labels and its attribution are corrected via the addendum above.
+
+**Related audit items recorded here, not fixed (would invalidate stored results):**
+- **Fixed-share sizing (audit H3):** module_01a/01b size positions as `95k / first_close` shares, frozen from bar 0 (GE: 153,939 shares at $0.62). After an exit, re-entry is capped at that share count, so capital is only partly redeployed over a 30–60-year path. Buy-and-hold uses the identical sizing, so *relative* comparisons and every drawdown figure hold; absolute returns partly measure idle cash. Left as is by decision (changing it would invalidate every stored result and the smoke test); noted as a limitation.
+- **Finding 08 units** (audit H10): corrected by addendum, see above.
+- **MA crossover windows** (audit §8): 50/90 and 40/60 tested in-sample on SPY/GE/AAPL vs 50/200 with a proper rolling-mean shift(1) implementation; neither beats 50/200 on Sharpe or Calmar on any ticker, 40/60 worst everywhere (SPY Sharpe 0.13 vs 0.39). No tuning, no further work.
+
+**Code fixes landed under T25 (each with a reproducing test, smoke test PASS before/after):** 01b cache path repo-relative + explicit device (cuda:1) + stale `notebooks/data` cache removed; engine win-rate now pairs round trips, hold-out guard handles tz-aware index, plot markers use bar index; news_loader marks partial caches incomplete and retries NYT 429 on the same page; `run_ge_backtest.py` uses first trading day ≥ 2018-01-01; `create_training_data.py` uses the `full_text` column and writes Parquet. See git log `T25:` commits.
 
 ## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
 

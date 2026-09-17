@@ -1,4 +1,4 @@
-# Research Notes Index — Findings F01–F72 + F80
+# Research Notes Index — Findings F01–F72 + F80–F81
 
 Table of contents for `RESEARCH_NOTES.md`. The recurring thesis across all of it:
 **marketed sources of edge do not beat simple baselines; transaction costs dominate
@@ -10,7 +10,7 @@ high-frequency signals; naive 1/N diversification is hard to beat.**
 - **F03** — EDGAR signal validates on GE, cuts max drawdown ~28% (the one real edge)
 - **F04** — news data coverage complete
 - **F07** — module_01b FinBERT architecture
-- **F08** — FinBERT underperforms keywords on EDGAR
+- **F08** — FinBERT underperforms keywords on EDGAR (addendum: table units are ratios ×, not %; 01b's FinBERT leg was inert — see F81)
 - **F09** (+update) — trained transformers don't beat keywords; **freq-spike detector is the real signal**; 01c-iii Claude reasoning
 - **F10** — module_02: time-series momentum (02a) beats buy&hold on SPY; mean-reversion/ADX disappoint
 - **F11/F11b** — multi-source news ≈ buy&hold (AAPL, GE); more sources don't help
@@ -55,6 +55,9 @@ high-frequency signals; naive 1/N diversification is hard to beat.**
 
 ## Tiered LLM sentiment (Session 16)
 - **F80** — local open-weight sentiment benchmark; bulk default = **hermes3:8b** (flipped from qwen3:8b 2026-07-12, T04 — qwen3 won the valid-JSON/Claude-agreement rule but is ~18 s/doc; hermes3 is ~0.8 s/doc; all scorers ~chance on the weak label → a throughput pick, NOT a predictive edge). Local $0 vs Claude $43.56 / 10k docs. `modules/llm/tiered.py`; supplement `paper/supplements/session_16_findings.md`.
+
+## Code audit + ML replay (Session 17 / T25, 2026-09-17)
+- **F81** — module_01b's FinBERT scores were all exactly 0.0 (only the 8-K cover page was scored); Finding 08 measured the frequency detector alone. Event-driven replay with 20× more compute (whole filing) still adds nothing: identical drawdown, no predictive sign. The model/text is the limit, not hardware. Strengthens the null. `AUDIT_2026-09-16.md`, `experiments/ml_replay/REPORT.md`.
 
 ## Infrastructure notes
 - **F05** Windows console encoding (Unicode→ASCII) · **F06** multi-stock universe requirements · **F14** press releases: no free separable source · **F15** 4-source news confirms "more sources don't help"
