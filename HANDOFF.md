@@ -54,6 +54,11 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
 
 ### Open items (2026-07-12)
 
+- **Human, SECURITY — re-flagged 2026-09-17 (T25, audit C3): the leaked NGC key is STILL unrotated.**
+  It remains in this repo's git history and, additionally, in plaintext in the stale Desktop
+  snapshot `C:\Users\NEILG\Desktop\Trading\trading-bot-research\HANDOFF.md` and in both backup
+  copies under `C:\Users\NEILG\Desktop\Trading\backup_2026-09-16\`. Revoke it at ngc.nvidia.com
+  (no code uses it), then delete or scrub those copies. Coder cannot do this.
 - **Human, non-coding:** Overleaf compile (T16); read the paper starting at
   `paper/READ_ME_FIRST.md`; send the researcher-credit application (T19); confirm Alpaca
   key rotation; rotate the leaked NGC key; confirm the boss/coder routing section in
