@@ -75,8 +75,8 @@ for k in ["total_return", "annualised_return", "sharpe_ratio", "max_drawdown", "
 bh_eq    = pd.Series(engine_bh.equity_series().values,    index=data.index)
 edgar_eq = pd.Series(engine_edgar.equity_series().values, index=data.index)
 
-# Find the 2018-2019 collapse period
-collapse_start = pd.Timestamp('2018-01-01')
+# Find the 2018-2019 collapse period (2018-01-01 is a holiday: use the first trading day on/after it)
+collapse_start = bh_eq.index[bh_eq.index.searchsorted(pd.Timestamp('2018-01-01'))]
 collapse_end   = pd.Timestamp('2019-12-31')
 if collapse_start in bh_eq.index and collapse_end in bh_eq.index:
     bh_collapse   = (bh_eq.loc[collapse_end] - bh_eq.loc[collapse_start]) / bh_eq.loc[collapse_start]
