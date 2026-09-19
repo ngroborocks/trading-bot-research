@@ -728,6 +728,29 @@ Spearman ρ (per-filing score vs forward 30-bar return), 20-window speed: GE −
 
 **Conclusion:** Giving the text models the substantive filing text — the objection raised in F81 — closes the last open route for the EDGAR sentiment leg. With exhibits, more compute, or both, FinBERT's scores are uncorrelated with forward returns and change no drawdown; the EDGAR edge is filing frequency and nothing else (F09, F21, F81, now F82). Also worth recording: HANDOFF's older claim that "PR content is captured via EDGAR EX-99.1 (01a)" was wrong — the fetcher never downloaded exhibits until this experiment, and the canonical `data/news/edgar` cache is unchanged (exhibits live only under `experiments/`). No paper conclusion changes; the null is stronger.
 
+### Finding 83 — 01c retrained on the filing BODY (cover page removed): models improve, signal does not (T26, 2026-09-19)
+
+**What happened:** The C1 fix (`modules/edgar_text.filing_body`: text from the first "Item N.NN" heading onward, HTML-unescaped; 98% of GE / 92% of AAPL in-sample filings have such a heading, the rest are 1990s directory-listing fetches) was applied to module_01b, `train_module_01c.py` and module_01c. Labels were regenerated with "now" = the first close strictly *after* the filing date (audit C5 timing leak; 208 AAPL filings, 43/65/100 bear/neutral/bull, 136 train < 2016 / 72 eval). Both 01c models were retrained on the 4070 Ti (same hyper-parameters, seed 42) into `models/*_01c_v2/`, and `run_module_01c.py --no-claude` re-ran the backtests (`results/module_01c_v2.json`; the F09 file and v1 caches are kept untouched). The Claude scorer (01c-iii) was NOT re-run — it is paid, and spending is a boss decision.
+
+| | eval accuracy | eval macro-F1 | bearish predictions (of 15 true) |
+|---|---|---|---|
+| 01c-i FinBERT v1 (cover page, F09) | 0.472 | 0.235 | 0 |
+| 01c-i FinBERT **v2 (body)** | 0.444 | **0.323** | 0 |
+| 01c-ii DistilBERT v1 (cover page, F09) | 0.458 | 0.210 | 0 |
+| 01c-ii DistilBERT **v2 (body)** | 0.431 | **0.300** | 0 |
+| majority-class baseline | 0.486 | 0.218 | – |
+
+| variant (body text, v2) | GE return (×) | GE Sharpe | GE max DD | GE trades | AAPL return (×) | AAPL Sharpe | AAPL max DD |
+|---|---|---|---|---|---|---|---|
+| buy & hold | 153.7 | 0.29 | −85.5% | 1 | 1,738.0 | 0.53 | −81.8% |
+| 01a keyword | 215.4 | 0.33 | −57.1% | 232 | 357.9 | 0.45 | −80.1% |
+| 01c-i FinBERT v2 | 208.9 | 0.33 | −57.1% | 231 | 333.4 | 0.44 | −80.1% |
+| 01c-ii DistilBERT v2 | 208.9 | 0.33 | −57.1% | 231 | 340.4 | 0.44 | −80.1% |
+
+Per-filing scores (P(bull) − P(bear)) are positive on average (GE mean +0.41 / +0.34; AAPL +0.33 / +0.30) and fall below the −0.1 exit threshold for 1% of GE and 7–8% of AAPL filings, so the trailing-30-day mean essentially never triggers an exit: GE's 231 trades are exactly the frequency-only trade count, and both drawdowns equal the frequency detector's.
+
+**Conclusion:** Removing the cover page fixes the *training* defect (macro-F1 rises from ~0.22 to ~0.31, above the majority baseline) but not the *economic* one: with 136 training filings the models learn "bullish/neutral" and nothing else, and the strategy is the frequency-spike detector again. F09 / F81 / F82 stand; this is the fourth independent confirmation. What would change it is data (thousands of labeled filings across tickers, F12b direction), not text selection or compute. **Labels file note:** `data/training/module_01c_labels.parquet` now has the strictly-after timing and a `price_date` column; the F09/F12 models were trained on the earlier timing (the label change is a one-day shift in "now"; not re-examined for F12's TF-IDF model, which is documented as-is).
+
 ## Session 14 — Best-of-category audit + champion stack + live deployment (Findings 71+)
 
 ### Finding 71 — Best-of-category audit: NO category has a robust champion; champions = buy-and-hold (W1)
