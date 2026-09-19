@@ -9,8 +9,9 @@ Sources:
 
 WSJ has no public API and scraping violates their ToS — not supported.
 
-All fetch_* functions cache to data/news/{source}/{TICKER}.csv.
+All fetch_* functions cache to data/news/{source}/{TICKER}.parquet (Parquet only, D5).
 Call fetch_* once to populate cache, then get_news_before() during backtesting.
+Note: GDELT's published_at is GDELT's *seen* date (first crawl), not the article's own date.
 """
 
 import os
@@ -40,11 +41,21 @@ def _cache_path(source: str, ticker: str) -> str:
     return os.path.join(d, f"{ticker.upper()}.parquet")
 
 
+_mem: dict = {}   # path -> (mtime_ns, size, DataFrame): so a bar loop does not re-read parquet per call (audit M6)
+
+
 def _load_cache(source: str, ticker: str) -> pd.DataFrame:
+    """Cached news for (source, ticker); empty schema frame if absent. Returns a private copy."""
     path = _cache_path(source, ticker)
-    if os.path.exists(path):
-        return pd.read_parquet(path)
-    return pd.DataFrame(columns=_SCHEMA)
+    if not os.path.exists(path):
+        return pd.DataFrame(columns=_SCHEMA)
+    st = os.stat(path)
+    key = (st.st_mtime_ns, st.st_size)
+    hit = _mem.get(path)
+    if hit is None or hit[0] != key:
+        hit = (key, pd.read_parquet(path))
+        _mem[path] = hit
+    return hit[1].copy()
 
 
 def _save_cache(df: pd.DataFrame, source: str, ticker: str, complete: bool = True) -> None:

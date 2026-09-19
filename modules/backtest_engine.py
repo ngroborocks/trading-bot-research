@@ -93,7 +93,12 @@ class BacktestEngine:
 
         return self
 
-    def calculate_metrics(self, risk_free_rate: float = 0.04) -> Dict:
+    def calculate_metrics(self, risk_free_rate: float = 0.04, periods_per_year: int = 252) -> Dict:
+        """Metrics over the equity curve (one point per bar, marked at the bar's close BEFORE
+        that bar's trade — so the final bar's fill cost is not in final_equity; audit M2,
+        kept as the frozen convention). periods_per_year: 252 for daily bars (default, frozen
+        for every stored result); pass e.g. 252*390 for 1-minute bars (audit M3). The flat
+        risk_free_rate is a documented simplification."""
         equity = pd.Series(self.equity_curve)
         if len(equity) < 2:
             return {}
@@ -101,10 +106,10 @@ class BacktestEngine:
         daily_ret = equity.pct_change().dropna()
         total_return = (equity.iloc[-1] / equity.iloc[0]) - 1
         n_days = len(equity)
-        ann_return = (1 + total_return) ** (252 / n_days) - 1
+        ann_return = (1 + total_return) ** (periods_per_year / n_days) - 1
 
-        excess = daily_ret - risk_free_rate / 252
-        sharpe = float((excess.mean() / excess.std()) * np.sqrt(252)) if excess.std() > 0 else 0.0
+        excess = daily_ret - risk_free_rate / periods_per_year
+        sharpe = float((excess.mean() / excess.std()) * np.sqrt(periods_per_year)) if excess.std() > 0 else 0.0
 
         running_max = equity.cummax()
         drawdowns = (equity - running_max) / running_max
