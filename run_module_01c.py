@@ -15,6 +15,7 @@ Variants:
 """
 
 import json
+import sys
 from pathlib import Path
 
 from modules.backtest_engine import BacktestEngine
@@ -26,6 +27,8 @@ TICKERS = ["AAPL", "GE"]
 CAPITAL = 100_000
 WARMUP = 30
 VARIANTS = ["buyhold", "01a", "01c-i", "01c-ii", "01c-iii"]
+if "--no-claude" in sys.argv:          # T26: skip the paid Claude scorer unless the boss says GO
+    VARIANTS = [v for v in VARIANTS if v != "01c-iii"]
 
 
 def make_strategy(name: str, ticker: str, data):
