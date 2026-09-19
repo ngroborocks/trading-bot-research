@@ -735,7 +735,7 @@ Spearman ρ (per-filing score vs forward 30-bar return), 20-window speed: GE −
 | | eval accuracy | eval macro-F1 | bearish predictions (of 15 true) |
 |---|---|---|---|
 | 01c-i FinBERT v1 (cover page, F09) | 0.472 | 0.235 | 0 |
-| 01c-i FinBERT **v2 (body)** | 0.444 | **0.323** | 0 |
+| 01c-i FinBERT **v2 (body, head-aligned)** | 0.458 | **0.337** | 0 |
 | 01c-ii DistilBERT v1 (cover page, F09) | 0.458 | 0.210 | 0 |
 | 01c-ii DistilBERT **v2 (body)** | 0.431 | **0.300** | 0 |
 | majority-class baseline | 0.486 | 0.218 | – |
@@ -744,10 +744,10 @@ Spearman ρ (per-filing score vs forward 30-bar return), 20-window speed: GE −
 |---|---|---|---|---|---|---|---|
 | buy & hold | 153.7 | 0.29 | −85.5% | 1 | 1,738.0 | 0.53 | −81.8% |
 | 01a keyword | 215.4 | 0.33 | −57.1% | 232 | 357.9 | 0.45 | −80.1% |
-| 01c-i FinBERT v2 | 208.9 | 0.33 | −57.1% | 231 | 333.4 | 0.44 | −80.1% |
+| 01c-i FinBERT v2 | 208.9 | 0.33 | −57.1% | 231 | 332.3 | 0.44 | −80.1% |
 | 01c-ii DistilBERT v2 | 208.9 | 0.33 | −57.1% | 231 | 340.4 | 0.44 | −80.1% |
 
-Per-filing scores (P(bull) − P(bear)) are positive on average (GE mean +0.41 / +0.34; AAPL +0.33 / +0.30) and fall below the −0.1 exit threshold for 1% of GE and 7–8% of AAPL filings, so the trailing-30-day mean essentially never triggers an exit: GE's 231 trades are exactly the frequency-only trade count, and both drawdowns equal the frequency detector's.
+**Head alignment (audit C4, fixed in the same step):** `train_module_01c.py` used to map bearish/neutral/bullish to indices 0/1/2 regardless of the base model, so on `ProsusAI/finbert` (head order positive/negative/neutral) "bearish" started on the *positive* neuron. It now takes the class order from the base head (`label_index_order`, test `tests/test_train_labelmap_t26.py`); the FinBERT row above is the retrain with the aligned head (first v2 attempt, unaligned: accuracy 0.444, macro-F1 0.323 — the alignment is worth ~1 F1 point, not a signal). Per-filing scores (P(bull) − P(bear)) are positive on average (GE mean +0.41 / +0.34; AAPL +0.28 / +0.30) and fall below the −0.1 exit threshold for 1% of GE and 7–8% of AAPL filings, so the trailing-30-day mean essentially never triggers an exit: GE's 231 trades are exactly the frequency-only trade count, and both drawdowns equal the frequency detector's.
 
 **Conclusion:** Removing the cover page fixes the *training* defect (macro-F1 rises from ~0.22 to ~0.31, above the majority baseline) but not the *economic* one: with 136 training filings the models learn "bullish/neutral" and nothing else, and the strategy is the frequency-spike detector again. F09 / F81 / F82 stand; this is the fourth independent confirmation. What would change it is data (thousands of labeled filings across tickers, F12b direction), not text selection or compute. **Labels file note:** `data/training/module_01c_labels.parquet` now has the strictly-after timing and a `price_date` column; the F09/F12 models were trained on the earlier timing (the label change is a one-day shift in "now"; not re-examined for F12's TF-IDF model, which is documented as-is).
 

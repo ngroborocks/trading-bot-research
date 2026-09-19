@@ -21,14 +21,14 @@
       "final_equity": 35885640.57
     },
     "01c-i": {
-      "total_return": 333.3758,
-      "annualised_return": 0.1445,
-      "sharpe_ratio": 0.4422,
+      "total_return": 332.2955,
+      "annualised_return": 0.1444,
+      "sharpe_ratio": 0.442,
       "max_drawdown": -0.8014,
-      "calmar_ratio": 0.1803,
+      "calmar_ratio": 0.1802,
       "win_rate": 0.6702,
-      "num_trades": 190,
-      "final_equity": 33437576.95
+      "num_trades": 193,
+      "final_equity": 33329552.61
     },
     "01c-ii": {
       "total_return": 340.405,

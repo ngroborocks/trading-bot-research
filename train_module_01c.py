@@ -7,7 +7,11 @@ Used for both module_01c submodules (same code, different base model):
   (v1 dirs = the F09 cover-page models; v2 = body text, T26)
 
 Labels come from create_training_data.py (data/training/module_01c_labels.parquet):
-    -1 bearish / 0 neutral / +1 bullish   (mapped to 0/1/2 for HuggingFace)
+    -1 bearish / 0 neutral / +1 bullish. Class INDEX order follows the base model's own head
+    when it already is a {negative, neutral, positive} sentiment head (ProsusAI/finbert:
+    0=positive, 1=negative, 2=neutral), so "bearish" starts on the *negative* neuron — audit C4:
+    the fixed 0/1/2 mapping put bearish on FinBERT's positive neuron. Fresh heads (DistilBERT)
+    use bearish/neutral/bullish = 0/1/2. module_01c reads the names from config.id2label.
 
 Methodology:
   - Text = filing BODY (modules/edgar_text.filing_body: from the first Item heading onward).
@@ -54,7 +58,21 @@ LABELS_PATH = Path("data/training/module_01c_labels.parquet")
 SPLIT_DATE = pd.Timestamp("2016-01-01")
 MAX_LEN = 512
 SEED = 42
-LABEL_NAMES = ["bearish", "neutral", "bullish"]   # index 0,1,2  <- label+1
+LABEL_NAMES = ["bearish", "neutral", "bullish"]   # default index order for a fresh head
+_SENTIMENT_ALIASES = {"bearish": "negative", "neutral": "neutral", "bullish": "positive"}
+
+
+def label_index_order(base_id2label: dict) -> list:
+    """Our three label names in the INDEX ORDER the base model's head uses.
+
+    If the base head is already a negative/neutral/positive classifier, keep its neuron order
+    (bearish -> negative neuron, bullish -> positive neuron); otherwise LABEL_NAMES as is.
+    """
+    base = {int(i): str(n).lower() for i, n in (base_id2label or {}).items()}
+    if set(base.values()) == set(_SENTIMENT_ALIASES.values()) and len(base) == 3:
+        inv = {v: k for k, v in _SENTIMENT_ALIASES.items()}          # negative -> bearish ...
+        return [inv[base[i]] for i in sorted(base)]
+    return list(LABEL_NAMES)
 
 
 def main(base_model: str, out_dir: str, run_name: str):
@@ -68,9 +86,14 @@ def main(base_model: str, out_dir: str, run_name: str):
         raise FileNotFoundError(
             f"{LABELS_PATH} not found. Run: python create_training_data.py")
 
+    from transformers import AutoConfig
+    names = label_index_order(AutoConfig.from_pretrained(base_model).id2label)
+    label_to_idx = {-1: names.index("bearish"), 0: names.index("neutral"), 1: names.index("bullish")}
+    print(f"class index order (from base head): {names}  -> label map {label_to_idx}")
+
     df = pd.read_parquet(LABELS_PATH)
     df["published_at"] = pd.to_datetime(df["published_at"])
-    df["labels"] = df["label"].astype(int) + 1     # {-1,0,1} -> {0,1,2}
+    df["labels"] = df["label"].astype(int).map(label_to_idx)
 
     train_df = df[df["published_at"] < SPLIT_DATE].copy()
     eval_df = df[df["published_at"] >= SPLIT_DATE].copy()
@@ -92,8 +115,8 @@ def main(base_model: str, out_dir: str, run_name: str):
 
     model = AutoModelForSequenceClassification.from_pretrained(
         base_model, num_labels=3,
-        id2label={i: n for i, n in enumerate(LABEL_NAMES)},
-        label2id={n: i for i, n in enumerate(LABEL_NAMES)},
+        id2label={i: n for i, n in enumerate(names)},
+        label2id={n: i for i, n in enumerate(names)},
     )
 
     def compute_metrics(eval_pred):
@@ -141,7 +164,7 @@ def main(base_model: str, out_dir: str, run_name: str):
 
     preds = np.argmax(trainer.predict(eval_ds).predictions, axis=-1)
     cm = confusion_matrix(eval_df["labels"], preds, labels=[0, 1, 2])
-    print("Confusion matrix (rows=true, cols=pred) [bearish, neutral, bullish]:")
+    print(f"Confusion matrix (rows=true, cols=pred) {names}:")
     print(cm)
 
     final_dir = Path(out_dir) / "final"
@@ -153,7 +176,7 @@ def main(base_model: str, out_dir: str, run_name: str):
         "n_train": len(train_df),
         "n_eval": len(eval_df),
         "split_date": str(SPLIT_DATE.date()),
-        "label_names": LABEL_NAMES,
+        "label_names": names,
         "eval_accuracy": round(float(metrics.get("eval_accuracy", float("nan"))), 4),
         "eval_macro_f1": round(float(metrics.get("eval_macro_f1", float("nan"))), 4),
         "confusion_matrix": cm.tolist(),
