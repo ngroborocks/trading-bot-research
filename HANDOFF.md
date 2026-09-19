@@ -99,7 +99,33 @@ Every claim below was checked against disk / `schtasks` / a read-only Alpaca cal
   was wrong (exhibits were never fetched before F82); fixed below. MA-crossover 50/90 and 40/60
   windows tested in-sample vs 50/200 (audit §8): neither wins on Sharpe/Calmar on any ticker; no
   tuning, recorded in F81 only.
-- **Not pushed:** 10 T25 commits sit on local `main` ahead of `origin/main` — push is a human call.
+- **Not pushed:** the T25 commits sit on local `main` ahead of `origin/main` — push is a human call.
+
+### Update 2026-09-19 (T26) — remaining audit items fixed, 01c retrained, Finding 83 (local commits, NOT pushed)
+
+- **Every remaining audit item is now either fixed (with a reproducing test) or documented as
+  deliberately left:** C1 cover-page truncation → `modules/edgar_text.filing_body` used by 01b, 01c
+  and the trainer; C4 FinBERT head alignment (bearish on the negative neuron) + labels "now" =
+  first close strictly after the filing; H4/M9 notebooks 01 and 03; H5 features_loader look-ahead
+  (point-in-time `.info` ratios removed, quarterly statements lagged 45 days); H6 EDGAR sentiment
+  from the filing body (VADER on the "8-K: accession" headline was always ~0 — and vaderSentiment
+  was never installed, so the group silently returned nothing; it now warns); M2 documented, M3
+  `calculate_metrics(periods_per_year=252)`, M4/M5 docstrings + progress counter, M6 memoised
+  `_load_cache`. **Left by decision, documented:** fixed-share sizing (H3), keyword lists (M7),
+  exhibit fetching in the canonical cache (M8), M2 equity-mark convention — all would invalidate
+  stored results. Tests: `tests/test_*_t26.py` (19 tests across t25+t26, all PASS; smoke PASS).
+- **Training runs (4070 Ti only; the 5090 was NOT used — the session grant was not needed):**
+  01c-i FinBERT and 01c-ii DistilBERT retrained on body text into `models/*_01c_v2/` (gitignored
+  weights; `metadata.json` inside). macro-F1 0.22 → 0.34 / 0.30, above the majority baseline,
+  but still zero bearish predictions; backtests (`results/module_01c_v2.json`) equal the
+  frequency-only run (GE −57.1% DD, 231 trades). **Finding 83.** The Claude scorer (01c-iii) was
+  skipped (`run_module_01c.py --no-claude`) because it is paid — re-running it is a boss decision.
+- **Data files touched:** `data/training/module_01c_labels.parquet` regenerated (+`price_date`);
+  new `data/news/edgar/{GE,AAPL}_01c_{finbert,distilbert}_body.parquet`; the F09 caches and
+  `results/module_01c.json` are untouched. The canonical EDGAR caches are unchanged.
+- **Open (human):** push; rotate the NGC key (unchanged, see above); decide whether 01c-iii
+  (Claude, ~570 paid calls) should be re-run on body text; optionally `pip install vaderSentiment`
+  if the news-headline sentiment features are ever wanted (not needed by any strategy).
 
 ---
 

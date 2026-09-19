@@ -14,9 +14,10 @@ plus an Alpaca **paper-trading** deployment of the best book. Paper/simulation o
 **No strategy robustly beats simple baselines.** The one durable effect is *drawdown reduction*
 from an EDGAR filing-frequency detector (not sentiment). High-frequency intraday signals die to a
 transaction-cost wall. **Naive 1/N diversification is hard to beat** — no capital-manager variant
-or champion stack beats it out-of-sample (White's Reality Check). Findings F01–F82 (F81–F82, 2026-09-17:
-module_01b's FinBERT leg was inert — all scores 0.0 — and neither more compute nor the real EX-99
-exhibit text creates a signal; the EDGAR edge is filing frequency only); the value is
+or champion stack beats it out-of-sample (White's Reality Check). Findings F01–F83 (F81–F83, Sept 2026:
+module_01b's FinBERT leg was inert — all scores 0.0 — and neither more compute, the real EX-99
+exhibit text, nor retraining 01c on the filing body creates a signal; the EDGAR edge is filing
+frequency only); the value is
 the breadth + rigor of the negative result (adversarial review, multiple-comparison correction,
 pre-registration, out-of-sample hold-out).
 
@@ -28,11 +29,11 @@ pre-registration, out-of-sample hold-out).
 | `modules/live/` | live paper trader (`daily_runner.py`), executor, notifier, dashboard |
 | `modules/llm/` | tiered sentiment router (local bulk tier + Claude reasoning tier, F80) |
 | `results/*.json` | per-module / per-experiment backtest outputs |
-| `RESEARCH_NOTES.md` + `RESEARCH_NOTES_INDEX.md` | findings ledger F01–F82 + index |
+| `RESEARCH_NOTES.md` + `RESEARCH_NOTES_INDEX.md` | findings ledger F01–F83 + index |
 | `paper/` | `full_paper.md` (manuscript), `latex/` (arXiv build), `supplements/` (per session), pre-registrations |
 | `run_*.py` / `fetch_*.py` / `build_*.py` | experiment + data drivers |
 | `HANDOFF.md` | verified current state (top) + session-by-session ledger + open blockers |
-| `AUDIT_2026-09-16.md` · `experiments/ml_replay/` · `tests/` | T25 code audit · event-driven FinBERT replay (F81/F82) · regression tests for the T25 fixes |
+| `AUDIT_2026-09-16.md` · `experiments/ml_replay/` · `tests/` | T25 code audit · event-driven FinBERT replay (F81/F82) · regression tests for the T25/T26 fixes (`modules/edgar_text.py` = body-text helper, F83) |
 | `CLAUDE.md` · `DECISIONS.md` · `BACKLOG.md` | coder standing context · design decisions D1–D9 · task packets T01–T24 |
 | `docs/` | `VERIFICATION.md` (doc-vs-repo audit), `SECRETS_AUDIT.md`, `planner_2026-07-11/` (originals) |
 | `GAPS.md` | ranked missing / stale / unverified list (2026-07-12) |

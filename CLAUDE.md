@@ -63,11 +63,13 @@ a live Alpaca **paper** trader, and a complete ~14k-word research paper. The set
 scientific result, produced with pre-registration, a single out-of-sample pass, and
 multiple-comparison correction: **nothing beats buy-and-hold OOS; the EDGAR filing-frequency
 signal is a genuine drawdown reducer (not a return generator); 1/N allocation is hard to
-beat.** Findings F01–F72 + F80–F82 (F73–F79 never assigned). The project's purpose is rigor and
+beat.** Findings F01–F72 + F80–F83 (F73–F79 never assigned). The project's purpose is rigor and
 honest documentation first, capital preservation second, returns never assumed. Do not "fix"
 the null result. F81–F82 (2026-09-17, T25): module_01b's FinBERT leg was inert (all cached scores
-0.0; only the 8-K cover page was scored) and neither 20× more compute nor the real EX-99 exhibit
-text creates a signal — the EDGAR edge is filing frequency only.
+0.0; only the 8-K cover page was scored) and neither 20× more compute, the real EX-99 exhibit
+text, nor retraining 01c on the filing body (F83, T26) creates a signal — the EDGAR edge is
+filing frequency only. Text models must read `modules/edgar_text.filing_body(text)`, never raw
+`full_text[:N]`.
 
 ## Environment & hardware
 
@@ -159,9 +161,13 @@ text creates a signal — the EDGAR edge is filing frequency only.
   re-runs 3 canonical in-sample backtests (02a/SPY, 01a/GE, champion stack v9) and asserts they
   still match stored `results/*.json` (exit 0 = reproduces). ~50s; in-sample only, holdout
   untouched. Run before trusting any engine/strategy change.
-- **T25 regression tests:** `venv\Scripts\python.exe tests\test_<name>_t25.py` (plain scripts, no
-  pytest; each pins one audited bug: engine win-rate/tz/plot, 01b cache+device, news_loader partial
-  cache + NYT 429, run_ge collapse window, create_training_data columns). Run alongside the smoke test.
+- **T25/T26 regression tests:** `venv\Scripts\python.exe tests\test_<name>_t2x.py` (plain scripts, no
+  pytest; each pins one audited bug — engine, 01b cache+device+body text, news_loader, features_loader
+  look-ahead, trainer label map, run_ge, create_training_data). Run all of them alongside the smoke
+  test before trusting an engine/loader/strategy change.
+- **01c training:** `venv\Scripts\python.exe train_module_01c.py [base] [out_dir] [name]` (defaults:
+  ProsusAI/finbert → `models/finbert_01c_v2`; ~2 min on the 4070 Ti), then
+  `run_module_01c.py --no-claude` → `results/module_01c_v2.json`. The Claude scorer is paid: boss GO first.
 - Module backtests: `venv\Scripts\python.exe run_module_XX.py` (e.g. `run_module_01c.py`);
   agent layer: `run_phase_c.py`; LLM benchmark: `run_llm_benchmark.py` (incremental +
   resumable — run in foreground chunks per the 3-minute rule; scoring loop is doc-level
