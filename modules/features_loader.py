@@ -4,9 +4,14 @@ features_loader.py — builds a wide feature DataFrame per ticker for strategy u
 Combines:
   - OHLCV                (data_loader)
   - Technical indicators (calculated: RSI, MACD, ATR, Bollinger, SMA50/200, rolling VWAP)
-  - Fundamentals         (yfinance quarterly financials, forward-filled to daily)
+  - Fundamentals         (yfinance quarterly financials, known only _FILING_LAG_DAYS after
+                          period end, then forward-filled to daily — T26/audit H5; the old
+                          point-in-time `.info` ratios were removed: broadcasting today's P/E
+                          over 30 years of history is look-ahead)
   - Macro context        (VIX, 10yr yield, DXY, SPY — cached per session)
-  - News sentiment       (VADER scores from news_loader cache, aggregated daily)
+  - News sentiment       (EDGAR rows: module_01a keyword score on the filing body; news rows:
+                          VADER on the headline if vaderSentiment is installed — T26/audit H6:
+                          VADER on the EDGAR headline scored the string "8-K: <accession>")
 
 Usage:
     from modules.features_loader import load_features
@@ -26,6 +31,7 @@ import yfinance as yf
 from modules.data_loader import load as load_ohlcv
 
 _HOLDOUT_START = "2024-01-01"
+_FILING_LAG_DAYS = 45   # quarterly statements become public ~30-60 days after period end (10-Q/10-K)
 _MACRO_TICKERS = {"macro_vix": "^VIX", "macro_10yr": "^TNX", "macro_dxy": "DX-Y.NYB"}
 _macro_cache: dict[str, pd.Series] = {}   # session-level cache — re-used across tickers
 
@@ -35,6 +41,7 @@ _macro_cache: dict[str, pd.Series] = {}   # session-level cache — re-used acro
 # ---------------------------------------------------------------------------
 
 def _rsi(close: pd.Series, period: int = 14) -> pd.Series:
+    """RSI with simple-moving-average smoothing (Cutler's RSI), not Wilder's exponential smoothing."""
     delta = close.diff()
     gain  = delta.clip(lower=0).rolling(period).mean()
     loss  = (-delta.clip(upper=0)).rolling(period).mean()
@@ -88,13 +95,9 @@ def _add_technicals(df: pd.DataFrame) -> pd.DataFrame:
 
 def _load_fundamentals(ticker: str) -> pd.DataFrame:
     """
-    Pull quarterly income statement + balance sheet from yfinance.
-    Forward-fill to daily so each trading day has the last-known fundamentals.
-
-    Note on look-ahead: yfinance returns report dates, not filing dates.
-    Companies typically file 30-60 days after quarter-end, so this slightly
-    overstates how quickly data is "known." Conservative strategies should
-    add a 45-day lag to the report date.
+    Pull quarterly income statement + balance sheet from yfinance, indexed by
+    period-end date. _align_fundamentals() shifts each row by _FILING_LAG_DAYS
+    (yfinance gives period ends, not filing dates) before forward-filling to daily.
     """
     t = yf.Ticker(ticker)
 
@@ -118,29 +121,17 @@ def _load_fundamentals(ticker: str) -> pd.DataFrame:
     if not frames:
         return pd.DataFrame()
 
-    combined = pd.concat(frames, axis=1).sort_index()
-
-    # Also grab key ratios from .info (point-in-time snapshot — treat as constant)
-    info = t.info or {}
-    snap_cols = {
-        "fund_pe_trailing":  info.get("trailingPE"),
-        "fund_pe_forward":   info.get("forwardPE"),
-        "fund_price_book":   info.get("priceToBook"),
-        "fund_debt_equity":  info.get("debtToEquity"),
-        "fund_roe":          info.get("returnOnEquity"),
-        "fund_profit_margin":info.get("profitMargins"),
-        "fund_beta":         info.get("beta"),
-    }
-    for col, val in snap_cols.items():
-        combined[col] = val   # constant — will forward-fill
-
-    return combined
+    return pd.concat(frames, axis=1).sort_index()
 
 
-def _align_fundamentals(fund_df: pd.DataFrame, daily_index: pd.DatetimeIndex) -> pd.DataFrame:
-    """Reindex quarterly fundamentals to daily, forward-filling each quarter."""
+def _align_fundamentals(fund_df: pd.DataFrame, daily_index: pd.DatetimeIndex,
+                        lag_days: int = _FILING_LAG_DAYS) -> pd.DataFrame:
+    """Reindex quarterly fundamentals to daily: each period-end row becomes known
+    lag_days later, then forward-fills until the next one."""
     if fund_df.empty:
         return pd.DataFrame(index=daily_index)
+    fund_df = fund_df.copy()
+    fund_df.index = pd.to_datetime(fund_df.index) + pd.Timedelta(days=lag_days)
     combined = fund_df.reindex(daily_index.union(fund_df.index)).sort_index()
     combined = combined.ffill()
     return combined.reindex(daily_index)
@@ -179,29 +170,40 @@ def _load_macro(daily_index: pd.DatetimeIndex) -> pd.DataFrame:
 
 def _load_sentiment(ticker: str, daily_index: pd.DatetimeIndex) -> pd.DataFrame:
     """
-    Aggregate VADER sentiment from cached news headlines into daily scores.
-    Returns NaN for days with no news coverage.
-    Only reads from cache — run news_loader.fetch_edgar() etc. first.
+    Aggregate per-document sentiment from the news caches into daily scores in [-1, 1].
+      edgar rows : module_01a keyword score on the filing body (the EDGAR "headline" is
+                   just "8-K: <accession>", so VADER on it was always ~0 — audit H6)
+      news rows  : VADER compound score on the headline (needs vaderSentiment; if it is
+                   not installed those sources are skipped with a warning, not silently)
+    Returns NaN for days with no coverage. Only reads from cache.
     """
+    from modules.news_loader import _load_cache
+    from modules.edgar_text import filing_body
+    from modules.strategies.long_term.module_01a_edgar_algo import _keyword_score
     try:
         from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-        from modules.news_loader import _load_cache
+        sia = SentimentIntensityAnalyzer()
     except ImportError:
-        return pd.DataFrame(index=daily_index)
+        sia = None
 
-    sia = SentimentIntensityAnalyzer()
     frames = []
-
     for source in ("edgar", "gdelt", "newsapi", "nyt"):
         cached = _load_cache(source, ticker)
-        if cached.empty or "headline" not in cached.columns:
+        if cached.empty:
             continue
-        cached = cached.dropna(subset=["headline"])
+        cached = cached.copy()
         cached["published_at"] = pd.to_datetime(cached["published_at"])
         cached["date"] = cached["published_at"].dt.normalize()
-        cached["_score"] = cached["headline"].apply(
-            lambda h: sia.polarity_scores(str(h))["compound"]
-        )
+        if source == "edgar":
+            cached["_score"] = cached["full_text"].apply(lambda t: _keyword_score(filing_body(t)))
+        elif sia is not None and "headline" in cached.columns:
+            cached = cached.dropna(subset=["headline"])
+            cached["_score"] = cached["headline"].apply(
+                lambda h: sia.polarity_scores(str(h))["compound"]
+            )
+        else:
+            warnings.warn(f"[features] {source}/{ticker}: vaderSentiment not installed — source skipped")
+            continue
         frames.append(cached[["date", "_score"]])
 
     if not frames:
