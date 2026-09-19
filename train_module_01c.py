@@ -2,13 +2,18 @@
 train_module_01c.py — fine-tune a transformer classifier on labeled EDGAR 8-Ks.
 
 Used for both module_01c submodules (same code, different base model):
-    01c-i  : python train_module_01c.py ProsusAI/finbert        models/finbert_01c    finbert
-    01c-ii : python train_module_01c.py distilbert-base-uncased  models/distilbert_01c distilbert
+    01c-i  : python train_module_01c.py ProsusAI/finbert        models/finbert_01c_v2    finbert
+    01c-ii : python train_module_01c.py distilbert-base-uncased  models/distilbert_01c_v2 distilbert
+  (v1 dirs = the F09 cover-page models; v2 = body text, T26)
 
 Labels come from create_training_data.py (data/training/module_01c_labels.parquet):
     -1 bearish / 0 neutral / +1 bullish   (mapped to 0/1/2 for HuggingFace)
 
 Methodology:
+  - Text = filing BODY (modules/edgar_text.filing_body: from the first Item heading onward).
+    Before T26 the tokenizer's 512-token window fell entirely on the SEC cover page, so the
+    F09 models were trained on boilerplate (Finding 81). Labels: forward return measured from
+    the first close strictly AFTER the filing date (create_training_data.py).
   - Temporal split: train on filings < 2016-01-01, evaluate on 2016-2023.
     This is an honest out-of-time test (no look-ahead) on AAPL's own filings.
   - Tiny, imbalanced data (~136 train / ~72 eval) -> we report macro-F1 and a
@@ -43,6 +48,8 @@ from transformers import (
 )
 from datasets import Dataset
 
+from modules.edgar_text import filing_body
+
 LABELS_PATH = Path("data/training/module_01c_labels.parquet")
 SPLIT_DATE = pd.Timestamp("2016-01-01")
 MAX_LEN = 512
@@ -74,7 +81,8 @@ def main(base_model: str, out_dir: str, run_name: str):
     tokenizer = AutoTokenizer.from_pretrained(base_model)
 
     def tok(batch):
-        return tokenizer(batch["full_text"], truncation=True, max_length=MAX_LEN)
+        return tokenizer([filing_body(t) for t in batch["full_text"]],
+                         truncation=True, max_length=MAX_LEN)
 
     keep = ["full_text", "labels"]
     train_ds = Dataset.from_pandas(train_df[keep], preserve_index=False).map(
@@ -157,6 +165,6 @@ def main(base_model: str, out_dir: str, run_name: str):
 
 if __name__ == "__main__":
     base = sys.argv[1] if len(sys.argv) > 1 else "ProsusAI/finbert"
-    outd = sys.argv[2] if len(sys.argv) > 2 else "models/finbert_01c"
+    outd = sys.argv[2] if len(sys.argv) > 2 else "models/finbert_01c_v2"
     name = sys.argv[3] if len(sys.argv) > 3 else "finbert"
     main(base, outd, name)

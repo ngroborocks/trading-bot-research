@@ -16,7 +16,7 @@ Two signals combined into a composite score at each trading day:
 Composite = keyword_signal + frequency_signal
   > +0.1  → long (position_shares)
   < -0.1  → flat (0)
-  middle  → half position
+  else    → neutral_position (two-state rule; the half-position middle band is not implemented)
 
 Usage:
     from modules.strategies.long_term.module_01a_edgar_algo import make_strategy

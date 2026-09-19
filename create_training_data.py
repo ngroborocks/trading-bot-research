@@ -14,6 +14,8 @@ These (filing_text, label) pairs are the supervised signal that 01c learns:
 Notes / fixes vs the original scratch version:
   - reads the real column `full_text` (not the non-existent `filing_text`)
   - writes Parquet, not CSV (project rule: Parquet only)
+  - "now" = the first close STRICTLY AFTER the filing date (8-Ks are often filed after
+    the close; using the filing day's own close leaked that day's move — audit C5, T26)
   - holdout-safe: prices come from data_loader.load() which strips >= 2024-01-01,
     so any filing without 30 future bars in-sample is dropped (None label)
   - single source of truth for labeling — train_module_01c.py imports build_labels()
@@ -31,7 +33,7 @@ OUT_PATH = Path("data/training/module_01c_labels.parquet")
 
 
 def build_labels(ticker: str = "AAPL") -> pd.DataFrame:
-    """Return DataFrame with columns: published_at, full_text, forward_return, label.
+    """Return DataFrame with columns: published_at, price_date, full_text, forward_return, label.
 
     Label is in {-1, 0, 1}. Rows without FORWARD_BARS of future price data
     (in the holdout-stripped price series) are dropped.
@@ -49,7 +51,7 @@ def build_labels(ticker: str = "AAPL") -> pd.DataFrame:
     rows = []
     for _, row in filings.iterrows():
         filing_date = row["published_at"]
-        after = prices[prices.index >= filing_date]
+        after = prices[prices.index > filing_date]   # first bar strictly after the filing
         if len(after) <= FORWARD_BARS:        # need 30 bars strictly ahead
             continue
         price_now = float(after.iloc[0]["Close"])
@@ -65,6 +67,7 @@ def build_labels(ticker: str = "AAPL") -> pd.DataFrame:
 
         rows.append({
             "published_at": filing_date,
+            "price_date": after.index[0],
             "full_text": row.get("full_text", "") or "",
             "forward_return": fwd_ret,
             "label": label,

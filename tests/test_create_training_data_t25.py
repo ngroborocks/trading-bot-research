@@ -16,7 +16,8 @@ from create_training_data import build_labels, OUT_PATH  # noqa: E402
 def test_uses_full_text_and_parquet():
     assert OUT_PATH.suffix == ".parquet", OUT_PATH
     df = build_labels("AAPL")
-    assert list(df.columns) == ["published_at", "full_text", "forward_return", "label"], list(df.columns)
+    assert list(df.columns) == ["published_at", "price_date", "full_text", "forward_return", "label"], list(df.columns)
+    assert (df["price_date"] > df["published_at"]).all(), "'now' price must be strictly after the filing date (T26)"
     assert len(df) > 0 and set(df["label"].unique()) <= {-1, 0, 1}
     assert df["published_at"].max() < __import__("pandas").Timestamp("2024-01-01")   # holdout-safe
 

@@ -4,11 +4,13 @@ module_01c_edgar_ml.py — EDGAR 8-K signal from a *trained* model (module_01c).
 Same composite-signal framework as module_01a / module_01b (so the backtest is
 apples-to-apples). Only the per-filing scoring function changes:
 
-    01c-i   scorer="finbert"     fine-tuned ProsusAI/finbert  (models/finbert_01c/final)
-    01c-ii  scorer="distilbert"  distilbert-base-uncased head (models/distilbert_01c/final)
+    01c-i   scorer="finbert"     fine-tuned ProsusAI/finbert  (models/finbert_01c_v2/final)
+    01c-ii  scorer="distilbert"  distilbert-base-uncased head (models/distilbert_01c_v2/final)
     01c-iii scorer="claude"      claude-sonnet-4-6 reasoning  (Anthropic API)
 
-Each scorer maps one filing's full text to a sentiment-like score in [-1, 1]:
+Each scorer maps one filing's BODY text (modules/edgar_text.filing_body — from the first
+Item heading onward; T26 fix for Finding 81, where every scorer saw only the SEC cover
+page) to a sentiment-like score in [-1, 1]:
     ML models : score = P(bullish) - P(bearish)   (3-class softmax)
     Claude    : score = model's forward-return confidence, -1..+1
 
@@ -16,7 +18,9 @@ Composite = model_signal + freq_signal   (freq_signal = -1 on a filing-count
 spike, identical to 01a/01b). Position logic identical:
     composite < -0.1 -> 0 shares (exit), else neutral_position (stay invested).
 
-Scores are cached to data/news/edgar/{ticker}_01c_{scorer}.parquet.
+Scores are cached to data/news/edgar/{ticker}_01c_{scorer}_body.parquet (repo-anchored).
+The pre-T26 caches {ticker}_01c_{scorer}.parquet (cover-page text, v1 models) are kept as
+the F09 artifacts and are no longer read.
 
 HARD RULE: ML inference runs on the 4070 Ti only. We mask the 5090 with
 CUDA_VISIBLE_DEVICES=1 before torch is imported (see top of file).
@@ -29,11 +33,13 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-from modules.news_loader import _load_cache
+from modules.news_loader import _load_cache, _CACHE_DIR
+from modules.edgar_text import filing_body
 
+_ROOT = Path(__file__).resolve().parents[3]
 MODEL_DIRS = {
-    "finbert":    Path("models/finbert_01c/final"),
-    "distilbert": Path("models/distilbert_01c/final"),
+    "finbert":    _ROOT / "models/finbert_01c_v2/final",
+    "distilbert": _ROOT / "models/distilbert_01c_v2/final",
 }
 CLAUDE_MODEL = "claude-sonnet-4-6"
 
@@ -60,7 +66,7 @@ def _score_transformer(filings: pd.DataFrame, model_dir: Path) -> pd.DataFrame:
     bear_i = next(i for i, n in id2label.items() if n == "bearish")
     bull_i = next(i for i, n in id2label.items() if n == "bullish")
 
-    texts = filings["full_text"].fillna("").astype(str).tolist()
+    texts = [filing_body(t) for t in filings["full_text"].fillna("").astype(str)]
     scores = []
     BATCH = 16
     with torch.no_grad():
@@ -112,7 +118,7 @@ def _score_claude(filings: pd.DataFrame, ticker: str) -> pd.DataFrame:
 
     scores = []
     for _, row in filings.iterrows():
-        text = (row.get("full_text") or "")[:8000]
+        text = filing_body(row.get("full_text") or "")[:8000]
         try:
             msg = client.messages.create(
                 model=CLAUDE_MODEL,
@@ -135,7 +141,7 @@ def _score_claude(filings: pd.DataFrame, ticker: str) -> pd.DataFrame:
 
 def _get_scores(ticker: str, scorer: str) -> pd.DataFrame:
     """Load cached per-filing scores, or compute+cache them. Cols: published_at, score."""
-    cache = Path(f"data/news/edgar/{ticker}_01c_{scorer}.parquet")
+    cache = Path(_CACHE_DIR) / "edgar" / f"{ticker}_01c_{scorer}_body.parquet"
     if cache.exists():
         print(f"[module_01c:{scorer}] loading cached scores {cache}")
         return pd.read_parquet(cache)

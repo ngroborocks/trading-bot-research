@@ -6,11 +6,13 @@ Replaces keyword matching (module_01a) with FinBERT transformer sentiment scorin
 Two signals combined at each trading day:
 
   1. FinBERT sentiment (ML)
-     For each filing published before date D: run FinBERT transformer on full text.
-     FinBERT outputs logits for {negative, neutral, positive}.
+     For each filing published before date D: run FinBERT on the filing BODY (from the
+     first "Item N.NN" heading onward — modules/edgar_text.filing_body; T26 fix for
+     Finding 81, where the first 512 tokens were always the SEC cover page).
+     FinBERT outputs {negative, neutral, positive} with a confidence for the top label.
      Convert to [-1, 1] score:
-       - negative  → score = -(1 - neutral_prob)  [more negative if less neutral]
-       - positive  → score = +(1 - neutral_prob)
+       - negative  → score = -confidence
+       - positive  → score = +confidence
        - neutral   → score = 0
      Aggregate: mean of all filing scores in trailing 30-day window.
 
@@ -18,9 +20,8 @@ Two signals combined at each trading day:
      Detect z-score > 1.5 in 30-day filing counts → bearish (-1).
 
 Composite = bert_sentiment + freq_signal
-  > +0.1  → long (position_shares)
-  < -0.1  → flat (0)
-  middle  → half position
+  < -0.1  → flat (0)          (bearish: exit)
+  else    → neutral_position  (stay invested; two-state rule, same as module_01a)
 
 FinBERT scores are cached in data/news/edgar/{ticker}_finbert.parquet to avoid
 re-running inference every time.
@@ -46,6 +47,7 @@ import torch
 from pathlib import Path
 from transformers import pipeline
 from modules.news_loader import _load_cache, _CACHE_DIR
+from modules.edgar_text import filing_body
 
 # Initialize FinBERT pipeline (runs on GPU if available)
 _finbert = None
@@ -64,17 +66,18 @@ def _finbert_score(text: str, max_length: int = 512) -> float:
     """
     Run FinBERT on filing text. Returns sentiment score in [-1, 1].
 
-    FinBERT outputs {negative, neutral, positive} with confidence scores.
-    - If top label is negative: score = -(1 - neutral_score)  [more negative if less neutral]
-    - If top label is positive: score = +(1 - neutral_score)
+    FinBERT outputs {negative, neutral, positive} with a confidence for the top label.
+    - If top label is negative: score = -confidence
+    - If top label is positive: score = +confidence
     - If top label is neutral:  score = 0
 
-    Truncates text to 512 tokens (FinBERT's max) for efficiency.
+    Scores the filing body (first Item heading onward), truncated by the tokenizer to
+    512 tokens. Before T26 the first 2,048 chars were used — always the SEC cover page.
     """
-    if not text or not isinstance(text, str):
+    text = filing_body(text)
+    if not text:
         return 0.0
 
-    text = text[:max_length * 4]  # Rough token-to-char estimate (4 chars per token)
     finbert = _get_finbert_pipeline()
 
     try:
@@ -116,11 +119,11 @@ def _compute_finbert_scores(filings: pd.DataFrame) -> pd.DataFrame:
     # Compute FinBERT scores for each filing
     print(f"[module_01b] Running FinBERT on {len(filings)} filings (GPU)...")
     scores = []
-    for idx, row in filings.iterrows():
+    for n, (_, row) in enumerate(filings.iterrows(), start=1):
         score = _finbert_score(row.get("full_text", ""))
         scores.append(score)
-        if (idx + 1) % 50 == 0:
-            print(f"  {idx + 1}/{len(filings)} complete")
+        if n % 50 == 0:
+            print(f"  {n}/{len(filings)} complete")
 
     filings["finbert_score"] = scores
     return filings[["published_at", "full_text", "finbert_score"]]

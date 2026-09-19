@@ -3,7 +3,8 @@ run_module_01c.py — backtest module_01c (three submodules) vs the 01a baseline
 
 Runs every variant through ONE BacktestEngine config (capital=100k, comm=0.001,
 slippage=0.0005) on AAPL and GE, prints a comparison table, and dumps results
-to results/module_01c.json for the RESEARCH_NOTES writeup.
+to results/module_01c_v2.json for the RESEARCH_NOTES writeup.
+(results/module_01c.json = the F09 run: cover-page text, v1 models. Kept, not overwritten.)
 
 Variants:
     buyhold   reference (always fully invested)
@@ -62,7 +63,7 @@ def main():
                 results[ticker][name] = {"error": f"{type(e).__name__}: {e}"}
                 print(f"[{ticker:4s}] {name:8s} SKIPPED -> {type(e).__name__}: {e}")
 
-    out = Path("results/module_01c.json")
+    out = Path("results/module_01c_v2.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2, default=str))
     print(f"\nResults saved -> {out}")
