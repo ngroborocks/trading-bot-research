@@ -1,0 +1,357 @@
+{
+ "spend_usd": {
+  "anthropic": 0.29246700000000003
+ },
+ "rows": {
+  "AAPL|1997-09-25|https://www.sec.gov/Archives/edgar/data/320193/000032019397000018/": {
+   "ticker": "AAPL",
+   "date": "1997-09-25",
+   "stratum": "control",
+   "cut_fraction": 0.0,
+   "body_chars": 3755,
+   "score_a": 0.0,
+   "score_b": 0.0,
+   "reason_b": "{\"score\": 0.0, \"reason\": \"Filing is directory listing, no material content.\"}",
+   "tokens_b": [
+    1322,
+    25
+   ]
+  },
+  "AAPL|2000-01-24|https://www.sec.gov/Archives/edgar/data/320193/000091205700002128/": {
+   "ticker": "AAPL",
+   "date": "2000-01-24",
+   "stratum": "control",
+   "cut_fraction": 0.0,
+   "body_chars": 3780,
+   "score_a": 0.0,
+   "score_b": 0.0,
+   "reason_b": "{\"score\": 0.0, \"reason\": \"No substantive 8-K content available to assess.\"}",
+   "tokens_b": [
+    1338,
+    73
+   ]
+  },
+  "GE|2004-07-09|https://www.sec.gov/Archives/edgar/data/40545/000004054504000035/health.htm": {
+   "ticker": "GE",
+   "date": "2004-07-09",
+   "stratum": "control",
+   "cut_fraction": 0.0,
+   "body_chars": 2465,
+   "score_a": 0.0,
+   "score_b": 0.0,
+   "reason_b": "{\"score\": 0.0, \"reason\": \"Routine auditor change due to acquisition, no issues\"}",
+   "tokens_b": [
+    800,
+    27
+   ]
+  },
+  "GE|2013-02-15|https://www.sec.gov/Archives/edgar/data/40545/000004054513000020/geform8k2152013.htm": {
+   "ticker": "GE",
+   "date": "2013-02-15",
+   "stratum": "control",
+   "cut_fraction": 0.0,
+   "body_chars": 3291,
+   "score_a": 0.05,
+   "score_b": 0.05,
+   "reason_b": "{\"score\": 0.05, \"reason\": \"Routine board addition and bylaw governance updates\"}",
+   "tokens_b": [
+    928,
+    25
+   ]
+  },
+  "GE|2017-07-03|https://www.sec.gov/Archives/edgar/data/40545/000119312517220845/d411493d8k.htm": {
+   "ticker": "GE",
+   "date": "2017-07-03",
+   "stratum": "control",
+   "cut_fraction": 0.0,
+   "body_chars": 1644,
+   "score_a": 0.2,
+   "score_b": 0.1,
+   "reason_b": "{\"score\": 0.1, \"reason\": \"Deal completion as expected, minor positive catalyst\"}",
+   "tokens_b": [
+    572,
+    24
+   ]
+  },
+  "AAPL|2013-04-24|https://www.sec.gov/Archives/edgar/data/320193/000119312513170623/d515445d8k.htm": {
+   "ticker": "AAPL",
+   "date": "2013-04-24",
+   "stratum": "cut",
+   "cut_fraction": 0.3979037993636534,
+   "body_chars": 5343,
+   "score_a": 0.05,
+   "score_b": 0.0,
+   "reason_b": "{\"score\": 0.0, \"reason\": \"Purely administrative restatement; no financial impact disclosed\"}",
+   "tokens_b": [
+    1381,
+    27
+   ]
+  },
+  "AAPL|2013-06-21|https://www.sec.gov/Archives/edgar/data/320193/000119312513267629/d556626d8k.htm": {
+   "ticker": "AAPL",
+   "date": "2013-06-21",
+   "stratum": "cut",
+   "cut_fraction": 0.1635299038059389,
+   "body_chars": 9564,
+   "score_a": 0.15,
+   "score_b": 0.2,
+   "reason_b": "{\"score\": 0.2, \"reason\": \"Performance-based pay signals governance improvement, modest bullish.\"}",
+   "tokens_b": [
+    2442,
+    28
+   ]
+  },
+  "AAPL|2014-03-05|https://www.sec.gov/Archives/edgar/data/320193/000119312514084697/d684095d8k.htm": {
+   "ticker": "AAPL",
+   "date": "2014-03-05",
+   "stratum": "cut",
+   "cut_fraction": 0.295774647887324,
+   "body_chars": 11360,
+   "score_a": 0.05,
+   "score_b": -0.1,
+   "reason_b": "{\"score\": -0.1, \"reason\": \"CFO retirement slightly negative; governance changes neutral\"}",
+   "tokens_b": [
+    2972,
+    25
+   ]
+  },
+  "AAPL|2015-01-28|https://www.sec.gov/Archives/edgar/data/320193/000119312515023732/d835617d8k.htm": {
+   "ticker": "AAPL",
+   "date": "2015-01-28",
+   "stratum": "cut",
+   "cut_fraction": 0.3384104667057215,
+   "body_chars": 5121,
+   "score_a": 0.0,
+   "score_b": 0.0,
+   "reason_b": "{\"score\": 0.0, \"reason\": \"Purely administrative segment reclassification, no new financial data.\"}",
+   "tokens_b": [
+    1358,
+    30
+   ]
+  },
+  "AAPL|2017-02-09|https://www.sec.gov/Archives/edgar/data/320193/000119312517036283/d340350d8k.htm": {
+   "ticker": "AAPL",
+   "date": "2017-02-09",
+   "stratum": "cut",
+   "cut_fraction": 0.031242431581496755,
+   "body_chars": 8258,
+   "score_a": 0.0,
+   "score_b": 0.0,
+   "reason_b": "{\"score\": 0.0, \"reason\": \"Routine debt issuance, neutral for equity shareholders\"}",
+   "tokens_b": [
+    2499,
+    27
+   ]
+  },
+  "GE|2007-10-12|https://www.sec.gov/Archives/edgar/data/40545/000004054507000047/frm8k_ge.htm": {
+   "ticker": "GE",
+   "date": "2007-10-12",
+   "stratum": "cut",
+   "cut_fraction": 0.7299297859741138,
+   "body_chars": 23642,
+   "score_a": -0.3,
+   "score_b": -0.15,
+   "reason_b": "{\"score\": -0.15, \"reason\": \"Immaterial restatement, ongoing SEC probe, minimal EPS impact\"}",
+   "tokens_b": [
+    7512,
+    111
+   ]
+  },
+  "GE|2008-01-18|https://www.sec.gov/Archives/edgar/data/40545/000004054508000003/frm8kadj.htm": {
+   "ticker": "GE",
+   "date": "2008-01-18",
+   "stratum": "cut",
+   "cut_fraction": 0.6489210209223354,
+   "body_chars": 18258,
+   "score_a": -0.45,
+   "score_b": -0.2,
+   "reason_b": "{\"score\": -0.2, \"reason\": \"SEC investigation ongoing; small historical restatement, minimal forward impact\"}",
+   "tokens_b": [
+    5360,
+    74
+   ]
+  },
+  "GE|2008-10-08|https://www.sec.gov/Archives/edgar/data/40545/000004054508000051/frm8koct02.htm": {
+   "ticker": "GE",
+   "date": "2008-10-08",
+   "stratum": "cut",
+   "cut_fraction": 0.2025856658717209,
+   "body_chars": 7967,
+   "score_a": -0.2,
+   "score_b": -0.1,
+   "reason_b": "{\"score\": -0.1, \"reason\": \"Routine restatement filing; SEC investigation mention minor negative.\"}",
+   "tokens_b": [
+    1808,
+    29
+   ]
+  },
+  "GE|2009-12-03|https://www.sec.gov/Archives/edgar/data/40545/000004054509000075/frm8k.htm": {
+   "ticker": "GE",
+   "date": "2009-12-03",
+   "stratum": "cut",
+   "cut_fraction": 0.24434605719755897,
+   "body_chars": 8357,
+   "score_a": 0.55,
+   "score_b": 0.55,
+   "reason_b": "{\"score\": 0.55, \"reason\": \"Large cash realization unlocks value from NBCU assets\"}",
+   "tokens_b": [
+    2010,
+    182
+   ]
+  },
+  "GE|2015-05-08|https://www.sec.gov/Archives/edgar/data/40545/000004054515000062/ge8k.htm": {
+   "ticker": "GE",
+   "date": "2015-05-08",
+   "stratum": "cut",
+   "cut_fraction": 0.5272913766576306,
+   "body_chars": 13649,
+   "score_a": 0.3,
+   "score_b": 0.1,
+   "reason_b": "{\"score\": 0.1, \"reason\": \"Confirmatory filing; charges pre-announced, industrial pivot modestly positive\"}",
+   "tokens_b": [
+    3163,
+    167
+   ]
+  },
+  "GE|2015-08-07|https://www.sec.gov/Archives/edgar/data/40545/000004054515000094/ge8kaug2015.htm": {
+   "ticker": "GE",
+   "date": "2015-08-07",
+   "stratum": "cut",
+   "cut_fraction": 0.539143490383928,
+   "body_chars": 13987,
+   "score_a": -0.15,
+   "score_b": 0.1,
+   "reason_b": "{\"score\": 0.1, \"reason\": \"Routine reclassification filing; strategic exit plan already known\"}",
+   "tokens_b": [
+    3255,
+    29
+   ]
+  },
+  "GE|2016-10-31|https://www.sec.gov/Archives/edgar/data/40545/000094787116001594/ss16876_8k.htm": {
+   "ticker": "GE",
+   "date": "2016-10-31",
+   "stratum": "cut",
+   "cut_fraction": 0.4231361536371048,
+   "body_chars": 11039,
+   "score_a": 0.2,
+   "score_b": -0.2,
+   "reason_b": "{\"score\": -0.2, \"reason\": \"Large cash outlay, oil exposure risk, regulatory uncertainty weigh.\"}",
+   "tokens_b": [
+    2503,
+    151
+   ]
+  },
+  "GE|2016-11-03|https://www.sec.gov/Archives/edgar/data/40545/000094787116001617/ss17173_8k.htm": {
+   "ticker": "GE",
+   "date": "2016-11-03",
+   "stratum": "cut",
+   "cut_fraction": 0.7620477405794925,
+   "body_chars": 26644,
+   "score_a": 0.0,
+   "score_b": 0.2,
+   "reason_b": "{\"score\": 0.2, \"reason\": \"Strategic O&G merger positive but large cash outlay creates uncertainty\"}",
+   "tokens_b": [
+    6069,
+    158
+   ]
+  },
+  "GE|2018-04-13|https://www.sec.gov/Archives/edgar/data/40545/000004054518000021/a8-kbodyandnarrative.htm": {
+   "ticker": "GE",
+   "date": "2018-04-13",
+   "stratum": "cut",
+   "cut_fraction": 0.6828186685414526,
+   "body_chars": 18491,
+   "score_a": -0.35,
+   "score_b": -0.1,
+   "reason_b": "{\"score\": -0.1, \"reason\": \"Accounting restatements, no cash impact, minor EPS revision\"}",
+   "tokens_b": [
+    4202,
+    89
+   ]
+  },
+  "GE|2020-04-13|https://www.sec.gov/Archives/edgar/data/40545/000093041320001065/c95741_8k-ixbrl.htm": {
+   "ticker": "GE",
+   "date": "2020-04-13",
+   "stratum": "cut",
+   "cut_fraction": 0.6777400581959263,
+   "body_chars": 16496,
+   "score_a": -0.55,
+   "score_b": -0.7,
+   "reason_b": "{\"score\": -0.7, \"reason\": \"Extensive COVID risk disclosures, aviation disruption, leverage concerns\"}",
+   "tokens_b": [
+    3573,
+    30
+   ]
+  },
+  "GE|2021-03-12|https://www.sec.gov/Archives/edgar/data/40545/000095014221000936/eh210136981_8k.htm": {
+   "ticker": "GE",
+   "date": "2021-03-12",
+   "stratum": "cut",
+   "cut_fraction": 0.6665218650448885,
+   "body_chars": 13812,
+   "score_a": 0.75,
+   "score_b": 0.65,
+   "reason_b": "{\"score\": 0.65, \"reason\": \"Major $31B GECAS divestiture accelerates GE deleveraging strategy\"}",
+   "tokens_b": [
+    3326,
+    142
+   ]
+  },
+  "GE|2021-11-05|https://www.sec.gov/Archives/edgar/data/40545/000004054521000069/ge-20211101.htm": {
+   "ticker": "GE",
+   "date": "2021-11-05",
+   "stratum": "cut",
+   "cut_fraction": 0.5969307341352136,
+   "body_chars": 12055,
+   "score_a": 0.35,
+   "score_b": 0.1,
+   "reason_b": "{\"score\": 0.1, \"reason\": \"Deal closure confirms debt reduction; priced-in with recognized losses.\"}",
+   "tokens_b": [
+    2742,
+    150
+   ]
+  },
+  "GE|2022-11-08|https://www.sec.gov/Archives/edgar/data/40545/000093041322001930/c104817_8k-ixbrl.htm": {
+   "ticker": "GE",
+   "date": "2022-11-08",
+   "stratum": "cut",
+   "cut_fraction": 1.0,
+   "body_chars": 11858,
+   "score_a": 0.3,
+   "score_b": 0.3,
+   "reason_b": "{\"score\": 0.3, \"reason\": \"Spin-off execution advancing; credit facilities secured, debt tender launched\"}",
+   "tokens_b": [
+    3106,
+    94
+   ]
+  },
+  "GE|2023-01-04|https://www.sec.gov/Archives/edgar/data/40545/000119312523001157/d431727d8k.htm": {
+   "ticker": "GE",
+   "date": "2023-01-04",
+   "stratum": "cut",
+   "cut_fraction": 0.688746542437036,
+   "body_chars": 6869,
+   "score_a": 0.3,
+   "score_b": 0.3,
+   "reason_b": "{\"score\": 0.3, \"reason\": \"Spin-off completion mildly bullish; strategic transformation milestone confirmed.\"}",
+   "tokens_b": [
+    1711,
+    32
+   ]
+  },
+  "GE|2023-04-25|https://www.sec.gov/Archives/edgar/data/40545/000004054523000137/ge-20230425.htm": {
+   "ticker": "GE",
+   "date": "2023-04-25",
+   "stratum": "cut",
+   "cut_fraction": 0.84,
+   "body_chars": 50000,
+   "score_a": 0.0,
+   "score_b": 0.05,
+   "reason_b": "{\"score\": 0.05, \"reason\": \"Routine XBRL/financial data filing; no material new events disclosed\"}",
+   "tokens_b": [
+    22632,
+    32
+   ]
+  }
+ }
+}
